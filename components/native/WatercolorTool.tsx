@@ -139,7 +139,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
   /* Repaint a moment after the visitor stops moving a control. */
   useEffect(() => {
     settingsRef.current = settings;
-    if (!photo || phase === "exporting" || phase === "opening") return;
+    if (!photo || phase === "exporting") return;
     window.clearTimeout(repaintTimer.current);
     repaintTimer.current = window.setTimeout(() => {
       if (jobRef.current?.kind !== "export") startPreview();
@@ -326,7 +326,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
 
   const busy = phase === "opening" || phase === "painting" || phase === "exporting";
   const stageLabel = phase === "opening" ? strings.wcOpening : phase === "exporting" ? strings.wcExport : progress < 90 ? strings.wcPaint : strings.wcPaper;
-  const frameState = error && !photo ? "error" : phase === "empty" ? "idle" : phase === "ready" ? "success" : "working";
+  const frameState = error && !photo ? "error" : !photo ? "idle" : phase === "ready" ? "success" : "working";
   const inkLabel = settings.ink === "on" ? strings.inkOn : strings.inkOff;
 
   const progressBlock = busy ? (
