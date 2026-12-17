@@ -6,536 +6,292 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Photo to Watercolor — Free Online Editor",
-    "description": "Photo to Watercolor is a free editor for turning a local photo into a watercolor and saving a watermark-free PNG at its original pixel size.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Photo to Watercolor",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a584e8b867764293828139eb6d0f61539f5361756af72217fd317b6de8353604",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7cc567aa90f2864c2a0aeff6bf419174731795fb4cc3156b5842516418b68a4f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Photo to Watercolor | Photo Privacy",
-    "description": "See what stays in your browser when you edit a photo and how account and payment information is handled separately.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Photo Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5c92cf505dd35df33f5ae9f848f2c248cc50007bd49661852404f798e497262f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b39bfef2509db4a5c9d7938a4153c83cb62bc0fee5605f567b2c8c2931c8a943",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Photo to Watercolor | Contact",
-    "description": "Contact the owner about an unexpected watercolor result, a feature request, Studio, or photo privacy.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Photo to Watercolor | Contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f6a53bc18275ad85a3786167307f35a07b469182f22edae273aec1e760a4c484",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:48b2c34d454fc5742f6883ec3aa30a4bb9fb11f0f09b1f9a7f7907d51b193f9d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Photo to Watercolor | Pricing",
-    "description": "Compare the free single-photo editor with Studio for batch watercolor projects.",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "Photo to Watercolor | Pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "52eb42f778bbe4a88d535a6019459d7d047bb8bc295aba79c6f3755d88f7fb56",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:83440280911d6269b30a7dc90484b0b7a56c617c02ed11569f38e99f1c258c94",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Photo to Watercolor | Terms",
-    "description": "Read the terms for using the editor, including photo permissions and responsibility for your exports.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Photo to Watercolor | Terms",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1bbf71a9d69d3b35c1c4b15889a8cc5b32d5eb0d335690280a674e85b9500a29",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:d63a2e0f66731d0f726acc5fd40eb48b3b15efd2fcf3ee90f8bc373e09b2dc58",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Photo to Watercolor | Cookies",
-    "description": "Learn what cookies are and how your browser settings relate to the photo editor.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Photo to Watercolor | Cookies",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e121fb38379abb2c5f7178cd013b1b84abc73a6c85cffdc824f276a21852f6d3",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0578278a7890394841fe2552d2c85f9dd270e024346fcbf5399d3d1f5939a062",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Photo to Watercolor | Refund Policy",
-    "description": "Find out what to do if you see an unexpected charge associated with the watercolor editor.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Photo to Watercolor | Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f08701df1911628c4bfdce6e722eab9d05d51dba1a20a10892090e18112c72f9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:34846e33cb8a86f90d6268d1f244b947610ecaa3e881ee0f2c057d74dcc5325a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-17"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Photo to Watercolor — Free Online Editor",
+      "description": "Photo to Watercolor is a free editor for turning a local photo into a watercolor and saving a watermark-free PNG at its original pixel size.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Photo to Watercolor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a584e8b867764293828139eb6d0f61539f5361756af72217fd317b6de8353604",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7cc567aa90f2864c2a0aeff6bf419174731795fb4cc3156b5842516418b68a4f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Photo to Watercolor | Photo Privacy",
+      "description": "See what stays in your browser when you edit a photo and how account and payment information is handled separately.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Photo Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5c92cf505dd35df33f5ae9f848f2c248cc50007bd49661852404f798e497262f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b39bfef2509db4a5c9d7938a4153c83cb62bc0fee5605f567b2c8c2931c8a943",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Photo to Watercolor | Contact",
+      "description": "Contact the owner about an unexpected watercolor result, a feature request, Studio, or photo privacy.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Photo to Watercolor | Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f6a53bc18275ad85a3786167307f35a07b469182f22edae273aec1e760a4c484",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:48b2c34d454fc5742f6883ec3aa30a4bb9fb11f0f09b1f9a7f7907d51b193f9d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Photo to Watercolor | Pricing",
+      "description": "Compare the free single-photo editor with Studio for batch watercolor projects.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Photo to Watercolor | Pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "52eb42f778bbe4a88d535a6019459d7d047bb8bc295aba79c6f3755d88f7fb56",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:83440280911d6269b30a7dc90484b0b7a56c617c02ed11569f38e99f1c258c94",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Photo to Watercolor | Terms",
+      "description": "Read the terms for using the editor, including photo permissions and responsibility for your exports.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Photo to Watercolor | Terms",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1bbf71a9d69d3b35c1c4b15889a8cc5b32d5eb0d335690280a674e85b9500a29",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:d63a2e0f66731d0f726acc5fd40eb48b3b15efd2fcf3ee90f8bc373e09b2dc58",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Photo to Watercolor | Cookies",
+      "description": "Learn what cookies are and how your browser settings relate to the photo editor.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Photo to Watercolor | Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e121fb38379abb2c5f7178cd013b1b84abc73a6c85cffdc824f276a21852f6d3",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0578278a7890394841fe2552d2c85f9dd270e024346fcbf5399d3d1f5939a062",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Photo to Watercolor | Refund Policy",
+      "description": "Find out what to do if you see an unexpected charge associated with the watercolor editor.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Photo to Watercolor | Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f08701df1911628c4bfdce6e722eab9d05d51dba1a20a10892090e18112c72f9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:34846e33cb8a86f90d6268d1f244b947610ecaa3e881ee0f2c057d74dcc5325a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-17"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#82dfdf",
-  "surface": "#ffffff",
-  "text": "#10343e",
-  "accent": "#005767",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "navigationModel": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#82dfdf",
     "surface": "#ffffff",
     "text": "#10343e",
     "accent": "#005767",
-    "secondary": "#42737a",
-    "gradient": {
-      "angle": 150,
-      "from": "#72cfd1",
-      "to": "#5bb6bb"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#82dfdf",
+      "surface": "#ffffff",
+      "text": "#10343e",
+      "accent": "#005767",
+      "secondary": "#42737a",
+      "gradient": {
+        "angle": 150,
+        "from": "#72cfd1",
+        "to": "#5bb6bb"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "Newsreader, Georgia, serif"
     },
-    "font": "'DM Sans', sans-serif",
-    "headingFont": "Newsreader, Georgia, serif"
-  },
-  "variantDefaults": {
-    "primary": "",
-    "secondary": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "upload": "",
-    "faq": "",
-    "actions": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "primary": "",
+      "secondary": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "upload": "",
+      "faq": "",
+      "actions": ""
     },
-    "headingTracking": "-0.02em",
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A wash that keeps the roofline",
-    "lede": "Turn your photo into a watercolor and save the full-size PNG on your device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "hero"
-          },
-          {
-            "type": "tool",
-            "variant": "白色留白线穿过同一景物，投放与独立试样交接给调节和当前图",
-            "capability": "watercolor"
-          },
-          {
-            "type": "prose"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "source": "workflow"
-      },
-      {
-        "type": "dataGrid",
-        "source": "scene-adjustments"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "source": "export-limits"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "media",
-                "source": "choose-a-frame",
-                "span": 6
-              },
-              {
-                "type": "prose",
-                "source": "choose-a-frame",
-                "span": 6
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "paper-and-color"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "source": "studio"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "back-to-editor"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A wash that keeps the roofline",
+      "lede": "Turn your photo into a watercolor and save the full-size PNG on your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "真实联系表单及回执"
-        },
-        {
-          "type": "prose",
-          "source": "editor-help"
-        },
-        {
-          "type": "prose",
-          "source": "feature-requests"
-        },
-        {
-          "type": "prose",
-          "source": "studio-and-privacy"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "photo-files"
-        },
-        {
-          "type": "prose",
-          "source": "account-records"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "photo-permissions"
-        },
-        {
-          "type": "prose",
-          "source": "using-exports"
-        },
-        {
-          "type": "prose",
-          "source": "responsible-use"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "photos"
-        },
-        {
-          "type": "prose",
-          "source": "browser-settings"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "studio-payments"
-        },
-        {
-          "type": "actions",
-          "source": "unexpected-charge"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -610,192 +366,463 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实联系表单及回执"
+          },
+          {
+            "type": "prose",
+            "source": "editor-help"
+          },
+          {
+            "type": "prose",
+            "source": "feature-requests"
+          },
+          {
+            "type": "prose",
+            "source": "studio-and-privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "photo-files"
+          },
+          {
+            "type": "prose",
+            "source": "account-records"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "photo-permissions"
+          },
+          {
+            "type": "prose",
+            "source": "using-exports"
+          },
+          {
+            "type": "prose",
+            "source": "responsible-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "photos"
+          },
+          {
+            "type": "prose",
+            "source": "browser-settings"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "studio-payments"
+          },
+          {
+            "type": "actions",
+            "source": "unexpected-charge"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "variant": "白色留白线穿过同一景物，投放与独立试样交接给调节和当前图",
+                "capability": "watercolor"
+              },
+              {
+                "type": "prose"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "workflow"
+          },
+          {
+            "type": "dataGrid",
+            "source": "scene-adjustments"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "export-limits"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "media",
+                    "source": "choose-a-frame",
+                    "span": 6
+                  },
+                  {
+                    "type": "prose",
+                    "source": "choose-a-frame",
+                    "span": 6
+                  }
+                ]
+              },
+              {
+                "type": "prose",
+                "source": "paper-and-color"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "studio"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "actions",
+            "source": "back-to-editor"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "watercolor",
-    "title": "Photo to Watercolor",
-    "jtbd": "Turn one local JPEG, PNG or WebP photo into watercolor on-device with adjustable wash, detail and paper texture, optional ink, before-and-after comparison, undo and reset, and export a watermark-free PNG at its original pixel size.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Choose a photo",
-        "required": true,
-        "typical": {
-          "kind": "photo",
-          "profile": "12 MP phone JPEG, 3–6 MB"
-        }
-      },
-      {
-        "id": "wash",
-        "kind": "number",
-        "label": "Wash strength"
-      },
-      {
-        "id": "detail",
-        "kind": "number",
-        "label": "Detail"
-      },
-      {
-        "id": "texture",
-        "kind": "number",
-        "label": "Paper texture"
-      },
-      {
-        "id": "ink",
-        "kind": "select",
-        "label": "Ink outlines",
-        "options": [
-          {
-            "value": "off",
-            "label": "Off"
-          },
-          {
-            "value": "on",
-            "label": "On"
+    {
+      "id": "watercolor",
+      "title": "Photo to Watercolor",
+      "jtbd": "Turn one local JPEG, PNG or WebP photo into watercolor on-device with adjustable wash, detail and paper texture, optional ink, before-and-after comparison, undo and reset, and export a watermark-free PNG at its original pixel size.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Choose a photo",
+          "required": true,
+          "typical": {
+            "kind": "photo",
+            "profile": "12 MP phone JPEG, 3–6 MB"
           }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Export PNG",
-      "description": "Compare both views, undo or reset adjustments and save the painted image at source dimensions without a watermark. Show dimensions as W × H in [data-tool-output] when preview is ready."
-    },
-    "acceptance": [
-      {
-        "id": "small",
-        "given": {
-          "wash": "70",
-          "detail": "55",
-          "texture": "35",
-          "ink": "off"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "1 × 1"
-          }
-        ],
-        "files": {
-          "photo": {
-            "name": "dot.png",
-            "mimeType": "image/png",
-            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
-          }
+        {
+          "id": "wash",
+          "kind": "number",
+          "label": "Wash strength"
+        },
+        {
+          "id": "detail",
+          "kind": "number",
+          "label": "Detail"
+        },
+        {
+          "id": "texture",
+          "kind": "number",
+          "label": "Paper texture"
+        },
+        {
+          "id": "ink",
+          "kind": "select",
+          "label": "Ink outlines",
+          "options": [
+            {
+              "value": "off",
+              "label": "Off"
+            },
+            {
+              "value": "on",
+              "label": "On"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Export PNG",
+        "description": "Compare both views, undo or reset adjustments and save the painted image at source dimensions without a watermark. Show dimensions as W × H in [data-tool-output] when preview is ready."
       },
-      {
-        "id": "color",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "photo",
-            "fixture": "image-png"
+      "acceptance": [
+        {
+          "id": "small",
+          "given": {
+            "wash": "70",
+            "detail": "55",
+            "texture": "35",
+            "ink": "off"
           },
-          {
-            "do": "wait",
-            "ms": 800
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "64 × 48"
-          },
-          {
-            "do": "download",
-            "target": "Export PNG",
-            "type": "png"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1 × 1"
+            }
+          ],
+          "files": {
+            "photo": {
+              "name": "dot.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+            }
           }
-        ]
-      }
+        },
+        {
+          "id": "color",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "photo",
+              "fixture": "image-png"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "64 × 48"
+            },
+            {
+              "do": "download",
+              "target": "Export PNG",
+              "type": "png"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Your photo stays on this device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Turn one local JPEG, PNG or WebP photo into watercolor on-device with adjustable wash, detail and paper texture, optional ink, before-and-after comparison, undo and reset, and export a watermark-free PNG at its original pixel size."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Your photo stays on this device."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn one local JPEG, PNG or WebP photo into watercolor on-device with adjustable wash, detail and paper texture, optional ink, before-and-after comparison, undo and reset, and export a watermark-free PNG at its original pixel size."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "d43ba79864191916d675db29918562fd2d1eea309a03c8b9c59101d1cc560667",
   "assetPlan": [
-  {
-    "path": "/images/entities/images-per-job.svg",
-    "subject": "Images per job",
-    "purpose": "",
-    "alt": "Images per job",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Images per job",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/images-per-job.svg",
+      "subject": "Images per job",
+      "purpose": "",
+      "alt": "Images per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Images per job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#82dfdf;--text:#10343e;--accent:#005767;--on-accent:#ffffff;--surface:#ffffff;--surface-alt:#e1f7f6;--line:#42737a;--radius:10px}body{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance}.ss-tool{background:white;border-radius:22px}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line)}.ss-drop:hover,.ss-drop.drag-over{border-color:var(--accent);background:#bdebe9}.ss-primary{background:var(--accent);color:white;border-radius:var(--radius)}.ss-primary:hover{background:#004653}.ss-primary:active{background:#10343e;transform:translateY(2px)}.ss-secondary{border:2px solid var(--accent);color:var(--accent);background:white}.ss-secondary:hover{background:#bdebe9}.ss-secondary:active{background:#82dfdf}button:disabled,[aria-disabled=true]{opacity:.55}input,select,textarea{accent-color:var(--accent)}:focus-visible{outline:3px solid #10343e;outline-offset:3px}output{font-variant-numeric:tabular-nums}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "watercolor"
+    "executableCapabilityIds": [
+      "watercolor"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"],
-  "ogImage": null,
+  "ogImage": "/example-after.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Editor",
-    "links": [
-      {
-        "label": "Photo to Watercolor",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Photo Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Editor",
+      "links": [
+        {
+          "label": "Photo to Watercolor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Photo Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Photo to Watercolor is an independent site run by its owner.",
+  "analyticsTags": {
+    "ga4": "G-NNDX4KN8MS",
+    "clarity": "zuhjel56hu",
+    "gtm": "GTM-5NKRW8DJ",
+    "plausibleDomain": "phototowatercolor.com",
+    "plausibleScript": "https://plausible.shipsolo.io/js/script.js"
   }
-],
-  "footerNote": "Photo to Watercolor is an independent site run by its owner."
 }

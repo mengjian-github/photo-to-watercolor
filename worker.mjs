@@ -1,3 +1,5 @@
+import { handleApi } from "./backend/site-api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -200,6 +202,9 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The site's API answers before the asset layer. /api/ paths never take
+    // the page canonicalization or trailing-slash redirects.
+    if (new URL(request.url).pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

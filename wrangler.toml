@@ -59,5 +59,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-1e21d8e3-424-photo-to-waterc.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://phototowatercolor-com.xjtumj.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "phototowatercolor-com-preview"
+database_id = "3da51a68-7453-4e27-872e-a38b53ed32f4"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "phototowatercolor-com-production"
+database_id = "c8dedd2e-0e60-4c28-8046-681cde75a7c3"
