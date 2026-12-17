@@ -1,3 +1,5 @@
+"use client";
+
 import { Footer, Header } from "@/components/Layout";
 import { usePathname } from "next/navigation";
 import { Analytics } from "@/components/site/Analytics";
