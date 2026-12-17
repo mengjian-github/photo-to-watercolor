@@ -312,9 +312,13 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
       data-tool-input="photo"
       type="file"
       accept="image/jpeg,image/png,image/webp"
+      onClick={(event) => {
+        /* Clear before the picker opens so the same file can be chosen again;
+           keep the chosen file in the input afterwards. */
+        event.currentTarget.value = "";
+      }}
       onChange={(event) => {
         takeFiles(event.target.files);
-        event.target.value = "";
       }}
     />
   );

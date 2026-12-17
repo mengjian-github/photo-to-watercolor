@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-17 · Never clear a file input's value in onChange after reading the files; clear it in onClick before the picker opens instead, so the input keeps the chosen file. — why: QA's upload step requires el.files.length to equal the chosen count after dispatching change; clearing in onChange made the watercolor color sample fail with "the input kept 0 of 1" even though the tool rendered correctly. (from run_b6676b0e-c72)
 - 2026-12-17 · Only .wc-tool-root may carry data-capability="watercolor"/data-operation; never stamp them onto #editor (ToolFrame) at runtime, and give ToolFrame the kit ss-stack class for mobile control gaps. — why: QA's setup-surface check counts same-page surfaces (found 2 when an effect duplicated the markers on #editor); B1 measured stacked controls touching at 390px until ss-stack gave 12px gaps. (from run_b6676b0e-c72)
