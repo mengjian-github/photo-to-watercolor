@@ -7,7 +7,7 @@ import { ContactForm } from "./ContactForm";
 
 export function ContactPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
-  return <><SiteHeader config={config} path="/contact/" /><main id="main" className="contact-page">
+  return <><SiteHeader config={config} currentPath="/contact/" /><main id="main" className="contact-page">
     <header className="page-intro ss-container"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header>
     <div className="contact-layout ss-container">
       <div className="contact-form-wrap"><ContactForm strings={ui} /></div>

@@ -1,11 +1,14 @@
 import { Footer, Header } from "@/components/Layout";
+import { usePathname } from "next/navigation";
 import { Analytics } from "@/components/site/Analytics";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
 type ChromeConfig = NativeRouteProps["config"];
 
-export function SiteHeader({ config, path }: { config: ChromeConfig; path: string }) {
+export function SiteHeader({ config, currentPath }: { config: ChromeConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
   const ui = uiStringsFor(config.language);
   const links = config.nav.map((item) => (
     <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>

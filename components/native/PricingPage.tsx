@@ -6,7 +6,7 @@ import { renderCopy } from "@/lib/render-copy";
 
 export function PricingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
-  return <><SiteHeader config={config} path="/pricing/" /><main id="main" className="pricing-page">
+  return <><SiteHeader config={config} currentPath="/pricing/" /><main id="main" className="pricing-page">
     <header className="page-intro ss-container"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header>
     {content.sections.map(section => <Section key={section.id} id={section.id === "studio-payments" ? "plans" : section.id} title={section.title} band={section.id === "trust"}>
       <p>{renderCopy(section.body ?? "")}</p>

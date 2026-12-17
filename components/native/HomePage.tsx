@@ -12,7 +12,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} path="/" />
+      <SiteHeader config={config} currentPath="/" />
       <main id="main">
         <HeroTool title={content.h1} intro={content.heroText}>
           <WatercolorTool

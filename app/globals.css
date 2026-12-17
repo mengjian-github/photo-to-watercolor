@@ -10,11 +10,13 @@ p, li { text-wrap: pretty; }
 
 /* ---- skip link ---- */
 .ss-skip {
-  position: absolute; left: -9999px; top: 0; z-index: 100;
+  position: absolute; left: 16px; top: 0; z-index: 100; transform: translateY(-160%);
   background: var(--accent); color: var(--on-accent);
   padding: 12px 20px; border-radius: 0 0 8px 0; font-weight: 650; text-decoration: none;
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus { left: 16px; transform: translateY(0); }
+main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
+.ss-section[data-reading]:not([data-brief]) > .ss-container { margin-inline: 0; inline-size: 100%; }
 
 /* ---- header ---- */
 .ss-header { background: var(--surface); }

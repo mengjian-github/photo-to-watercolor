@@ -314,6 +314,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
     <input
       ref={inputRef}
       id="photo"
+      data-tool-input="photo"
       type="file"
       accept="image/jpeg,image/png,image/webp"
       onChange={(event) => {
@@ -340,7 +341,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
   const errorLine = error ? <p className="wc-error" role="alert">{error}</p> : null;
 
   return (
-    <div className="wc-tool-root" data-capability="watercolor" data-operation="watercolor" data-state={frameState}>
+    <div className="wc-tool-root" data-capability="watercolor" data-operation="tool-spec" data-state={frameState}>
     <ToolFrame id="editor" label={chooseLabel} state={frameState} error={errorCode}>
       {!photo ? (
         <>
@@ -422,22 +423,22 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
           ) : null}
           <Fields columns={2} className="wc-fields">
             <Field label={strings.wash} htmlFor="wash" value={settings.wash}>
-              <input id="wash" type="range" min={0} max={100} value={settings.wash}
+              <input id="wash" data-tool-input="wash" type="range" min={0} max={100} value={settings.wash}
                 onChange={(event) => setLevel("wash", Number(event.target.value))}
                 onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
             </Field>
             <Field label={strings.detail} htmlFor="detail" value={settings.detail}>
-              <input id="detail" type="range" min={0} max={100} value={settings.detail}
+              <input id="detail" data-tool-input="detail" type="range" min={0} max={100} value={settings.detail}
                 onChange={(event) => setLevel("detail", Number(event.target.value))}
                 onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
             </Field>
             <Field label={strings.texture} htmlFor="texture" value={settings.texture}>
-              <input id="texture" type="range" min={0} max={100} value={settings.texture}
+              <input id="texture" data-tool-input="texture" type="range" min={0} max={100} value={settings.texture}
                 onChange={(event) => setLevel("texture", Number(event.target.value))}
                 onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
             </Field>
             <Field label={strings.ink} htmlFor="ink" value={inkLabel}>
-              <select id="ink" value={settings.ink} onChange={(event) => {
+              <select id="ink" data-tool-input="ink" value={settings.ink} onChange={(event) => {
                 pushHistory({ ...settingsRef.current });
                 setSettings({ ...settingsRef.current, ink: event.target.value as Ink });
               }}>
@@ -447,7 +448,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
             </Field>
           </Fields>
           <div className="wc-actions">
-            <PrimaryAction data-action="export" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
+            <PrimaryAction data-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
               {strings.wcExport}
             </PrimaryAction>
             <div className="wc-quiet">
