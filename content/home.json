@@ -1,0 +1,208 @@
+{
+  "title": "Photo to Watercolor — Free Online Editor",
+  "description": "Photo to Watercolor is a free editor for turning a local photo into a watercolor and saving a watermark-free PNG at its original pixel size.",
+  "h1": "Photo to Watercolor",
+  "heroText": "Photo to Watercolor turns one picture at a time into a watercolor on your device. The single-photo editor is free and needs no sign-in.",
+  "ctas": [
+    {
+      "label": "Choose a photo",
+      "href": "/#editor",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "title": "From photo to painting",
+      "body": "Use a JPEG, PNG or WebP from your device; [browser file documentation](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) explains how a page can read a file you select (accessed December 17, 2026). If you're deciding between two shots, start with the one whose subject you can recognize at a glance.",
+      "steps": [
+        {
+          "title": "Try the sample",
+          "body": "Compare the original scene with its painted version first. Notice where the broad areas of color replace small changes in the photo without blurring the outline of the main subject."
+        },
+        {
+          "title": "Set the wash",
+          "body": "A stronger wash groups nearby colors into larger shapes. Begin with the areas that should read as a single passage of paint, such as sky behind a ridge."
+        },
+        {
+          "title": "Keep what matters",
+          "body": "Adjust image detail for the part people should look at first. Add ink outlines if you want a pen-and-wash look; leave them off if the color boundaries already carry the drawing."
+        },
+        {
+          "title": "Check before and after",
+          "body": "Compare the same part of the frame in both versions. If the last change took you further from the look you wanted, undo it; reset when you want to start the adjustments over."
+        }
+      ]
+    },
+    {
+      "id": "scene-adjustments",
+      "title": "Recipes by subject",
+      "body": "Judge the watercolor effect by what you want someone to notice first. A soft horizon and a crisp roofline call for different treatments.",
+      "items": [
+        {
+          "title": "Travel landscapes",
+          "body": "On a misty October walk in the Lake District, a pale hillside can sit almost against the sky. Keep the wash gentle enough that the ridge stays visible without adding a dark border."
+        },
+        {
+          "title": "Houses",
+          "body": "For a portrait of a brick row house, preserve window divisions and the silhouette of the front steps. Let the individual bricks merge so the façade reads as one surface."
+        },
+        {
+          "title": "Bouquets",
+          "body": "In a spring bouquet, a cream peony can disappear where it overlaps white wrapping. Pick a frame with a shadow between the two, then keep enough detail to hold that separation."
+        },
+        {
+          "title": "Wedding stationery",
+          "body": "For a painted venue vignette on a weekend itinerary, check the smallest version you plan to use. Thin porch posts that look clear on a monitor may become hard to read on the card."
+        }
+      ]
+    },
+    {
+      "id": "export-limits",
+      "title": "Size the finished print",
+      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends.",
+      "steps": [
+        {
+          "title": "Read both dimensions",
+          "body": "The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) defines width and height in pixels (accessed December 17, 2026). At 300 pixels per inch, a 3,600 by 2,400 pixel image covers 12 by 8 inches. For a square print, leave margins or choose which edges to crop."
+        },
+        {
+          "title": "Check the finished file",
+          "body": "Open the download itself before placing it in an invitation or sending it to a printer. Check its orientation and inspect the edges of the subject, not just the scaled-down view in the editor."
+        },
+        {
+          "title": "Recover from a large file",
+          "body": "If your browser runs out of memory, close other image-heavy tabs and retry. If it still cannot finish, make a smaller copy of the source rather than replacing the only original you have."
+        }
+      ]
+    },
+    {
+      "id": "choose-a-frame",
+      "title": "Pick a cleaner frame",
+      "body": "Compare shots from the same outing before committing to one. A small change in viewpoint can make more difference than a stronger filter.",
+      "items": [
+        {
+          "title": "Separate overlapping shapes",
+          "body": "At a harbor, choose the frame where a moored boat sits against open water rather than a tangle of other masts. That gap leaves its hull readable even when the reflection is loose."
+        },
+        {
+          "title": "Look for light behind edges",
+          "body": "For a cottage under trees, compare the roof against the backdrop in each shot. A lighter patch behind the eaves can define the building without making every branch an outline."
+        },
+        {
+          "title": "Make room for a border",
+          "body": "If you intend to mat the print, start with a frame that leaves breathing room at the edge. A chimney or flower already touching the frame is harder to protect when mounting it."
+        },
+        {
+          "title": "Choose the camera original",
+          "body": "A copy saved from a group chat can already have blocks around fine lines. If you still have the camera file, use that rather than asking the watercolor treatment to disguise those edges."
+        }
+      ]
+    },
+    {
+      "id": "paper-and-color",
+      "title": "Balance paper and color",
+      "body": "Paper grain is easiest to judge in a quiet area such as a pale wall. Look there first before deciding whether the painted surface needs more texture.",
+      "items": [
+        {
+          "title": "Treat shadows as shapes",
+          "body": "For a sunny street in Lisbon, inspect the shadow under a balcony as a single shape. If the railing and the shade become one dark patch, choose a frame where the railing catches light."
+        },
+        {
+          "title": "Keep texture in proportion",
+          "body": "For a small card, compare the texture at the scale the card will actually be read. Tiny marks that look like paper fibers on a large display can look like specks on a small illustration."
+        },
+        {
+          "title": "Leave space for lettering",
+          "body": "If the artwork will sit beneath a date or venue name, reserve a less busy part of the picture for that lettering. Keep the type separate in your layout so it stays sharp."
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "title": "Keep a set consistent",
+      "body": "Once you've settled on a look, Studio applies those settings across a batch on your device. Studio costs $5 a month and covers 500 images per billing month, with up to 20 images per job.",
+      "items": [
+        {
+          "title": "Preview one representative photo",
+          "body": "For a set of welcome cards, settle the look on a shot with both pale and dark areas before using it on the rest. [Explore batch editing](/pricing/) if you want to reuse that treatment across the set."
+        },
+        {
+          "title": "Know who handles what",
+          "body": "Photo to Watercolor is an independent site run by its owner. Read [Photo Privacy](/privacy/) for how picture editing is kept separate from account and payment records."
+        }
+      ]
+    },
+    {
+      "id": "back-to-editor",
+      "title": "Turn your photo into watercolor",
+      "body": "[Back to the watercolor editor](/#editor)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use a scan of a printed photograph?",
+      "answer": "Yes. Scan the print to a supported image format first. Remove any scanner-bed border in your scan software so it doesn't become a painted rectangle around the picture."
+    },
+    {
+      "question": "Can I print on textured watercolor paper?",
+      "answer": "Yes, if the paper is rated for your printer. Try a small proof before committing to a pack: the actual sheet can shift the look of pale colors compared with the screen."
+    },
+    {
+      "question": "Why do lines in my phone photo look doubled?",
+      "answer": "Inspect the source at close range for motion blur, especially around railings or twigs. If the original has two faint edges instead of one, a sharper frame from the same burst is a better starting point."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://phototowatercolor.com/#app",
+        "name": "Photo to Watercolor",
+        "url": "https://phototowatercolor.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a scan of a printed photograph?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Scan the print to a supported image format first. Remove any scanner-bed border in your scan software so it doesn't become a painted rectangle around the picture."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I print on textured watercolor paper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if the paper is rated for your printer. Try a small proof before committing to a pack: the actual sheet can shift the look of pale colors compared with the screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do lines in my phone photo look doubled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Inspect the source at close range for motion blur, especially around railings or twigs. If the original has two faint edges instead of one, a sharper frame from the same burst is a better starting point."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

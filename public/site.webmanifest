@@ -1,0 +1,16 @@
+{
+  "name": "Photo to Watercolor",
+  "short_name": "Photo to Watercolor",
+  "description": "Turn a photo into watercolor on your device. Adjust washes, detail and paper texture, compare both versions, and save a full-resolution PNG.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#82dfdf",
+  "theme_color": "#82dfdf",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

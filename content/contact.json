@@ -1,0 +1,29 @@
+{
+  "title": "Photo to Watercolor | Contact",
+  "description": "Contact the owner about an unexpected watercolor result, a feature request, Studio, or photo privacy.",
+  "h1": "Contact",
+  "heroText": "Use the form to send a message about your edit or ask a question. Photo to Watercolor is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor-help",
+      "title": "Editor help",
+      "body": "If pigment washes obscure a roofline or ink outlines look too heavy, tell the owner your browser, device, photo format and wash strength. Describe what you expected and what you saw without attaching the photo."
+    },
+    {
+      "id": "feature-requests",
+      "title": "Feature requests",
+      "body": "Describe the task you want the editor to handle, such as previewing how a bouquet’s aspect ratio will fit a panel on your wedding stationery. The site doesn’t provide printing or stationery layout services."
+    },
+    {
+      "id": "studio-and-privacy",
+      "title": "Studio and privacy",
+      "body": "For Studio questions, describe the workflow you need. For a privacy or deletion request, tell us which message or information the request concerns; leave out passwords and payment details. See [how photo privacy works](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://phototowatercolor.com/contact/"
+  }
+}

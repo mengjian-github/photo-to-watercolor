@@ -1,0 +1,69 @@
+{
+  "title": "Photo to Watercolor | Pricing",
+  "description": "Compare the free single-photo editor with Studio for batch watercolor projects.",
+  "h1": "Pricing",
+  "heroText": "Edit a favorite photo for free, or consider Studio when you have a whole set to finish.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Free is available now. Studio is not currently available to buy.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Adjust the watercolor finish and save a watermark-free PNG at the original pixel size. No account needed. [Open the free editor](/)."
+        },
+        {
+          "title": "Studio",
+          "body": "$5 a month. Apply a watercolor finish to a set of photos without opening them one by one. Monthly allowance: 500 images."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Use your typical project size to compare the plans.",
+      "table": {
+        "columns": [
+          "Workflow",
+          "Free",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Images per job",
+              "1",
+              "20"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Site ownership",
+      "body": "Photo to Watercolor is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will I be charged today?",
+      "answer": "No. This page does not collect a payment or ask for card details."
+    },
+    {
+      "question": "Do I need to cancel anything if I use Free?",
+      "answer": "No. Using Free does not start a subscription."
+    },
+    {
+      "question": "Where can I ask about a charge?",
+      "answer": "See the [refund policy](/refund/) for what to do if you see a charge you don’t recognize."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://phototowatercolor.com/pricing/"
+  }
+}

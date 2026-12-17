@@ -1,0 +1,52 @@
+{
+  "title": "Photo to Watercolor | Photo Privacy",
+  "description": "See what stays in your browser when you edit a photo and how account and payment information is handled separately.",
+  "h1": "Photo Privacy",
+  "heroText": "Photo to Watercolor is an independent site run by its owner. This policy separates the pictures you work on from the records needed to run the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "photo-files",
+      "title": "Photos and downloads",
+      "body": "The [editor](/) processes photos, previews and exports in your browser on your device without uploading them. The site does not keep those files after the edit; copies you save stay where you put them."
+    },
+    {
+      "id": "account-records",
+      "title": "Accounts and payment",
+      "body": "The free editor does not require an account. [Studio](/pricing/) costs $5 a month and covers 500 images per billing month, with up to 20 images per job.",
+      "items": [
+        {
+          "title": "Sign-in and usage",
+          "body": "The sign-in provider handles your email for account access, purchases, receipts and related notices. Account email is kept while your account is open and deleted on request after closure; subscription records track batch usage."
+        },
+        {
+          "title": "Checkout",
+          "body": "Stripe handles card details at its hosted checkout and retains them under its own policies. The site receives subscription status to verify access, not your card details."
+        },
+        {
+          "title": "Site activity",
+          "body": "Aggregate counts help show where editing or export fails. They do not include your photos or file names; see the [cookie policy](/cookies/) for how sign-in and checkout use cookies."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Your privacy requests",
+      "body": "Use the [contact form](/contact/) to ask for access, correction or deletion. For an account request, include the email you signed in with and tell us which record you want to address; don't attach private photos or card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Photo Privacy",
+        "url": "https://phototowatercolor.com/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Photo to Watercolor"
+        }
+      }
+    ]
+  }
+}
