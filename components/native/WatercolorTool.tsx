@@ -131,11 +131,6 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
     return () => worker.terminate();
   }, [fail, finishExport, startPreview]);
 
-  /* The tool region carries the capability hook the plan's contract names. */
-  useEffect(() => {
-    document.getElementById("editor")?.setAttribute("data-capability", "watercolor");
-  }, []);
-
   /* Repaint a moment after the visitor stops moving a control. */
   useEffect(() => {
     settingsRef.current = settings;
@@ -342,7 +337,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
 
   return (
     <div className="wc-tool-root" data-capability="watercolor" data-operation="tool-spec" data-state={frameState}>
-    <ToolFrame id="editor" label={chooseLabel} state={frameState} error={errorCode}>
+    <ToolFrame id="editor" label={chooseLabel} state={frameState} error={errorCode} className="ss-stack">
       {!photo ? (
         <>
           <div

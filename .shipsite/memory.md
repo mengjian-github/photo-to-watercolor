@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-17 · Only .wc-tool-root may carry data-capability="watercolor"/data-operation; never stamp them onto #editor (ToolFrame) at runtime, and give ToolFrame the kit ss-stack class for mobile control gaps. — why: QA's setup-surface check counts same-page surfaces (found 2 when an effect duplicated the markers on #editor); B1 measured stacked controls touching at 390px until ss-stack gave 12px gaps. (from run_b6676b0e-c72)
