@@ -74,7 +74,7 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 .ss-secondary[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 /* ---- the tool ---- */
-.ss-tool { background: var(--surface); border-color: color-mix(in srgb, var(--line) 45%, white); text-align: center; }
+.ss-tool { background: var(--surface); border: 0; text-align: center; }
 .ss-tool .ss-drop {
   border: 0; background: transparent;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
@@ -170,8 +170,8 @@ ol.ss-points > li + li { border-block-start: 1px solid var(--line); padding-bloc
 
 /* ---- plans (pricing) ---- */
 .ss-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-.ss-plan { background: var(--surface); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: none; }
-.ss-plan[data-featured] { background: var(--surface-alt); }
+.ss-plan { background: var(--surface); border: 0; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: none; }
+.ss-plan[data-featured] { background: var(--surface-alt); border: 0; box-shadow: none; }
 .ss-plan-name { margin: 0; font-size: 20px; }
 .ss-plan-price { margin: 0; display: flex; align-items: baseline; gap: 8px; }
 .ss-plan-amount { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -368,4 +368,5 @@ ol.ss-points > li + li { border-block-start: 1px solid var(--line); padding-bloc
 
 /* Leads break between phrases; legal prose keeps a 45-75 character measure. */
 .ss-lead { text-wrap: balance; }
-:root:has(.legal-page, .guide-page) { --ss-measure: 55ch; --ss-lead: var(--ss-measure); }
+:root:has(.legal-page) { --ss-measure: 55ch; --ss-lead: var(--ss-measure); }
+:root:has(.guide-page) { --ss-measure: 72ch; --ss-lead: 88ch; }
