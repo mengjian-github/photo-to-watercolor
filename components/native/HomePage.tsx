@@ -7,9 +7,7 @@ import { renderCopy } from "@/lib/render-copy";
 
 export function HomePage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
-  // The settings depth lives on /guide/ (linked below); home keeps what a visitor decides with.
-  const depthOnGuide = new Set(["scene-adjustments", "choose-a-frame", "paper-and-color"]);
-  const sections = content.sections.filter((section) => !depthOnGuide.has(section.id));
+  const sections = content.sections;
   const last = sections.at(-1);
 
   return (
@@ -60,7 +58,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </div>
             ) : null}
-            {section.steps && section.id !== "export-limits" ? (
+            {section.steps ? (
               <ol className="ss-points">
                 {section.steps.map((step) => (
                   <li key={step.title}>
