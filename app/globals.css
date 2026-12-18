@@ -93,7 +93,7 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 }
 .wc-filename { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
 .wc-start { margin-top: 4px; }
-.wc-sample-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; color: var(--muted); margin: 0; }
+.wc-sample-row { display: flex; flex-direction: column; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; color: var(--muted); margin: 0; }
 .wc-sample { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; background: none; border: 0; padding: 0; font-family: inherit; font-size: inherit; cursor: pointer; }
 .wc-sample:hover { color: #004552; }
 .wc-stage { display: flex; justify-content: center; touch-action: pan-y; }

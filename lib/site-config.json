@@ -207,6 +207,33 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-17"
+    },
+    {
+      "path": "/guide/",
+      "contentKey": "guide",
+      "title": "Watercolor Settings Guide | Photo to Watercolor",
+      "description": "How scene adjustments, framing, paper and export limits shape your watercolor result, explained step by step.",
+      "index": true,
+      "canonical": "/guide/",
+      "navLabel": "Settings guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/guide/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "02754ab776cdab409d37732ff54fff00bd8f5b38006cd04e91a3b813a4cd5e34",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:02754ab776cdab409d37732ff54fff00bd8f5b38006cd04e91a3b813a4cd5e34",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-18"
     }
   ],
   "nav": [
@@ -610,6 +637,38 @@
           }
         ]
       }
+    },
+    "/guide/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "真实联系表单及回执"
+          },
+          {
+            "type": "prose",
+            "source": "editor-help"
+          },
+          {
+            "type": "prose",
+            "source": "feature-requests"
+          },
+          {
+            "type": "prose",
+            "source": "studio-and-privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
   "capabilities": [],
@@ -785,6 +844,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Settings guide",
+          "href": "/guide/"
         }
       ]
     },
@@ -812,6 +875,7 @@
   ],
   "footerNote": "Photo to Watercolor is an independent site run by its owner.",
   "contactEmail": "hello@phototowatercolor.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -819,7 +883,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-NNDX4KN8MS",
     "clarity": "zuhjel56hu",

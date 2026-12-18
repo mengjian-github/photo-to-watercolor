@@ -1,0 +1,92 @@
+{
+  "h1": "Watercolor settings guide",
+  "title": "Watercolor Settings Guide | Photo to Watercolor",
+  "description": "How scene adjustments, framing, paper and export limits shape your watercolor result, explained step by step.",
+  "heroText": "Every setting the editor offers, explained in the order you reach for it.",
+  "sections": [
+    {
+      "id": "scene-adjustments",
+      "title": "Recipes by subject",
+      "body": "Judge the watercolor effect by what you want someone to notice first. A soft horizon and a crisp roofline call for different treatments.",
+      "items": [
+        {
+          "title": "Travel landscapes",
+          "body": "On a misty October walk in the Lake District, a pale hillside can sit almost against the sky. Keep the wash gentle enough that the ridge stays visible without adding a dark border."
+        },
+        {
+          "title": "Houses",
+          "body": "For a portrait of a brick row house, preserve window divisions and the silhouette of the front steps. Let the individual bricks merge so the façade reads as one surface."
+        },
+        {
+          "title": "Bouquets",
+          "body": "In a spring bouquet, a cream peony can disappear where it overlaps white wrapping. Pick a frame with a shadow between the two, then keep enough detail to hold that separation."
+        },
+        {
+          "title": "Wedding stationery",
+          "body": "For a painted venue vignette on a weekend itinerary, check the smallest version you plan to use. Thin porch posts that look clear on a monitor may become hard to read on the card."
+        }
+      ]
+    },
+    {
+      "id": "choose-a-frame",
+      "title": "Pick a cleaner frame",
+      "body": "Compare shots from the same outing before committing to one. A small change in viewpoint can make more difference than a stronger filter.",
+      "items": [
+        {
+          "title": "Separate overlapping shapes",
+          "body": "At a harbor, choose the frame where a moored boat sits against open water rather than a tangle of other masts. That gap leaves its hull readable even when the reflection is loose."
+        },
+        {
+          "title": "Look for light behind edges",
+          "body": "For a cottage under trees, compare the roof against the backdrop in each shot. A lighter patch behind the eaves can define the building without making every branch an outline."
+        },
+        {
+          "title": "Make room for a border",
+          "body": "If you intend to mat the print, start with a frame that leaves breathing room at the edge. A chimney or flower already touching the frame is harder to protect when mounting it."
+        },
+        {
+          "title": "Choose the camera original",
+          "body": "A copy saved from a group chat can already have blocks around fine lines. If you still have the camera file, use that rather than asking the watercolor treatment to disguise those edges."
+        }
+      ]
+    },
+    {
+      "id": "paper-and-color",
+      "title": "Balance paper and color",
+      "body": "Paper grain is easiest to judge in a quiet area such as a pale wall. Look there first before deciding whether the painted surface needs more texture.",
+      "items": [
+        {
+          "title": "Treat shadows as shapes",
+          "body": "For a sunny street in Lisbon, inspect the shadow under a balcony as a single shape. If the railing and the shade become one dark patch, choose a frame where the railing catches light."
+        },
+        {
+          "title": "Keep texture in proportion",
+          "body": "For a small card, compare the texture at the scale the card will actually be read. Tiny marks that look like paper fibers on a large display can look like specks on a small illustration."
+        },
+        {
+          "title": "Leave space for lettering",
+          "body": "If the artwork will sit beneath a date or venue name, reserve a less busy part of the picture for that lettering. Keep the type separate in your layout so it stays sharp."
+        }
+      ]
+    },
+    {
+      "id": "export-limits",
+      "title": "Size the finished print",
+      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends.",
+      "steps": [
+        {
+          "title": "Read both dimensions",
+          "body": "The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) defines width and height in pixels (accessed December 17, 2026). At 300 pixels per inch, a 3,600 by 2,400 pixel image covers 12 by 8 inches. For a square print, leave margins or choose which edges to crop."
+        },
+        {
+          "title": "Check the finished file",
+          "body": "Open the download itself before placing it in an invitation or sending it to a printer. Check its orientation and inspect the edges of the subject, not just the scaled-down view in the editor."
+        },
+        {
+          "title": "Recover from a large file",
+          "body": "If your browser runs out of memory, close other image-heavy tabs and retry. If it still cannot finish, make a smaller copy of the source rather than replacing the only original you have."
+        }
+      ]
+    }
+  ]
+}

@@ -81,6 +81,7 @@ const primary = {
   upgrade: "Upgrade",
   manage: "Manage",
   studioPricing: "Read Studio pricing",
+  guideLink: "Open the settings guide",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
