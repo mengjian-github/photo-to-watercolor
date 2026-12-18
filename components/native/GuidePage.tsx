@@ -110,7 +110,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
                 </div>
               ) : null}
               {section.items ? (
-              <div className="ss-grid ss-full">
+              <div className="ss-stack ss-full">
                 {section.items.map((item) => (
                   <article className="ss-flow" key={item.title}>
                     <h3>{item.title}</h3>
@@ -120,11 +120,13 @@ export function GuidePage({ content, config }: NativeRouteProps) {
               </div>
             ) : null}
             {section.steps ? (
-                <ol className="ss-grid ss-full">
+                <ol className="ss-points ss-full">
                   {section.steps.map((step) => (
-                    <li className="ss-flow" key={step.title}>
-                      <h3>{step.title}</h3>
-                      <p>{renderCopy(step.body)}</p>
+                    <li key={step.title}>
+                      <div className="ss-sidebar">
+                        <h3>{step.title}</h3>
+                        <p>{renderCopy(step.body)}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>

@@ -333,7 +333,7 @@
             },
             {
               "type": "tool",
-              "variant": "白色留白线穿过同一景物，投放与独立试样交接给调节和当前图",
+              "variant": "A white divider crosses the same scene. Dropping a photo or trying the separate sample leads to adjustments and the current image.",
               "capability": "watercolor"
             },
             {
@@ -438,7 +438,7 @@
           },
           {
             "type": "actions",
-            "variant": "真实联系表单及回执"
+            "variant": "Contact form and submission receipt"
           },
           {
             "type": "prose",
@@ -577,7 +577,7 @@
               },
               {
                 "type": "tool",
-                "variant": "白色留白线穿过同一景物，投放与独立试样交接给调节和当前图",
+                "variant": "A white divider crosses the same scene. Dropping a photo or trying the separate sample leads to adjustments and the current image.",
                 "capability": "watercolor"
               },
               {
@@ -650,7 +650,7 @@
           },
           {
             "type": "actions",
-            "variant": "真实联系表单及回执"
+            "variant": "Contact form and submission receipt"
           },
           {
             "type": "prose",

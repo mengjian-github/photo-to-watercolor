@@ -126,8 +126,10 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <ol className="ss-points">
                 {section.steps.map((step) => (
                   <li key={step.title}>
-                    <h3>{step.title}</h3>
-                    <p>{renderCopy(step.body)}</p>
+                    <div className="ss-sidebar">
+                      <h3>{step.title}</h3>
+                      <p>{renderCopy(step.body)}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
