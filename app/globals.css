@@ -250,7 +250,21 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
   .contact-page .contact-form-wrap { padding: 22px; }
   .legal-page .page-intro, .pricing-page .page-intro, .contact-page .page-intro { padding-top: 44px; }
   .ss-fields[data-columns="2"], .wc-example-pair { grid-template-columns: 1fr; }
-  .wc-actions { flex-direction: column; align-items: stretch; }
+  /* Phone tool flow reads in the order it is used: file and settings (inputs), the start/export
+     action, then the result, its controls and the feedback line. The actions wrapper dissolves so
+     the export action and the quiet row each take their own place in the kit stack; spacing reuses
+     the stack's own flow variable. Desktop keeps the live preview above the settings. */
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-loaded { order: 0; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-error { order: 1; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-fields { order: 2; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-actions { display: contents; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-actions > .ss-action { order: 3; margin-block-start: var(--flow-space, var(--ss-related)); }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-progress { order: 4; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-stage { order: 5; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-status { order: 6; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-split { order: 7; }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-actions > .wc-quiet { order: 8; margin-block-start: var(--flow-space, var(--ss-related)); }
+  .wc-tool-root .ss-stack:has(> .wc-loaded) > .wc-feedback { order: 9; }
   .wc-actions .ss-action, .wc-actions .ss-primary { width: 100%; }
   .wc-quiet { justify-content: space-between; }
   .wc-quiet .ss-secondary { flex: 1 1 auto; }

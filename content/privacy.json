@@ -27,7 +27,16 @@
           "title": "Site activity",
           "body": "Aggregate counts help show where editing or export fails. They do not include your photos or file names; see the [cookie policy](/cookies/) for how sign-in and checkout use cookies."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["Record", "Who holds it", "What the site keeps"],
+        "rows": [
+          { "cells": ["Photos, previews and exports", "Your browser, on your device", "Nothing — files are not uploaded or kept after the edit"] },
+          { "cells": ["Account email", "The sign-in provider", "Kept while your account is open; deleted on request after closure"] },
+          { "cells": ["Card details", "Stripe, at its hosted checkout", "Subscription status only, never card details"] },
+          { "cells": ["Job summaries", "The site, as aggregate counts", "Length, format and success — never a file's content or name"] }
+        ]
+      }
     },
     {
       "id": "privacy-requests",

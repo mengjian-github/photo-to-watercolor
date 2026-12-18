@@ -12,6 +12,7 @@ export function PrivacyPage({ content, config }: NativeRouteProps) {
       {content.sections.map((section, index) => <Section key={section.id} id={section.id} title={section.title} band={index === 1} aside={section.id === "photo-files" ? <div className="privacy-mark" aria-hidden="true"><span /><span /><span /></div> : undefined}>
         <p>{renderCopy(section.body ?? "")}</p>
         {section.items?.length ? <div className="privacy-records">{section.items.map(item => <article key={item.title}><h3>{item.title}</h3><p>{renderCopy(item.body)}</p></article>)}</div> : null}
+        {section.table ? <div className="ss-scroll"><table className="ss-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div> : null}
       </Section>)}
     </div>
     <Section id="privacy-editor" title={ui.backToEditor}><p><a className="ss-primary" href="/#top">{ui.paintPhoto}</a></p></Section>
