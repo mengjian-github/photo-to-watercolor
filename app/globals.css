@@ -211,14 +211,14 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 
 /* ---- inner pages: each role gets a composed reading surface ---- */
 .ss-header .ss-header-actions:empty { display: none; }
-.legal-page .page-intro, .pricing-page .page-intro, .contact-page .page-intro {
+.legal-page .page-intro, .pricing-page .page-intro, .contact-page .page-intro, .guide-page .page-intro {
   max-width: 1200px; margin: 0 auto; padding: 64px 0 40px; display: block;
 }
-.legal-page .page-intro h1, .pricing-page .page-intro h1, .contact-page .page-intro h1 {
+.legal-page .page-intro h1, .pricing-page .page-intro h1, .contact-page .page-intro h1, .guide-page .page-intro h1 {
   font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.25rem);
   line-height: 1.05; max-width: 17ch; margin: 0 0 20px; text-wrap: balance;
 }
-.legal-page .page-intro p, .pricing-page .page-intro p, .contact-page .page-intro p {
+.legal-page .page-intro p, .pricing-page .page-intro p, .contact-page .page-intro p, .guide-page .page-intro p {
   max-width: 70ch; font-size: 18px; line-height: 1.65; margin: 0; text-wrap: pretty;
 }
 .contact-page .contact-layout {
@@ -255,7 +255,7 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 @media (max-width: 640px) {
   .contact-page .contact-layout { grid-template-columns: 1fr; }
   .contact-page .contact-form-wrap { padding: 22px; }
-  .legal-page .page-intro, .pricing-page .page-intro, .contact-page .page-intro { padding-top: 44px; }
+  .legal-page .page-intro, .pricing-page .page-intro, .contact-page .page-intro, .guide-page .page-intro { padding-top: 44px; }
   .ss-fields[data-columns="2"], .wc-example-pair { grid-template-columns: 1fr; }
   /* Phone tool flow reads in the order it is used: file and settings (inputs), the start/export
      action, then the result, its controls and the feedback line. The actions wrapper dissolves so
