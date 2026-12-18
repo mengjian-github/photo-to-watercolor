@@ -128,6 +128,9 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 
 /* ---- sections & copy ---- */
 .ss-points li > p { grid-column: 1 / -1; min-width: 0; }
+/* Comparison-table column headers keep a readable measure ("Free (available now)" broke into
+   three 107px lines at 390px); .ss-scroll already lets the table scroll on narrow screens. */
+.ss-scroll .ss-table thead th { min-inline-size: 16ch; }
 .ss-band { background: var(--surface-alt); }
 .wc-steps, .wc-items { padding-left: 1.4em; display: grid; gap: 12px; margin: 0; }
 .wc-steps li::marker { color: var(--accent); font-weight: 700; }
