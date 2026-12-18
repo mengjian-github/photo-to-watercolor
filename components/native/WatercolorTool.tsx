@@ -360,18 +360,17 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
           </div>
           {errorLine}
           <div className="ss-action wc-start">
-            <a
-              href="/#editor"
+            <button
+              type="button"
               className="ss-primary"
-              aria-disabled="true"
-              onClick={(event) => { event.preventDefault(); inputRef.current?.click(); }}
+              onClick={() => inputRef.current?.click()}
             >
               {chooseLabel}
-            </a>
+            </button>
             <p className="ss-hint">{strings.wcFormats}</p>
           </div>
           <p className="wc-sample-row">
-            <a href="/#sample" id="sample" className="wc-sample" onClick={(event) => { event.preventDefault(); void loadSample(); }}>{sampleLabel}</a>
+            <button type="button" id="sample" className="wc-sample" onClick={() => { void loadSample(); }}>{sampleLabel}</button>
             <span className="wc-privacy">{strings.privacy}</span>
           </p>
         </>

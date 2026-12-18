@@ -22,7 +22,44 @@ export function HomePage({ content, config }: NativeRouteProps) {
           />
         </HeroTool>
 
-        {sections.slice(0, -1).map((section, index) => (
+        {sections.slice(0, -1).map((section, index) => {
+          // The two photography-composition guides are depth, not a decision the
+          // visitor makes here. Keep every word and item, but fold them behind a
+          // labeled disclosure so the home reads at a glance; the full guide opens
+          // in place (the kit's FAQ pattern) rather than lengthening the page.
+          if (section.id === "scene-adjustments" || section.id === "choose-a-frame" || section.id === "paper-and-color") {
+            return (
+              <Section key={section.id} id={section.id} className="ss-depth">
+                <details className="ss-faq-item">
+                  <summary>{section.title}</summary>
+                  <div className="ss-faq-answer">
+                    <p>{renderCopy(section.body)}</p>
+                    {section.id === "scene-adjustments" && section.items ? (
+                      <Cards>
+                        {section.items.map((item) => (
+                          <article className="wc-card" key={item.title}>
+                            <h3>{item.title}</h3>
+                            <p>{renderCopy(item.body)}</p>
+                          </article>
+                        ))}
+                      </Cards>
+                    ) : null}
+                    {section.id !== "scene-adjustments" && section.items ? (
+                      <div className="ss-points">
+                        {section.items.map((item) => (
+                          <article key={item.title}>
+                            <h3>{item.title}</h3>
+                            <p>{renderCopy(item.body)}</p>
+                          </article>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </details>
+              </Section>
+            );
+          }
+          return (
           <Section
             key={section.id}
             id={section.id}
@@ -81,7 +118,8 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <a className="ss-text-link" href="/pricing/">{ui.studioPricing}</a>
             ) : null}
           </Section>
-        ))}
+          );
+        })}
 
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
