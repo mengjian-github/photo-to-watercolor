@@ -1,1 +1,159 @@
-{"h1": "Watercolor settings guide", "title": "Watercolor Settings Guide | Photo to Watercolor", "description": "How scene adjustments, framing, paper and export limits shape your watercolor result, explained step by step.", "heroText": "When a painting comes out wrong, one setting is usually responsible — the fixes below show one change at a time. Every setting the editor offers, explained in the order you reach for it.", "sections": [{"id": "same-photo", "title": "One photo, one change at a time", "body": "Every pair below comes from the bundled lake sample, rendered by the editor's own painter at the same crop. The baseline is the editor's starting settings: Wash strength 55, Detail 60, Paper texture 25, Ink outlines Off. Each comparison changes exactly one control, so the difference you see belongs to that setting alone."}, {"id": "wash", "title": "The painting looks flat and chalky", "body": "Too little wash. At a low **Wash strength** the pigment barely pools: shadows stay pale, sky and water read as the same white, and the picture looks dusted rather than painted. Watch the treeline and its reflection — thin gray smudges before, deep connected washes after, with light paper still breathing between them.", "steps": [{"title": "Reproduce the before", "body": "In the [editor](/#editor), press **Try a sample** — it loads this photo at the baseline above."}, {"title": "Raise the wash alone", "body": "Drag **Wash strength** from 55 to 85 and touch nothing else. The preview repaints with deeper, better-connected washes."}, {"title": "Judge the darks", "body": "Compare with the pair above: the treeline and reflection should gain depth while the sky keeps its light. If midtones start to clog, settle between the two values."}]}, {"id": "detail", "title": "Small shapes melt into each other", "body": "Too little detail. **Detail** decides how much small structure survives the wash. At 60 the far shoreline and thin branches blur into their neighbors; at 95 the same edges hold their place while the large washes stay soft. Find the smallest shape you still want to recognize — a trunk, a post, a gap between trees — and check that it reads.", "steps": [{"title": "Reproduce the before", "body": "Load the sample with **Try a sample** and keep the baseline above."}, {"title": "Raise Detail alone", "body": "Drag **Detail** from 60 to 95. The wash stays equally soft; only the small structure sharpens."}, {"title": "Judge the fine edges", "body": "Look at the far shoreline and the thinnest branches. They should separate from their neighbors without the picture starting to look traced. If it turns busy, back off toward 60."}]}, {"id": "ink", "title": "The subject dissolves into the background", "body": "No line to hold the shapes. Washes alone can leave a shoreline or a trunk sharing the same value as what sits behind it. **Ink outlines** draws a thin line along strong edges: Off, shapes lean on color contrast alone; On, each reads separately. Reach for it when the subject still merges after wash and detail are right — it is not a fix for a weak wash.", "steps": [{"title": "Reproduce the before", "body": "Load the sample with **Try a sample** and keep the baseline above."}, {"title": "Switch the ink on", "body": "Set **Ink outlines** to On and change nothing else. A drawn line appears along the strong edges."}, {"title": "Judge the line", "body": "The shoreline and trunks should read separately from the background. If every texture grows a border, turn it Off and fix wash and detail first."}]}, {"id": "scene-adjustments", "title": "Recipes by subject", "body": "Judge the watercolor effect by what you want someone to notice first. A soft horizon and a crisp roofline call for different treatments.", "items": [{"title": "Travel landscapes", "body": "On a misty October walk in the Lake District, a pale hillside can sit almost against the sky. Keep the wash gentle enough that the ridge stays visible without adding a dark border."}, {"title": "Houses", "body": "For a portrait of a brick row house, preserve window divisions and the silhouette of the front steps. Let the individual bricks merge so the façade reads as one surface."}, {"title": "Bouquets", "body": "In a spring bouquet, a cream peony can disappear where it overlaps white wrapping. Pick a frame with a shadow between the two, then keep enough detail to hold that separation."}, {"title": "Wedding stationery", "body": "For a painted venue vignette on a weekend itinerary, check the smallest version you plan to use. Thin porch posts that look clear on a monitor may become hard to read on the card."}]}, {"id": "choose-a-frame", "title": "Pick a cleaner frame", "body": "Compare shots from the same outing before committing to one. A small change in viewpoint can make more difference than a stronger filter.", "items": [{"title": "Separate overlapping shapes", "body": "At a harbor, choose the frame where a moored boat sits against open water rather than a tangle of other masts. That gap leaves its hull readable even when the reflection is loose."}, {"title": "Look for light behind edges", "body": "For a cottage under trees, compare the roof against the backdrop in each shot. A lighter patch behind the eaves can define the building without making every branch an outline."}, {"title": "Make room for a border", "body": "If you intend to mat the print, start with a frame that leaves breathing room at the edge. A chimney or flower already touching the frame is harder to protect when mounting it."}, {"title": "Choose the camera original", "body": "A copy saved from a group chat can already have blocks around fine lines. If you still have the camera file, use that rather than asking the watercolor treatment to disguise those edges."}]}, {"id": "paper-and-color", "title": "Balance paper and color", "body": "Paper grain is easiest to judge in a quiet area such as a pale wall. Look there first before deciding whether the painted surface needs more texture.", "items": [{"title": "Treat shadows as shapes", "body": "For a sunny street in Lisbon, inspect the shadow under a balcony as a single shape. If the railing and the shade become one dark patch, choose a frame where the railing catches light."}, {"title": "Keep texture in proportion", "body": "For a small card, compare the texture at the scale the card will actually be read. Tiny marks that look like paper fibers on a large display can look like specks on a small illustration."}, {"title": "Leave space for lettering", "body": "If the artwork will sit beneath a date or venue name, reserve a less busy part of the picture for that lettering. Keep the type separate in your layout so it stays sharp."}]}, {"id": "export-limits", "title": "Size the finished print", "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends.", "steps": [{"title": "Read both dimensions", "body": "The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) defines width and height in pixels (accessed December 17, 2026). At 300 pixels per inch, a 3,600 by 2,400 pixel image covers 12 by 8 inches. For a square print, leave margins or choose which edges to crop."}, {"title": "Check the finished file", "body": "Open the download itself before placing it in an invitation or sending it to a printer. Check its orientation and inspect the edges of the subject, not just the scaled-down view in the editor."}, {"title": "Recover from a large file", "body": "If your browser runs out of memory, close other image-heavy tabs and retry. If it still cannot finish, make a smaller copy of the source rather than replacing the only original you have."}]}, {"id": "back-to-editor", "title": "Try it on your own photo", "body": "The controls behave the same on any photo. [Back to the editor](/#editor) — load your own picture or press **Try a sample**, change one setting at a time, and press **Export PNG** when the painting reads the way you want."}]}
+{
+  "h1": "Watercolor settings guide",
+  "title": "Watercolor Settings Guide | Photo to Watercolor",
+  "description": "How scene adjustments, framing, paper and export limits shape your watercolor result, explained step by step.",
+  "heroText": "Follow the treeline and its reflection in the same lake crop. After the original and watercolor, each pair changes one control.",
+  "sections": [
+    {
+      "id": "same-photo",
+      "title": "Which setting should I change first?",
+      "body": "Start with **Wash strength** for broad areas of color, **Detail** for small marks or **Ink outlines** for dark edges. The starting settings are Wash strength 55, Detail 60, Paper texture 25 and Ink outlines Off."
+    },
+    {
+      "id": "wash",
+      "title": "When the subject blends into the background",
+      "body": "If the trees merge with their reflection under a heavy wash, lower **Wash strength** from 85 to 55. Stop when you can follow the shoreline without losing the soft color in the water.",
+      "items": [
+        {
+          "title": "Judge the darks",
+          "body": "Trace the strip of land between the trees and the lake. Look for a break between the two dark shapes, even where the reflection is strongest. The sky should still look light."
+        },
+        {
+          "title": "The painting looks flat and chalky",
+          "body": "Too little wash leaves pale shadows. If the sky and water look like the same white paper, read the pair from right to left. Raise **Wash strength** alone toward 85."
+        },
+        {
+          "title": "Keep the sky light",
+          "body": "Look for deeper, connected washes in the treeline. If the middle tones start to run together, settle between the two values."
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "When small details distract from the subject",
+      "body": "Lower **Detail** from 95 to 60 so individual branches draw less attention. Check the smallest gap between trees you want to keep. If it closes, move the slider back up a little.",
+      "items": [
+        {
+          "title": "Judge the fine edges",
+          "body": "Look at the far shore first, then at the thinnest branches. A few branches can disappear into the wash as long as you can still tell where one group of trees ends and another begins."
+        },
+        {
+          "title": "Small shapes melt into each other",
+          "body": "Follow the pair in reverse. Raise **Detail** alone toward 95 to separate a trunk or post from its neighbors while keeping the broad areas of color soft."
+        },
+        {
+          "title": "Check the whole scene",
+          "body": "Check the whole scene again. If every twig looks traced and your eye jumps away from the shoreline, back off toward 60."
+        }
+      ]
+    },
+    {
+      "id": "ink",
+      "title": "When ink lines overpower the color",
+      "body": "Switch **Ink outlines** from On to Off. Look for the change where the trees meet the sky. Color should define the silhouette without a heavy border.",
+      "items": [
+        {
+          "title": "Judge the line",
+          "body": "Compare the outline of a trunk with the marks inside its reflection. Ink follows strong edges throughout the photo, so it can draw attention to ripples as well as to the trees."
+        },
+        {
+          "title": "The subject dissolves into the background",
+          "body": "A trunk can share the same lightness as the hillside behind it. If wash and detail already look right, switch **Ink outlines** back to On without moving the sliders."
+        },
+        {
+          "title": "Let color carry the shape",
+          "body": "Keep the line if it separates the shoreline and trunks. If every texture grows a border, turn it Off. Ink will not restore the depth of a weak wash."
+        }
+      ]
+    },
+    {
+      "id": "back-to-editor",
+      "title": "Try the same comparison in the editor",
+      "body": "[Open the editor](/#editor) and choose **Try the sample** for this lake, or load your own photo. Keep the same photo and use **Reset** between pairs. Set wash, detail or ink to the Before value, then change only that control to After. Use **Before / After** to compare the original photo with the watercolor preview before you choose **Export PNG**."
+    },
+    {
+      "id": "scene-adjustments",
+      "title": "Recipes by subject",
+      "body": "Judge the watercolor effect by what you want someone to notice first. A soft horizon and a crisp roofline call for different treatments.",
+      "items": [
+        {
+          "title": "Travel landscapes",
+          "body": "On a misty October walk in the Lake District, a pale hillside can sit almost against the sky. Keep the wash gentle enough that the ridge stays visible without adding a dark border."
+        },
+        {
+          "title": "Houses",
+          "body": "For a portrait of a brick row house, preserve window divisions and the silhouette of the front steps. Let the individual bricks merge so the façade reads as one surface."
+        },
+        {
+          "title": "Bouquets",
+          "body": "In a spring bouquet, a cream peony can disappear where it overlaps white wrapping. Pick a frame with a shadow between the two, then keep enough detail to hold that separation."
+        },
+        {
+          "title": "Wedding stationery",
+          "body": "For a painted venue vignette on a weekend itinerary, check the smallest version you plan to use. Thin porch posts that look clear on a monitor may become hard to read on the card."
+        }
+      ]
+    },
+    {
+      "id": "choose-a-frame",
+      "title": "Pick a cleaner frame",
+      "body": "Compare shots from the same outing before committing to one. A small change in viewpoint can make more difference than a stronger filter.",
+      "items": [
+        {
+          "title": "Separate overlapping shapes",
+          "body": "At a harbor, choose the frame where a moored boat sits against open water rather than a tangle of other masts. That gap leaves its hull readable even when the reflection is loose."
+        },
+        {
+          "title": "Look for light behind edges",
+          "body": "For a cottage under trees, compare the roof against the backdrop in each shot. A lighter patch behind the eaves can define the building without making every branch an outline."
+        },
+        {
+          "title": "Make room for a border",
+          "body": "If you intend to mat the print, start with a frame that leaves breathing room at the edge. A chimney or flower already touching the frame is harder to protect when mounting it."
+        },
+        {
+          "title": "Choose the camera original",
+          "body": "A copy saved from a group chat can already have blocks around fine lines. If you still have the camera file, use that rather than asking the watercolor treatment to disguise those edges."
+        }
+      ]
+    },
+    {
+      "id": "paper-and-color",
+      "title": "Balance paper and color",
+      "body": "Paper grain is easiest to judge in a quiet area such as a pale wall. Look there first before deciding whether the painted surface needs more texture.",
+      "items": [
+        {
+          "title": "Treat shadows as shapes",
+          "body": "For a sunny street in Lisbon, inspect the shadow under a balcony as a single shape. If the railing and the shade become one dark patch, choose a frame where the railing catches light."
+        },
+        {
+          "title": "Keep texture in proportion",
+          "body": "For a small card, compare the texture at the scale the card will actually be read. Tiny marks that look like paper fibers on a large display can look like specks on a small illustration."
+        },
+        {
+          "title": "Leave space for lettering",
+          "body": "If the artwork will sit beneath a date or venue name, reserve a less busy part of the picture for that lettering. Keep the type separate in your layout so it stays sharp."
+        }
+      ]
+    },
+    {
+      "id": "export-limits",
+      "title": "Size the finished print",
+      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends.",
+      "steps": [
+        {
+          "title": "Read both dimensions",
+          "body": "The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) defines width and height in pixels (accessed December 17, 2026). At 300 pixels per inch, a 3,600 by 2,400 pixel image covers 12 by 8 inches. For a square print, leave margins or choose which edges to crop."
+        },
+        {
+          "title": "Check the finished file",
+          "body": "Open the download itself before placing it in an invitation or sending it to a printer. Check its orientation and inspect the edges of the subject, not just the scaled-down view in the editor."
+        },
+        {
+          "title": "Recover from a large file",
+          "body": "If your browser runs out of memory, close other image-heavy tabs and retry. If it still cannot finish, make a smaller copy of the source rather than replacing the only original you have."
+        }
+      ]
+    }
+  ]
+}

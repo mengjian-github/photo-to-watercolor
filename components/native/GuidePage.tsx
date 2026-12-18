@@ -22,43 +22,43 @@ const PAIRS: Record<string, { before: PairImage; after: PairImage }> = {
       src: "/images/guide/guide-baseline.jpg",
       alt: BASELINE_ALT,
       caption:
-        "Baseline — the editor's starting settings, stated above.",
+        "Baseline: the editor's starting settings, stated above.",
     },
   },
   wash: {
     before: {
-      src: "/images/guide/guide-baseline.jpg",
-      alt: BASELINE_ALT,
-      caption: "Before — the baseline above.",
-    },
-    after: {
       src: "/images/guide/guide-wash.jpg",
       alt: "The same crop with Wash strength raised to 85; every other setting unchanged.",
-      caption: "After — Wash strength 85. Every other control unchanged.",
+      caption: "Before: Wash strength 85",
+    },
+    after: {
+      src: "/images/guide/guide-baseline.jpg",
+      alt: BASELINE_ALT,
+      caption: "After: Wash strength 55",
     },
   },
   detail: {
     before: {
-      src: "/images/guide/guide-baseline.jpg",
-      alt: BASELINE_ALT,
-      caption: "Before — the baseline above.",
-    },
-    after: {
       src: "/images/guide/guide-detail.jpg",
       alt: "The same crop with Detail raised to 95; every other setting unchanged.",
-      caption: "After — Detail 95. Every other control unchanged.",
+      caption: "Before: Detail 95",
+    },
+    after: {
+      src: "/images/guide/guide-baseline.jpg",
+      alt: BASELINE_ALT,
+      caption: "After: Detail 60",
     },
   },
   ink: {
     before: {
-      src: "/images/guide/guide-baseline.jpg",
-      alt: BASELINE_ALT,
-      caption: "Before — the baseline above.",
-    },
-    after: {
       src: "/images/guide/guide-ink.jpg",
       alt: "The same crop with Ink outlines switched On; every other setting unchanged.",
-      caption: "After — Ink outlines On. Every other control unchanged.",
+      caption: "Before: Ink outlines On",
+    },
+    after: {
+      src: "/images/guide/guide-baseline.jpg",
+      alt: BASELINE_ALT,
+      caption: "After: Ink outlines Off",
     },
   },
 };
@@ -110,9 +110,9 @@ export function GuidePage({ content, config }: NativeRouteProps) {
                 </div>
               ) : null}
               {section.items ? (
-              <div className="ss-points">
+              <div className="ss-grid ss-full">
                 {section.items.map((item) => (
-                  <article key={item.title}>
+                  <article className="ss-flow" key={item.title}>
                     <h3>{item.title}</h3>
                     <p>{renderCopy(item.body)}</p>
                   </article>
@@ -120,9 +120,9 @@ export function GuidePage({ content, config }: NativeRouteProps) {
               </div>
             ) : null}
             {section.steps ? (
-                <ol className="ss-points">
+                <ol className="ss-grid ss-full">
                   {section.steps.map((step) => (
-                    <li key={step.title}>
+                    <li className="ss-flow" key={step.title}>
                       <h3>{step.title}</h3>
                       <p>{renderCopy(step.body)}</p>
                     </li>
