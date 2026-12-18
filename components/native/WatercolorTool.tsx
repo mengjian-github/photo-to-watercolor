@@ -461,6 +461,11 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
               </button>
             </div>
           </div>
+          {phase === "ready" ? (
+            <p className="ss-hint wc-feedback" data-shipsite-review-prompt data-shipsite-moment="success">
+              {strings.feedbackPrompt} <a href="/contact/">{strings.feedbackLink}</a> {strings.feedbackNote}
+            </p>
+          ) : null}
         </>
       )}
       <canvas ref={downloadCanvasRef} data-output="download" className="wc-download" aria-hidden="true" />

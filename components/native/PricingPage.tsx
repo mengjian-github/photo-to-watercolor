@@ -10,11 +10,25 @@ export function PricingPage({ content, config }: NativeRouteProps) {
     <header className="page-intro ss-container"><h1>{content.h1}</h1><p>{renderCopy(content.heroText)}</p></header>
     {content.sections.map(section => <Section key={section.id} id={section.id === "studio-payments" ? "plans" : section.id} title={section.title} band={section.id === "trust"}>
       <p>{renderCopy(section.body ?? "")}</p>
-      {section.id === "plans" ? <Plans>{section.items?.map(item => {
+      {section.id === "plans" ? <div data-shipsite-paywall data-shipsite-offer="studio" data-shipsite-moment="page"><Plans>{section.items?.map(item => {
         const studio = item.title === "Studio";
         const sentences = item.body.split(/(?<=\.)\s+/);
         return <PlanCard key={item.title} name={item.title} price={studio ? "$5" : "$0"} period={studio ? ui.perMonth : undefined} terms={sentences.slice(1).join(" ")} featured={!studio} action={!studio ? <a className="ss-secondary" href="/#top">{ui.openFreeEditor}</a> : <span className="plan-unavailable">{ui.comingSoon}</span>} />;
-      })}</Plans> : null}
+      })}</Plans></div> : null}
+      {section.id === "sample" ? (
+        <div className="wc-example">
+          <div className="wc-example-pair ss-full">
+            <figure>
+              <img src="/example-before.jpg" alt={ui.exampleOriginalAlt} width="900" height="563" loading="lazy" />
+              <figcaption>{ui.exampleOriginal}</figcaption>
+            </figure>
+            <figure>
+              <img src="/example-after.jpg" alt={ui.examplePaintedAlt} width="900" height="563" loading="lazy" />
+              <figcaption>{ui.examplePainted}</figcaption>
+            </figure>
+          </div>
+        </div>
+      ) : null}
       {section.table ? <div className="ss-scroll"><table className="ss-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map((row, index) => <tr key={index}>{row.cells.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div> : null}
     </Section>)}
     {content.faq?.length ? <Section id="pricing-faq" title={ui.faqTitle}><Faq items={content.faq} /></Section> : null}

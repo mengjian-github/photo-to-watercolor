@@ -16,19 +16,24 @@
         },
         {
           "title": "Studio",
-          "body": "$5 a month. Apply a watercolor finish to a set of photos without opening them one by one. Monthly allowance: 500 images."
+          "body": "$5 a month. Apply a watercolor finish to a set of photos without opening them one by one. Up to 20 images per job. Monthly allowance: 500 images. Planned, not available to buy yet."
         }
       ]
     },
     {
+      "id": "sample",
+      "title": "A real result from the editor",
+      "body": "The bundled lake sample, painted by the free editor with its default settings — the same finish Studio would apply across a set. [Try it on your own photo](/#editor)."
+    },
+    {
       "id": "comparison",
       "title": "Compare plans",
-      "body": "Use your typical project size to compare the plans.",
+      "body": "The arithmetic for a 100-photo project: Free takes one photo per job, so 100 jobs; Studio takes 20 per job, so 100 ÷ 20 = 5 jobs. Recompute it for your own set: jobs = photos ÷ images per job.",
       "table": {
         "columns": [
           "Workflow",
-          "Free",
-          "Studio"
+          "Free (available now)",
+          "Studio (planned)"
         ],
         "rows": [
           {
@@ -36,6 +41,27 @@
               "Images per job",
               "1",
               "20"
+            ]
+          },
+          {
+            "cells": [
+              "Jobs to finish 100 photos",
+              "100",
+              "5"
+            ]
+          },
+          {
+            "cells": [
+              "Rounds of settings for 100 photos",
+              "100",
+              "5"
+            ]
+          },
+          {
+            "cells": [
+              "Monthly allowance",
+              "No monthly cap",
+              "500 images"
             ]
           }
         ]
@@ -55,6 +81,18 @@
     {
       "question": "Do I need to cancel anything if I use Free?",
       "answer": "No. Using Free does not start a subscription."
+    },
+    {
+      "question": "How would Studio billing work?",
+      "answer": "Studio is planned at $5 per month, billed in advance and renewing monthly until cancelled. It is not on sale yet, so nothing can be charged today."
+    },
+    {
+      "question": "How would I cancel Studio?",
+      "answer": "The confirmed policy is cancel at any time from your account, with no further charges; the period you already paid for stays usable to its end. Accounts and Studio are not open yet."
+    },
+    {
+      "question": "What is the confirmed refund policy?",
+      "answer": "Within 14 days of a Studio charge, a billing period whose image allowance is unused is refunded in full through the contact form. The [refund policy](/refund/) states the full confirmed terms."
     },
     {
       "question": "Where can I ask about a charge?",

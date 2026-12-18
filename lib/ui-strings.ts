@@ -50,7 +50,7 @@ const primary = {
   backToEditor: "Back to the editor",
   paintPhoto: "Paint a photo",
   openFreeEditor: "Open the free editor",
-  comingSoon: "Studio is planned, not available for purchase",
+  comingSoon: "Coming soon",
   perMonth: "per month",
   termsIndex: "On this page",
   photoPrivacy: "Read Photo Privacy",
@@ -82,6 +82,9 @@ const primary = {
   manage: "Manage",
   studioPricing: "Read Studio pricing",
   guideLink: "Open the settings guide",
+  feedbackPrompt: "Happy with the result?",
+  feedbackLink: "Send the owner optional feedback",
+  feedbackNote: "— the form sends your words, never your photo.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
