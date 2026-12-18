@@ -1,1 +1,82 @@
-{}
+{
+  "/images/guide/guide-baseline.jpg": {
+    "width": 800,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/guide/guide-baseline.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide/guide-baseline.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/guide/guide-detail.jpg": {
+    "width": 800,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/guide/guide-detail.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide/guide-detail.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/guide/guide-ink.jpg": {
+    "width": 800,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/guide/guide-ink.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide/guide-ink.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/guide/guide-source.jpg": {
+    "width": 800,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/guide/guide-source.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide/guide-source.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/guide/guide-wash.jpg": {
+    "width": 800,
+    "height": 500,
+    "variants": [
+      {
+        "src": "/images/derived/guide/guide-wash.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/guide/guide-wash.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

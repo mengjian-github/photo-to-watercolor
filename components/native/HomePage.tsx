@@ -5,6 +5,69 @@ import { WatercolorTool } from "./WatercolorTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
 
+function SectionVisual({ id }: { id: string }) {
+  if (id === "scene-adjustments") {
+    return (
+      <div className="ss-scroll">
+        <table className="ss-table">
+          <thead><tr><th>Subject</th><th>What to check</th></tr></thead>
+          <tbody>
+            <tr><td>Travel landscapes</td><td>the ridge stays visible without a dark border</td></tr>
+            <tr><td>Houses</td><td>window divisions and the front steps; let bricks merge</td></tr>
+            <tr><td>Bouquets</td><td>a shadow between overlapping pale shapes</td></tr>
+            <tr><td>Wedding stationery</td><td>the smallest version you plan to use</td></tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  if (id === "export-limits") {
+    return (
+      <div className="ss-scroll">
+        <table className="ss-table">
+          <thead><tr><th>Finished pixels</th><th>At 300 ppi</th><th>Print size</th></tr></thead>
+          <tbody><tr><td>3,600 × 2,400</td><td>÷ 300</td><td>12 × 8 inches</td></tr></tbody>
+        </table>
+      </div>
+    );
+  }
+  if (id === "choose-a-frame") {
+    return (
+      <div className="wc-example">
+        <figure>
+          <img src="/images/ridge.png" alt="A white house stands clear of two overlapping blue ridges in a framing study." loading="lazy" />
+          <figcaption>A framing study: the white house stands clear of the overlapping ridges.</figcaption>
+        </figure>
+      </div>
+    );
+  }
+  if (id === "paper-and-color") {
+    return (
+      <div className="ss-scroll">
+        <table className="ss-table">
+          <thead><tr><th>Check</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>Shadows</td><td>inspect the shadow as a single shape</td></tr>
+            <tr><td>Texture</td><td>compare it at the scale the card will be read</td></tr>
+            <tr><td>Lettering</td><td>reserve a less busy part of the picture</td></tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  if (id === "studio") {
+    return (
+      <div className="ss-scroll">
+        <table className="ss-table">
+          <thead><tr><th>Monthly</th><th>Images included</th><th>Per batch</th></tr></thead>
+          <tbody><tr><td>$5</td><td>500</td><td>20</td></tr></tbody>
+        </table>
+      </div>
+    );
+  }
+  return null;
+}
+
 export function HomePage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const sections = content.sections;
@@ -48,6 +111,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 </div>
               </div>
             ) : null}
+            <SectionVisual id={section.id} />
             {section.items ? (
               <div className="ss-points">
                 {section.items.map((item) => (

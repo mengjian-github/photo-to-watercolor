@@ -9,7 +9,7 @@ import type { NativeRouteProps } from "./registry";
 type PairImage = { src: string; alt: string; caption: string };
 
 const BASELINE_ALT =
-  "The sample lake crop painted with the starting settings: Wash strength 55, Detail 60, Paper texture 25, Ink outlines Off.";
+  "The sample lake crop painted with the editor's starting settings.";
 
 const PAIRS: Record<string, { before: PairImage; after: PairImage }> = {
   "same-photo": {
@@ -22,14 +22,14 @@ const PAIRS: Record<string, { before: PairImage; after: PairImage }> = {
       src: "/images/guide/guide-baseline.jpg",
       alt: BASELINE_ALT,
       caption:
-        "Baseline — the editor's starting settings: Wash strength 55, Detail 60, Paper texture 25, Ink outlines Off.",
+        "Baseline — the editor's starting settings, stated above.",
     },
   },
   wash: {
     before: {
       src: "/images/guide/guide-baseline.jpg",
       alt: BASELINE_ALT,
-      caption: "Before — Wash strength 55. Detail 60, Paper texture 25, Ink outlines Off.",
+      caption: "Before — the baseline above.",
     },
     after: {
       src: "/images/guide/guide-wash.jpg",
@@ -41,7 +41,7 @@ const PAIRS: Record<string, { before: PairImage; after: PairImage }> = {
     before: {
       src: "/images/guide/guide-baseline.jpg",
       alt: BASELINE_ALT,
-      caption: "Before — Detail 60. Wash strength 55, Paper texture 25, Ink outlines Off.",
+      caption: "Before — the baseline above.",
     },
     after: {
       src: "/images/guide/guide-detail.jpg",
@@ -53,7 +53,7 @@ const PAIRS: Record<string, { before: PairImage; after: PairImage }> = {
     before: {
       src: "/images/guide/guide-baseline.jpg",
       alt: BASELINE_ALT,
-      caption: "Before — Ink outlines Off. Wash strength 55, Detail 60, Paper texture 25.",
+      caption: "Before — the baseline above.",
     },
     after: {
       src: "/images/guide/guide-ink.jpg",

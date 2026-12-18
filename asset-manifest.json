@@ -1,6 +1,14 @@
 {
   "available": [
-    "/images/entities/images-per-job.svg"
+    "/images/entities/images-per-job.svg",
+    {
+      "path": "/images/ridge.png",
+      "role": "section-media",
+      "section_id": "choose-a-frame",
+      "route": "/",
+      "alt": "A white house stands clear of two overlapping blue ridges in a framing study.",
+      "source": "ai-generated-original"
+    }
   ],
   "missing": []
 }
