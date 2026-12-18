@@ -78,5 +78,21 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/ridge.png": {
+    "width": 900,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/derived/ridge.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ridge.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
   }
 }
