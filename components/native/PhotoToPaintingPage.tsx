@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
-import { Faq, HeroTool, Section } from "@/components/Layout";
+import { Closing, Faq, HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -71,7 +71,7 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                   />
                 ) : null}
                 <h3>{item.title}</h3>
-                <p>{item.body}</p>
+                <p>{renderCopy(item.body)}</p>
                 <button type="button" onClick={() => pickTemplate(templateId)}>
                   Open in the editor
                 </button>
@@ -152,15 +152,15 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {last ? (
-          <Section
+          <Closing
             id={last.id}
             title={last.title}
-            lead={renderCopy(last.body)}
-            footer={
-              <div className="ss-cta">
-                <a className="ss-button ss-primary" href="#editor">{ui.paintPhoto}</a>
-                <a className="ss-button ss-secondary" href="/guide/">{ui.backToEditor}</a>
-              </div>
+            line={renderCopy(last.body)}
+            action={
+              <>
+                <a className="ss-primary" href="#editor">{ui.paintPhoto}</a>
+                <a className="ss-secondary" href="/guide/">{ui.backToEditor}</a>
+              </>
             }
           />
         ) : null}

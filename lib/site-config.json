@@ -849,6 +849,10 @@
       "title": "Editor",
       "links": [
         {
+          "label": "Photo to painting",
+          "href": "/photo-to-painting/"
+        },
+        {
           "label": "Photo to Watercolor",
           "href": "/"
         },

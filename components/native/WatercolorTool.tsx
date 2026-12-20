@@ -27,7 +27,7 @@ export const WC_TEMPLATES = [
   { id: "ink", label: "Ink outlines", preset: { wash: 45, detail: 70, texture: 35, ink: "on" as Ink } },
 ];
 
-type WatercolorTemplateId = (typeof WC_TEMPLATES)[number]["id"];
+export type WatercolorTemplateId = (typeof WC_TEMPLATES)[number]["id"];
 
 export function WatercolorTool({ strings, chooseLabel, sampleLabel, template, onTemplateChange, onTemplatePick }: {
   strings: UiStrings; chooseLabel: string; sampleLabel: string;
