@@ -20,7 +20,23 @@ const same = (a: Settings, b: Settings) => a.wash === b.wash && a.detail === b.d
 type Phase = "empty" | "opening" | "painting" | "ready" | "exporting";
 type Job = { id: number; kind: "preview" | "export"; settings: Settings };
 
-export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings: UiStrings; chooseLabel: string; sampleLabel: string }) {
+export const WC_TEMPLATES = [
+  { id: "default", label: "Default", preset: { wash: 55, detail: 60, texture: 25, ink: "off" as Ink } },
+  { id: "wash", label: "Stronger wash", preset: { wash: 85, detail: 35, texture: 45, ink: "off" as Ink } },
+  { id: "detail", label: "More detail", preset: { wash: 35, detail: 90, texture: 30, ink: "off" as Ink } },
+  { id: "ink", label: "Ink outlines", preset: { wash: 45, detail: 70, texture: 35, ink: "on" as Ink } },
+];
+
+type WatercolorTemplateId = (typeof WC_TEMPLATES)[number]["id"];
+
+export function WatercolorTool({ strings, chooseLabel, sampleLabel, template, onTemplateChange, onTemplatePick }: {
+  strings: UiStrings; chooseLabel: string; sampleLabel: string;
+  /** Quiet template switch: the editor reads it, the card gallery writes it. */
+  template?: WatercolorTemplateId;
+  onTemplateChange?: (id: WatercolorTemplateId) => void;
+  /** Fires when the visitor opens a template from the card gallery, so the page can scroll back to its editor. */
+  onTemplatePick?: (id: WatercolorTemplateId) => void;
+}) {
   const [settings, setSettings] = useState<Settings>(DEFAULTS);
   const [historyLen, setHistoryLen] = useState(0);
   const [phase, setPhase] = useState<Phase>("empty");
@@ -292,6 +308,17 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
     pushHistory({ ...settingsRef.current });
     setSettings({ ...DEFAULTS });
   }, [pushHistory]);
+  const pickTemplate = useCallback((id: WatercolorTemplateId) => {
+    if (id === template) return;
+    onTemplateChange?.(id);
+    onTemplatePick?.(id);
+    const chosen = WC_TEMPLATES.find((item) => item.id === id);
+    if (!chosen) return;
+    /* Opening a template edits one slider: it joins the undo history, and the
+       visitor's photo, preview and export all stay exactly as they were. */
+    pushHistory({ ...settingsRef.current });
+    setSettings({ ...chosen.preset });
+  }, [template, onTemplateChange, onTemplatePick, pushHistory]);
 
   const setLevel = (key: "wash" | "detail" | "texture", value: number) => {
     setSettings({ ...settingsRef.current, [key]: value });
@@ -442,6 +469,11 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
               }}>
                 <option value="off">{strings.inkOff}</option>
                 <option value="on">{strings.inkOn}</option>
+              </select>
+            </Field>
+            <Field label="Template" htmlFor="template">
+              <select id="template" data-tool-input="template" value={template} onChange={(event) => pickTemplate(event.target.value as WatercolorTemplateId)}>
+                {WC_TEMPLATES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
               </select>
             </Field>
           </Fields>

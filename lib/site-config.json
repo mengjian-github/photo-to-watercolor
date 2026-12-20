@@ -234,9 +234,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/photo-to-painting/",
+      "contentKey": "photo-to-painting",
+      "role": "tool_adjacent",
+      "title": "Photo to Painting — Free Watercolor Converter Online",
+      "description": "Turn a photo into a painting in your browser: free, no sign-in, processed on your device, with wash, detail and ink outline settings compared on one photo.",
+      "index": true,
+      "navLabel": "Photo to painting",
+      "lastModified": "2026-12-20",
+      "canonical": "/photo-to-painting/"
     }
   ],
   "nav": [
+    {
+      "label": "Photo to painting",
+      "href": "/photo-to-painting/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"

@@ -69,7 +69,7 @@
     {
       "id": "back-to-editor",
       "title": "Try the same comparison in the editor",
-      "body": "[Open the editor](/#editor) and choose **Try the sample** for this lake, or load your own photo. Keep the same photo and use **Reset** between pairs. Set wash, detail or ink to the Before value, then change only that control to After. Use **Before / After** to compare the original photo with the watercolor preview before you choose **Export PNG**."
+      "body": "[Open the editor](/#editor) and choose **Try the sample** for this lake, or load your own photo. The [photo to painting page](/photo-to-painting/) compares the methods and checks the print size of the result. Keep the same photo and use **Reset** between pairs. Set wash, detail or ink to the Before value, then change only that control to After. Use **Before / After** to compare the original photo with the watercolor preview before you choose **Export PNG**."
     },
     {
       "id": "scene-adjustments",

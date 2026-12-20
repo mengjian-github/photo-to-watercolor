@@ -1,0 +1,71 @@
+{
+  "title": "Photo to Painting — Free Watercolor Converter Online",
+  "description": "Turn a photo into a painting in your browser: free, no sign-in, processed on your device, with wash, detail and ink outline settings compared on one photo.",
+  "h1": "Turn a Photo into a Painting in Your Browser",
+  "heroText": "This is a converter that restyles your own photo into a watercolor painting, right in the browser. It is the same free editor as the home page: no sign-in, and your photo is processed on your device — it never leaves it. It works from a picture you already have; it does not generate anything from a text prompt.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "choose-a-method",
+      "title": "Three honest routes from photo to painting",
+      "body": "There is more than one way to get a painted version of a photo, and the right one depends on what you want out of it. Painting it yourself gives you the most character and the most control over every brushstroke — it suits people who enjoy the process and have time to practice, and guides like ours on [how to paint a photo in watercolor](/guide/) can shorten the learning curve. A filter app on your phone is the fastest route and suits casual sharing, though the result is whatever the filter decides, with little room to adjust the wash or keep a roofline legible. This browser converter sits between them: you get a genuine watercolor rendering with three decoupled settings you turn by hand — wash strength, image detail with paper grain, and optional ink outlines — so you can steer the result toward what you pictured instead of accepting a preset. It suits anyone who wants a printable, adjustable painting now, without learning to paint or handing a private photo to an upload server. There is also generative AI, which produces new imagery from a description rather than restyling your picture — a different job, and not what this page does."
+    },
+    {
+      "id": "settings-compared",
+      "title": "One photo, four settings",
+      "body": "The comparisons below use the site's original sample photograph (source and usage rights on record), rendered by the same engine this page runs. Each figure's exact settings are recorded and re-rendered from the live engine, so what you see here is what you can reproduce yourself in the converter below.",
+      "items": [
+        {
+          "title": "Default",
+          "body": "The engine's balanced starting point: a moderate pigment wash with the subject's structure kept intact."
+        },
+        {
+          "title": "Stronger wash",
+          "body": "Wash strength raised for deeper pooling and color bleed — looser and more painterly, with some fine edges softening."
+        },
+        {
+          "title": "More detail, paper grain",
+          "body": "Image detail increased and paper grain added, holding rooflines and small features while keeping the watercolor texture."
+        },
+        {
+          "title": "Ink outlines on",
+          "body": "A pen-and-wash look: the watercolor base with drawn ink edges over the subject's contours."
+        }
+      ]
+    },
+    {
+      "id": "walkthrough",
+      "title": "How to convert your photo",
+      "body": "Start by picking a photo from your device, or choose Try a sample to see the engine work before using your own picture. The first control to reach for is wash strength: raise it for softer, more pooled color, lower it to keep the photograph's structure closer to the surface. Next, adjust image detail and paper grain together — more detail preserves small features like window frames and petal edges, while paper grain lays the watercolor-paper texture over the whole image. If you want a pen-and-wash look, switch ink outlines on and judge the weight on your own photo; outlines suit architecture and still lifes especially well. Use the comparison slider to check before and after across the whole image, and lean on undo or reset whenever a change goes the wrong way — nothing is committed until you export. When the preview looks right, download the result: a watermark-free, full-resolution PNG. If you are choosing between candidate photos, or wondering which subjects take the style well, the [photo selection guide](/guide/) walks through what to look for before you convert."
+    },
+    {
+      "id": "export",
+      "title": "What you get when you download",
+      "body": "The export is a full-resolution PNG at your photo's original pixel dimensions and original aspect ratio, within the supported input range: JPEG, PNG or WebP, up to 32 MiB, long side 4096 px, 12 MP. The on-screen preview is smaller than the file you download — the preview exists so the page stays responsive, and the export is never the preview size."
+    },
+    {
+      "id": "print-check",
+      "title": "Checking the result for print",
+      "body": "Before you send the painting to a printer or a stationery template, work out the print size it can honestly support. Divide each pixel dimension of your export by the pixels per inch your use intends — the result is the largest print size at that density, in inches. Do this check on the smallest thing you plan to print, not just the biggest: wedding stationery often places the image in a small panel, and a response card at your intended density is a stricter test than a framed print on the wall. If a planned use comes out short of the density you want, you have two levers on this page: start from a photo closer to the supported input maximum, and favor the more detailed settings so edges survive at small sizes. The [guide's section on print sizes](/guide/) goes through this with worked examples."
+    },
+    {
+      "id": "converter",
+      "title": "Convert a photo now",
+      "body": "The converter below is the same editor as the home page. Pick your photo or try the sample, adjust the settings until the comparison slider shows what you want, and download your painting."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What painting style does it make?",
+      "answer": "Watercolor, with optional ink outlines for a pen-and-wash look. It restyles your photo; it does not produce other painting styles or generate images from text."
+    },
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. All processing happens on your device in the browser — the photo is never uploaded."
+    },
+    {
+      "question": "What does it cost?",
+      "answer": "Nothing. The converter is free, with no sign-in, no watermark and no account."
+    }
+  ]
+}
