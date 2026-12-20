@@ -128,7 +128,6 @@ main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
 
 /* ---- sections & copy ---- */
 main p { max-inline-size: var(--ss-measure); }
-ol.ss-points > li + li { border-block-start: 1px solid var(--line); padding-block-start: var(--ss-related); }
 /* Comparison-table column headers keep a readable measure ("Free (available now)" broke into
    three 107px lines at 390px); .ss-scroll already lets the table scroll on narrow screens. */
 .ss-scroll .ss-table thead th { min-inline-size: 16ch; }
@@ -248,7 +247,8 @@ ol.ss-points > li + li { border-block-start: 1px solid var(--line); padding-bloc
 /* ---- phone ---- */
 /* Privacy: the records table summarized in rows, one per holder, the table's own words. */
 .privacy-flow { margin: 0; }
-.privacy-flow-stop { padding-block: var(--ss-related); border-block-end: 1px solid var(--line); }
+.privacy-flow { display: grid; gap: var(--ss-related); }
+.privacy-flow-stop { padding-block: 0; }
 .privacy-flow-stop svg { color: var(--accent); }
 .privacy-flow-stop strong { font-size: var(--step-1); line-height: 1.35; }
 .privacy-flow-stop span { color: var(--muted); }
