@@ -3,7 +3,7 @@
 // "not connected" until the owner adds the keys and opens sales.
 // Every GET a visitor can click answers a styled HTML page, never raw JSON.
 
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
 const SESSION_COOKIE = "ss_session";
 const OAUTH_COOKIE = "ss_oauth";
 
@@ -141,8 +141,15 @@ async function stripeCall(env, path, params) {
   if (!res.ok) throw new Error(data?.error?.message || `stripe_${res.status}`);
   return data;
 }
+function validEventVersion(value) {
+  return typeof value === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(value);
+}
+
 async function recordServerEvent(env, name, props) {
   if (!env.DB) return;
+  props = { ...props };
+  delete props.site_version_id;
+  if (validEventVersion(env.SHIPSITE_EVENT_VERSION)) props.site_version_id = env.SHIPSITE_EVENT_VERSION;
   await env.DB.prepare(
     "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, '')"
   ).bind(newId("evs"), name, "/api/pay/webhook", JSON.stringify(props), new Date().toISOString()).run();
@@ -547,6 +554,7 @@ async function siteContact(request, env) {
 }
 
 async function siteEvents(request, env) {
+  if (request.headers.get("Sec-GPC") === "1" || request.headers.get("DNT") === "1") return json({ ok: true });
   let body;
   try { body = await request.json(); } catch { return json({ error: "invalid_request" }, 400); }
   const name = typeof body?.name === "string" ? body.name : "";
@@ -560,6 +568,14 @@ async function siteEvents(request, env) {
   const probe = request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit");
   if (body?.props && typeof body.props === "object") {
     for (const [k, v] of Object.entries(body.props)) {
+      if (k === "site_version_id") {
+        if (validEventVersion(v)) props.site_version_id = v;
+        continue;
+      }
+      if (k === "entrance") {
+        if (name === "page_view" && v === true) props.entrance = true;
+        continue;
+      }
       if (["attempt_id", "sid", "checkout_id", "session_id", "order_id", "checkout", "email"].includes(k)) continue;
       if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") props[k] = typeof v === "string" ? v.slice(0, 120) : v;
     }
