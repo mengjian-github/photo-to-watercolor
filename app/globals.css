@@ -15,8 +15,10 @@ p, li { text-wrap: pretty; }
   padding: 12px 20px; border-radius: 0 0 8px 0; font-weight: 650; text-decoration: none;
 }
 .ss-skip:focus { left: 16px; transform: translateY(0); }
-main > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
-.ss-section[data-reading]:not([data-brief]) > .ss-container { margin-inline: 0; inline-size: 100%; }
+/* Every other page pins its reading column to the feature line's left edge. /privacy/ and /terms/ read as one
+   centred column instead (see "legal reading column" below), so the kit's own centring stands on those two. */
+main:not(:where(.privacy-page, .terms-page)) > .page-intro.ss-container { inline-size: auto; margin-inline: 0; }
+.ss-section[data-reading]:not([data-brief]):not(:where(.privacy-page *, .terms-page *)) > .ss-container { margin-inline: 0; inline-size: 100%; }
 
 /* ---- header ---- */
 .ss-header { background: var(--surface); }
@@ -230,6 +232,18 @@ main p { max-inline-size: var(--ss-measure); }
 .contact-page .contact-guidance section { background: var(--paper); border-radius: var(--radius-small); padding: 24px; color: var(--ink); }
 .contact-page .contact-guidance h2 { font-family: var(--font-display); font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
 .contact-page .contact-guidance p { font-size: 16px; line-height: 1.65; margin: 0; }
+/* ---- legal reading column: /privacy/ and /terms/ ----
+   The title, the lead and every section's prose share one column: the kit's reading measure, centred on the
+   feature line, text left-aligned inside it. Sections draw their own lines, so the bands stay full-bleed. */
+.privacy-page > .page-intro, .terms-page > .page-intro,
+.privacy-page .ss-section > .ss-container, .terms-page .ss-section > .ss-container {
+  inline-size: min(100%, var(--ss-measure)); margin-inline: auto;
+}
+/* Terms' sections stand three in a row, so the kit lays their container out as prose plus a rail for its sticky
+   "On this page" index. A centred column leaves no room beside the prose, and the page already carries its own
+   index under the lead, so the container goes back to the kit's single column and the rail is not shown. */
+.terms-page .ss-section > .ss-container { display: flex; flex-direction: column; }
+:root:has(main.terms-page) .ss-index { display: none; }
 .terms-page .terms-index { display: flex; flex-wrap: wrap; gap: 6px 22px; max-width: 920px; margin-top: 26px; }
 .terms-page .terms-index a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 

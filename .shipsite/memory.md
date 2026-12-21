@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-18 · 保留一个原生可用的选图入口，避免重复按钮并列，并保持品牌、导航和编辑参数清晰；保留预览、导出、登录和现有页面，仅采用所附样式，不更改功能、支付、登录、数据或文案，并保留现有全部改动等待人工验收。 — owner's words: "空态保留一个原生可用选图入口，避免与重复按钮并列，保持品牌、导航和编辑参数清晰。保留预览、导出、登录和现有页面。 仅采用所附样式，不更改功能、支付、登录、数据或文案。保留现有全部改动并等待人工验收。" — why: 这是针对“Photo to Watercolor”当前站点的明确修改与验收要求。 (from owner)
 
 ## Never do
+- 2026-12-20 · Do not build pages for keywords outside the watercolor/painting conversion need, and never frame the local watercolor engine as an "AI generator" or attach paid full-size exports: the approved strategy is an all-free bro — why: A daily-growth page idea ("ai baby photo generator") was auto-blocked because it would add paid exports and mislabel the local engine; the site must stay all-free and truthful until the owner decides otherwise. (from dijiang:turn_96fe945cbbe340c58525)
 - 2026-12-18 · Never re-show the hidden duplicate .wc-start "Choose photo" button to answer a "no controls above the fold" advisory: the visible LABEL.ss-file "Choose photo" and BUTTON.wc-sample "Try the sample" are the first-screen ac — why: Owner O1 requires one native photo entry with no duplicate buttons; a post-launch advisory on an older version (ver_03f23464-986) claimed zero fold controls, but Playwright hit-tests on the live ver_0346810e-183 show both controls visible and clickable in the  (from run_ca3f2e0c-7ec)
 
 ## Product decisions
