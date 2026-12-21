@@ -1,4 +1,4 @@
-import { Section } from "@/components/Layout";
+import { Closing, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import type { NativeRouteProps } from "./registry";
@@ -134,6 +134,22 @@ export function GuidePage({ content, config }: NativeRouteProps) {
             </Section>
           );
         })}
+        <Closing
+          id="photo-to-painting"
+          title="More painting options"
+          line={
+            <>
+              This guide covers one editor's settings. The{" "}
+              <a href="/photo-to-painting/">photo to painting page</a> compares
+              approaches and helps you pick, tune and check a print size.
+            </>
+          }
+          action={
+            <a className="ss-button ss-primary" href="/photo-to-painting/">
+              Photo to painting
+            </a>
+          }
+        />
       </main>
       <SiteFooter config={config} />
     </>

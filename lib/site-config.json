@@ -234,9 +234,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/photo-to-painting/",
+      "contentKey": "photo-to-painting",
+      "role": "tool_variant",
+      "title": "Photo to Painting Online — Watercolor From a Photo",
+      "description": "Turn a photo into a painting online: this editor makes a watercolor from your picture, on your device, and exports a full-resolution PNG.",
+      "index": true,
+      "navLabel": "Photo to painting",
+      "lastModified": "2026-12-21",
+      "canonical": "/photo-to-painting/"
     }
   ],
   "nav": [
+    {
+      "label": "Photo to painting",
+      "href": "/photo-to-painting/"
+    },
     {
       "label": "Pricing",
       "href": "/pricing/"
@@ -848,6 +863,10 @@
         {
           "label": "Settings guide",
           "href": "/guide/"
+        },
+        {
+          "label": "Photo to painting",
+          "href": "/photo-to-painting/"
         }
       ]
     },

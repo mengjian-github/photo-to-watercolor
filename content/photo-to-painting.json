@@ -1,0 +1,80 @@
+{
+  "title": "Photo to Painting Online — Watercolor From a Photo",
+  "description": "Turn a photo into a painting online: this editor makes a watercolor from your picture, on your device, and exports a full-resolution PNG.",
+  "h1": "Turn your photo into a painting",
+  "heroText": "The editor below turns a photo into a painting in your browser — and the painting it makes is a watercolor: layered pigment washes, visible paper grain and optional ink outlines. It is not an oil painting style and not a pencil sketch. The editor comes first so you can try it with your own picture straight away.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The editor",
+      "body": "This is the site's own editor, preset for watercolor. Add a photo and it paints the watercolor on your device, with a before-and-after divider you can drag to compare the photo beside the painted result. Nothing you see here is a distant promise — every control described below is in the editor above."
+    },
+    {
+      "id": "choosing-a-photo",
+      "title": "Choosing a photo",
+      "body": "Pick a local JPEG, PNG or WebP file. It is read directly on your device — there is no upload, and the painting is done in your browser. The accepted limits are: a file up to 32 MiB, a long edge up to 4096 px, and up to 12 megapixels. If your file is unsupported or over those limits, you get a clear message saying so — never a silently shrunken picture."
+    },
+    {
+      "id": "try-a-sample",
+      "title": "Trying a sample",
+      "body": "If you'd rather see it work before choosing your own picture, 'Try a sample' loads the site's original sample photo into this same editor and paints it immediately. The before-and-after divider then shows the photo on one side and the painted result on the other, so you can judge the watercolor quality with your own drag of the handle."
+    },
+    {
+      "id": "adjusting-the-painted-look",
+      "title": "Adjusting the painted look",
+      "body": "Once your picture is painted, the three sliders and the ink toggle let you steer the style by hand. Each control changes one thing, so you can tune a difficult photo without guessing which knob did what.",
+      "items": [
+        {
+          "title": "Wash strength",
+          "body": "Controls how boldly the pigment washes cover the picture — lower it to keep a subject's structure legible, raise it for a looser painted look."
+        },
+        {
+          "title": "Image detail",
+          "body": "Controls how much of the photo's fine detail survives into the painting — useful for rooflines, window frames and flower petals."
+        },
+        {
+          "title": "Paper grain",
+          "body": "Controls the visible watercolor-paper texture over the result, from smooth to strongly grained."
+        },
+        {
+          "title": "Ink outlines, undo and reset",
+          "body": "The ink outlines toggle adds optional drawn edges around shapes; undo steps back a change and reset returns every control to its starting position."
+        }
+      ]
+    },
+    {
+      "id": "by-subject",
+      "title": "Photos that take watercolor well",
+      "body": "Almost any clear photo can become a painting, but what the result must keep legible depends on the subject. For travel landscapes, keep the horizon and the shapes of the land readable. For houses, the roofline and window positions. For bouquets, the silhouette of the whole arrangement. For wedding stationery, the flowers' outer shapes, so the design still reads at small sizes. Photos with one clear subject, good light and uncluttered backgrounds take watercolor best; very dark, blurry or heavily filtered pictures rarely do. The [guide](/guide/) walks through each subject with the settings that work."
+    },
+    {
+      "id": "before-printing",
+      "title": "Before printing",
+      "body": "When you export, you get a full-resolution, watermark-free PNG. Check the downloaded file against your photo's pixel dimensions and aspect ratio before sending it to print — they should match. To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches. If an export cannot finish at full size, the editor says so rather than quietly lowering the resolution."
+    },
+    {
+      "id": "back-to-the-editor",
+      "title": "Paint your photo",
+      "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the result a watercolor or an oil painting?",
+      "answer": "It's a watercolor: pigment washes, paper grain and optional ink outlines. If you're searching for a photo to oil painting style or a photo to artwork look of another medium, this editor doesn't make those — its whole style is watercolor by design."
+    },
+    {
+      "question": "Is my photo uploaded anywhere?",
+      "answer": "No. Converting a picture to a painting here happens entirely on your device in the browser — a photo to painting online tool that never sends your picture to a server."
+    },
+    {
+      "question": "What file types and sizes work?",
+      "answer": "Local JPEG, PNG and WebP files, within the size and pixel limits listed under 'Choosing a photo' above. Anything outside those limits gets a clear message instead of a silently altered picture."
+    },
+    {
+      "question": "What happens on a phone with a very large photo?",
+      "answer": "The painting still runs on your device, and a very large photo simply takes longer to convert. The editor never swaps in a smaller result without telling you — an export that can't finish at full size says so."
+    }
+  ]
+}
