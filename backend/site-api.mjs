@@ -456,10 +456,10 @@ async function markSeen(env, eventId, type) {
 // One atomic, idempotent grant shared by the direct return path, the signed webhook and the relay:
 // the same provider order can never grant twice, from whichever path arrives first.
 async function fulfillOnce(env, { userId, providerOrderId, tier, amountUsd, currency, customerId, subscriptionId, periodEnd, livemode }) {
-  const now = Math.floor(Date.now() / 1000);
-  await grantPlan(env, { userId, customerId, subscriptionId, periodStart: now, periodEnd: periodEnd || now + 31 * 86400, tier });
   const existing = await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ?1").bind(providerOrderId).first();
   if (existing) return false;
+  const now = Math.floor(Date.now() / 1000);
+  await grantPlan(env, { userId, customerId, subscriptionId, periodStart: now, periodEnd: periodEnd || now + 31 * 86400, tier });
   await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, 'paid', ?7)")
     .bind(newId("ord"), userId, providerOrderId, tier, amountUsd, currency || "usd", new Date().toISOString()).run();
   await recordServerEvent(env, "purchase", { provider: "stripe", order_id: providerOrderId, plan: tier, amount_usd: amountUsd, test: !livemode });

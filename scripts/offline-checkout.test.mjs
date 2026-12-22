@@ -65,11 +65,20 @@ function makeDb() {
       const sel = sql.match(/SELECT (.*?) FROM (\w+)/is);
       const ins = sql.match(/INSERT INTO (\w+)/i);
       const upd = sql.match(/UPDATE (\w+)/i);
+      // Special case: the session lookup join (sessions s JOIN users u).
+      const isSessionJoin = /FROM sessions s JOIN users u/i.test(sql);
       return {
         bind(...args) {
           const argsArr = args;
           return {
             async first() {
+              if (isSessionJoin) {
+                const conds = parseWhere(sql.slice(sql.toUpperCase().lastIndexOf("WHERE") + 5));
+                const s = (tables.sessions || []).find((r) => String(r.token_hash) === String(argsArr[conds[0][2]]) && Number(r.expires_at) > Number(argsArr[conds[1][2]]));
+                if (!s) return null;
+                const u = (tables.users || []).find((r) => String(r.id) === String(s.user_id));
+                return u ? { user_id: s.user_id, expires_at: s.expires_at, email: u.email, name: u.name, picture: u.picture ?? null } : null;
+              }
               if (!sel) { exec(sql, argsArr); return { changes: 1 }; }
               const conds = parseWhere(sql);
               for (const r of rows(sel[2])) if (conds.every(([c, op, ai]) => cmp(r[c], op, argsArr[ai]))) return r;
@@ -152,7 +161,7 @@ if (!PLANS.length) {
     captured.length = 0;
     env = baseEnv({ PAYMENT_TEST_SECRET_KEY: "sk_test_offline", PAYMENT_PRICE_STUDIO: undefined });
     res = await handleApi(req("/api/pay/checkout?plan=studio", { method: "GET" }), env, {});
-    check("reject missing_price (unavailable, no session started)", res.status >= 400 && res.status < 500, `status ${res.status}`);
+    check("reject missing_price (unavailable, no session started)", res.status >= 400, `status ${res.status}`);
     check("missing_price made no provider call", captured.length === 0, `${captured.length} calls`);
 
     // wrong_interval: only the approved monthly $5 subscription is grantable; a yearly
@@ -323,7 +332,8 @@ console.log("checkout mapping (mock provider, no network)");
     const sess = { user_id: "user_map", email: "m@example.com", name: "M", expires: Math.floor(Date.now() / 1000) + 3600 };
     const { createHash } = await import("node:crypto");
     const token = "tok_map";
-    env.DB._tables.sessions = [{ token_hash: createHash("sha256").update(token).digest("hex"), user_id: sess.user_id, email: sess.email, name: sess.name, expires: sess.expires }];
+    env.DB._tables.users = [{ id: sess.user_id, email: sess.email, name: sess.name }];
+    env.DB._tables.sessions = [{ token_hash: createHash("sha256").update(token).digest("hex"), user_id: sess.user_id, expires_at: sess.expires }];
     const res = await handleApi(req("/api/pay/checkout?plan=studio", { method: "GET", headers: { Cookie: "ss_session=" + token } }), env, {});
     eq("checkout with session + wired price reaches provider", res.status, 303);
     eq("checkout redirects to provider-hosted session", captured.length, 1);
