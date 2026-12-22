@@ -74,10 +74,32 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  faqTitle?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  /** /photo-to-painting/ extras: pre-print checklist, subject advice, extra FAQ, closing CTA. */
+  beforePrinting?: {
+    id?: string;
+    title: string;
+    lead?: string;
+    body?: string;
+    items?: { title: string; body: string }[];
+    sources?: { label: string; url: string; note?: string }[];
+    sourcesNote?: string;
+  };
+  whichPhotos?: {
+    id?: string;
+    title: string;
+    lead?: string;
+    body?: string;
+    items?: { title: string; body: string }[];
+    guideLink?: string;
+    examples?: { title: string; before: string; beforeAlt: string; after: string; afterAlt: string }[];
+  };
+  faqExtra?: { title: string; items: { q: string; a: string }[] };
+  backToEditor?: { id?: string; title: string; body: string };
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
@@ -187,7 +209,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
-    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    faq: page.faq?.map((raw) => { const item = raw as { question?: string; answer?: string; q?: string; a?: string }; return { question: sanitizeHeading(item.question ?? item.q ?? ""), answer: sanitizeProse(item.answer ?? item.a ?? "") }; }),
   };
 }
 

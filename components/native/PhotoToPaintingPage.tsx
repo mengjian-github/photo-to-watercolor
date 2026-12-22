@@ -1,8 +1,9 @@
-import { Cards, Faq, Section } from "@/components/Layout";
+import { Cards, Faq, HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { WatercolorTool } from "./WatercolorTool";
 
 // Equal-width gallery cards: the site's own before/after pair (the same two
 // images the editor and the home example show) at every card's top, so each
@@ -17,6 +18,9 @@ const GALLERY: { id: string; alt: string }[] = [
 export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const sections = content.sections;
+  const beforePrinting = content.beforePrinting;
+  const whichPhotos = content.whichPhotos;
+  const faqExtra = content.faqExtra?.items ?? [];
   const first = sections[0];
   const gallery = sections.find((section) => section.id === "painted-examples");
   const last = sections.at(-1);
@@ -25,13 +29,16 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath="/photo-to-painting/" />
       <main id="main" className="photo-to-painting-page">
-        <header className="page-intro ss-container">
-          <h1>{content.h1}</h1>
-          <p>{renderCopy(content.heroText)}</p>
-        </header>
+        <HeroTool id="editor" title={content.h1} intro={renderCopy(content.heroText)}>
+          <WatercolorTool
+            strings={ui}
+            chooseLabel={ui.choosePhoto}
+            sampleLabel={ui.exampleChoose}
+          />
+        </HeroTool>
 
         {first ? (
-          <Section id={first.id} title={first.title} lead={first.body} band>
+          <Section id={first.id} title={first.title} lead={first.body}>
             <div className="ss-points ss-full">
               {first.items?.map((item) => (
                 <article key={item.title}>
@@ -40,11 +47,6 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                 </article>
               ))}
             </div>
-            <p className="ss-full">
-              <a className="ss-button ss-primary" href="/#editor">
-                {ui.openFreeEditor}
-              </a>
-            </p>
           </Section>
         ) : null}
 
@@ -112,9 +114,79 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
           </Section>
         ))}
 
+        {beforePrinting ? (
+          <Section id={beforePrinting.id ?? "before-printing"} title={beforePrinting.title} lead={beforePrinting.lead ?? beforePrinting.body} band>
+            <ol className="ss-flow">
+              {(beforePrinting.items ?? []).map((item) => (
+                <li key={item.title}>
+                  <div className="ss-sidebar">
+                    <h3>{item.title}</h3>
+                    <p>{renderCopy(item.body)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {beforePrinting.sources?.length ? (
+              <div className="ss-flow ss-full">
+                <h3>References (external sources)</h3>
+                <ul className="wc-items">
+                  {beforePrinting.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                      {source.note ? <span> — {renderCopy(source.note)}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+                {beforePrinting.sourcesNote ? <p>{renderCopy(beforePrinting.sourcesNote)}</p> : null}
+              </div>
+            ) : null}
+          </Section>
+        ) : null}
+
+        {whichPhotos ? (
+          <Section id={whichPhotos.id ?? "which-photos"} title={whichPhotos.title} lead={whichPhotos.lead ?? whichPhotos.body}>
+            <div className="ss-points ss-full">
+              {(whichPhotos.items ?? []).map((item) => (
+                <article key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{renderCopy(item.body)}</p>
+                </article>
+              ))}
+            </div>
+            {whichPhotos.guideLink ? <p className="ss-full">{renderCopy(whichPhotos.guideLink)}</p> : null}
+            {whichPhotos.examples?.length ? (
+              <div className="ss-full">
+                <div className="ss-cards">
+                  {whichPhotos.examples.map((example) => (
+                    <article className="ss-card" key={example.title}>
+                      <div className="wc-example-pair">
+                        <figure className="wc-example">
+                          <img src={example.before} alt={example.beforeAlt} width="900" height="563" loading="lazy" decoding="async" />
+                          <figcaption>{ui.exampleOriginal}</figcaption>
+                        </figure>
+                        <figure className="wc-example">
+                          <img src={example.after} alt={example.afterAlt} width="900" height="563" loading="lazy" decoding="async" />
+                          <figcaption>{ui.examplePainted}</figcaption>
+                        </figure>
+                      </div>
+                      <h3>{example.title}</h3>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </Section>
+        ) : null}
+
         {content.faq?.length ? (
-          <Section id="faq" title={ui.faqTitle}>
+          <Section id="faq" title={content.faqTitle || ui.faqTitle}>
             <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+
+        {faqExtra.length ? (
+          <Section id="faq-extra" title={content.faqExtra?.title}>
+            <Faq items={content.faqExtra?.items.map((entry) => ({ question: entry.q, answer: entry.a })) ?? []} />
           </Section>
         ) : null}
 

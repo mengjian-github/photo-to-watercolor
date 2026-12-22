@@ -1,6 +1,6 @@
 {
   "title": "Photo to Painting Online — Watercolor From a Photo",
-  "description": "Turn a photo into a painting online: this editor makes a watercolor from your picture, on your device, and exports a full-resolution PNG.",
+  "description": "Turn a photo into a painting online: this free photo to watercolor editor makes a painting from your picture, on your device, and exports a full-resolution PNG.",
   "h1": "Turn your photo into a painting",
   "heroText": "The editor below turns a photo into a painting in your browser — and the painting it makes is a watercolor: layered pigment washes, visible paper grain and optional ink outlines. It is not an oil painting style and not a pencil sketch. The editor comes first so you can try it with your own picture straight away.",
   "ctas": [],
@@ -44,26 +44,47 @@
       ]
     },
     {
-      "id": "by-subject",
-      "title": "Photos that take watercolor well",
-      "body": "Almost any clear photo can become a painting, but what the result must keep legible depends on the subject. For travel landscapes, keep the horizon and the shapes of the land readable. For houses, the roofline and window positions. For bouquets, the silhouette of the whole arrangement. For wedding stationery, the flowers' outer shapes, so the design still reads at small sizes. Photos with one clear subject, good light and uncluttered backgrounds take watercolor best; very dark, blurry or heavily filtered pictures rarely do. The [guide](/guide/) walks through each subject with the settings that work."
-    },
-    {
-      "id": "before-printing",
-      "title": "Before printing",
-      "body": "When you export, you get a full-resolution, watermark-free PNG. Check the downloaded file against your photo's pixel dimensions and aspect ratio before sending it to print — they should match. To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches. If an export cannot finish at full size, the editor says so rather than quietly lowering the resolution."
-    },
-    {
       "id": "from-screen-to-paper",
       "title": "From screen to paper",
-      "body": "Once the painting looks right, export keeps the full resolution of your photo — the PNG is not capped or watermarked. If you plan to print, match the export to the paper size first: a 3000 px long edge prints cleanly up to about 25 cm at 300 DPI. For wedding stationery and small prints, export at full size and let the print shop scale down rather than painting from a small source. If the result feels too literal, lower the detail slider and raise the wash strength, then re-export; the controls are non-destructive, so every export can start from the same photo."
-    },
-    {
-      "id": "back-to-the-editor",
-      "title": "Paint your photo",
-      "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject."
+      "body": "If you plan to print, match the export to the paper size first: a 3000 px long edge prints cleanly up to about 25 cm at 300 DPI. For wedding stationery and small prints, export at full size and let the print shop scale down rather than painting from a small source. If the result feels too literal, lower the detail slider and raise the wash strength, then re-export; the controls are non-destructive, so every export can start from the same photo."
     }
   ],
+  "beforePrinting": {
+    "id": "before-printing",
+    "title": "The complete pre-print checklist: size, resolution and paper",
+    "body": "When you export, you get a full-resolution, watermark-free PNG. Run through this checklist before you send the file to a print shop — it takes a minute and prevents the most common bad print.",
+    "items": [
+      { "title": "Size", "body": "Check the downloaded file's pixel dimensions and aspect ratio against your photo — they should match exactly. The editor never caps or watermarks the PNG, and an export that cannot finish at full size says so rather than quietly lowering the resolution." },
+      { "title": "Resolution", "body": "To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches (about 25 cm). Ask the print shop what DPI they want, then divide before you choose a paper size." },
+      { "title": "Paper", "body": "Cold press paper's tooth flatters the painted grain; hot press suits finer line work like stationery. Matte photo paper also holds the washes well. Export at full size and let the print shop scale down rather than painting from a small source." }
+    ],
+    "sources": [
+      { "label": "MDN: HTTP 413 Content Too Large", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413" },
+      { "label": "WCAG 2.2, Success Criterion 1.4.10 Reflow", "url": "https://www.w3.org/TR/WCAG22/#reflow" }
+    ],
+    "sourcesNote": "The two limits this page quotes that come from outside the editor are documented here (accessed December 17, 2026)."
+  },
+  "whichPhotos": {
+    "id": "by-subject",
+    "title": "Photos that take watercolor well, by subject",
+    "body": "Almost any clear photo can become a painting, but what the result must keep legible depends on the subject. Here is each subject with its own advice, so you can pick the right picture and the right settings before you start.",
+    "items": [
+      { "title": "Travel landscapes", "body": "Keep the horizon and the shapes of the land readable; raise wash strength so the sky reads as one passage of paint." },
+      { "title": "Houses and buildings", "body": "The roofline and window positions must survive; keep image detail higher and wash strength lower than for landscapes." },
+      { "title": "Bouquets and flowers", "body": "The silhouette of the whole arrangement matters more than individual petals; let the washes group the blooms into larger shapes." },
+      { "title": "Wedding stationery", "body": "Keep the flowers' outer shapes clear so the design still reads at small sizes; export at full size and let the print shop scale down." },
+      { "title": "What to avoid", "body": "Very dark, blurry or heavily filtered pictures rarely convert well. Photos with one clear subject, good light and uncluttered backgrounds take watercolor best." }
+    ],
+    "guideLink": "The [guide](/guide/) walks through each subject with the settings that work."
+  },
+  "faqExtra": {
+    "title": "More answers: file size, phones, and commercial use",
+    "items": [
+      { "q": "How large can my file be?", "a": "Up to 32 MiB, a long edge of 4096 px and 12 megapixels. Files larger than that get a clear message instead of a silently altered picture. If a rejection says the file is too large, this is the standard HTTP 413 case: the editor refuses the request up front rather than damaging the image ([MDN documents HTTP 413](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413), accessed December 17, 2026)." },
+      { "q": "Does it work on a phone?", "a": "Yes. The painting still runs on your device, and a very large photo simply takes longer to convert. The layout reflows to narrow screens, so the upload control, the sliders and the export stay reachable (WCAG 2.1.4 Reflow is the standard the page follows: [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow), accessed December 17, 2026)." },
+      { "q": "Can I use the exported painting commercially?", "a": "Yes. The exported PNG is yours, full resolution and watermark-free, with no account or payment required, so you can use it on products, cards or client work. The painting is made from your own photo on your own device." }
+    ]
+  },
   "faq": [
     {
       "question": "Is the result a watercolor or an oil painting?",
@@ -72,14 +93,6 @@
     {
       "question": "Is my photo uploaded anywhere?",
       "answer": "No. Converting a picture to a painting here happens entirely on your device in the browser — a photo to painting online tool that never sends your picture to a server."
-    },
-    {
-      "question": "What file types and sizes work?",
-      "answer": "Local JPEG, PNG and WebP files, within the size and pixel limits listed under 'Choosing a photo' above. Anything outside those limits gets a clear message instead of a silently altered picture."
-    },
-    {
-      "question": "What happens on a phone with a very large photo?",
-      "answer": "The painting still runs on your device, and a very large photo simply takes longer to convert. The editor never swaps in a smaller result without telling you — an export that can't finish at full size says so."
     },
     {
       "question": "What kind of photo makes the best painting?",
@@ -97,5 +110,10 @@
       "question": "Can I adjust how painterly the result looks?",
       "answer": "The editor has three sliders — wash strength, image detail and paper grain — plus an optional ink outlines toggle, so you can tune the painted look by hand."
     }
-  ]
+  ],
+  "backToEditor": {
+    "id": "back-to-the-editor",
+    "title": "Paint your photo",
+    "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject."
+  }
 }
