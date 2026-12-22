@@ -12,7 +12,29 @@ import { shareCard } from "../lib/share-card";
 import { nativeRoutes } from "./native/registry";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;
+// A visitor's work is marked before the page's own handlers run (capture), so a chunk
+// error arriving later reloads only while nothing on the page has been used yet.
+var touched=false,shown=false,reload=0;
+function seen(){touched=true}
+["input","change","paste","drop"].forEach(function(n){document.addEventListener(n,seen,true);window.addEventListener(n,seen,true)});
+// Both chunk-error paths (a dead hashed script link, a ChunkLoadError rejection) keep
+// files, edits and results: no reload after the page was used, and one reload only before.
+function dead(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return String(t.src||t.href||"").indexOf("/_next/static/")>=0}
+function chunk(r){r=r&&(r.name||r.message)||"";return r==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String(r))}
+function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}
+// The tool keeps its work: no reload now, the page says so and offers a retry in place.
+if(touched||reload)return fail();reload=1;location.reload()}
+function fail(){if(shown)return;shown=true;var m=document.querySelector(".ss-tool,[data-operation][data-state],[data-capability][data-state]");
+if(!m)return;var a=m.querySelector("[data-chunk-reload]");if(a)return;
+a=document.createElement("div");a.setAttribute("data-chunk-reload","");a.setAttribute("role","alert");
+a.setAttribute("data-state","error");a.setAttribute("aria-live","polite");
+var p=document.createElement("p");p.className="ss-tool-error";
+p.textContent="Something on this page did not finish loading, so it stopped. Your photo and your work are still here.";a.appendChild(p);
+var b=document.createElement("button");b.type="button";b.className="ss-retry-chunk";b.textContent="Try again";
+b.addEventListener("click",function(){location.reload()});a.appendChild(b);m.appendChild(a)}
+addEventListener("error",function(e){if(dead(e))once()},true);
+addEventListener("unhandledrejection",function(e){if(chunk(e.reason))once()})}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

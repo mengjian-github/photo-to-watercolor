@@ -85,6 +85,8 @@ const primary = {
   feedbackPrompt: "Happy with the result?",
   feedbackLink: "Send the owner optional feedback",
   feedbackNote: "— the form sends your words, never your photo.",
+  chunkError: "Something on this page did not finish loading, so it stopped. Your photo and your work are still here.",
+  chunkRetry: "Try again",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
