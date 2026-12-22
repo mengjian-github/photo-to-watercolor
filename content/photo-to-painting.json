@@ -54,6 +54,11 @@
       "body": "When you export, you get a full-resolution, watermark-free PNG. Check the downloaded file against your photo's pixel dimensions and aspect ratio before sending it to print — they should match. To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches. If an export cannot finish at full size, the editor says so rather than quietly lowering the resolution."
     },
     {
+      "id": "from-screen-to-paper",
+      "title": "From screen to paper",
+      "body": "Once the painting looks right, export keeps the full resolution of your photo — the PNG is not capped or watermarked. If you plan to print, match the export to the paper size first: a 3000 px long edge prints cleanly up to about 25 cm at 300 DPI. For wedding stationery and small prints, export at full size and let the print shop scale down rather than painting from a small source. If the result feels too literal, lower the detail slider and raise the wash strength, then re-export; the controls are non-destructive, so every export can start from the same photo."
+    },
+    {
       "id": "back-to-the-editor",
       "title": "Paint your photo",
       "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject."
@@ -75,6 +80,22 @@
     {
       "question": "What happens on a phone with a very large photo?",
       "answer": "The painting still runs on your device, and a very large photo simply takes longer to convert. The editor never swaps in a smaller result without telling you — an export that can't finish at full size says so."
+    },
+    {
+      "question": "What kind of photo makes the best painting?",
+      "answer": "Any clear photo works, but pictures with one clear subject, good light and a simple background give the most convincing watercolor. The page's subject section explains what to keep legible for landscapes, houses, bouquets and wedding stationery."
+    },
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The photo is read on your device and the painting is done in your browser; nothing is uploaded to a server."
+    },
+    {
+      "question": "What do I get when I export?",
+      "answer": "You download a full-resolution, watermark-free PNG of your painted result."
+    },
+    {
+      "question": "Can I adjust how painterly the result looks?",
+      "answer": "The editor has three sliders — wash strength, image detail and paper grain — plus an optional ink outlines toggle, so you can tune the painted look by hand."
     }
   ]
 }
