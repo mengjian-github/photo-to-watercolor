@@ -1,4 +1,4 @@
-import { Cards, Faq, HeroTool, Section } from "@/components/Layout";
+import { Cards, Closing, Faq, HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -199,18 +199,12 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {last && last.id !== content.backToEditor?.id ? (
-          <Section id={last.id} title={last.title} lead={last.body} band>
-            <p className="ss-full">
-              <a className="ss-button ss-primary" href="/#editor">
-                {ui.openFreeEditor}
-              </a>
-            </p>
-            <p className="ss-full">
-              <a className="ss-text-link" href="/guide/">
-                {ui.guideLink}
-              </a>
-            </p>
-          </Section>
+          <Closing
+            id={last.id}
+            title={last.title}
+            line={last.body}
+            action={<a className="ss-button ss-primary" href="#editor">{ui.choosePhoto}</a>}
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />
