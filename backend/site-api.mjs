@@ -369,6 +369,9 @@ async function payCheckout(request, env) {
       "metadata[shipsite_tier_id]": "studio",
       "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
       "subscription_data[metadata][shipsite_tier_id]": "studio",
+      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "payment_intent_data[metadata][shipsite_tier_id]": "studio",
+      "payment_intent_data[metadata][shipsite_order_id]": `chk_studio_${session.user_id}`,
     });
     await recordServerEvent(env, "checkout_started", { provider: "stripe", order_id: checkout.id, plan: "studio", test: stripeMode(stripeKey(env)) === "test" });
     return new Response(null, { status: 303, headers: { Location: checkout.url, "Cache-Control": "no-store" } });
@@ -401,15 +404,13 @@ async function payReturn(request, env) {
     const checkout = await res.json();
     if (!res.ok) throw new Error("stripe_error");
     if (checkout.payment_status === "paid" && checkout.client_reference_id) {
-      const periodEnd = Math.floor(Date.now() / 1000) + 31 * 86400;
-      await grantPlan(env, { userId: checkout.client_reference_id, customerId: checkout.customer, subscriptionId: checkout.subscription, periodStart: Math.floor(Date.now() / 1000), periodEnd, tier: "studio" });
-      const existing = await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ?1").bind(checkout.id).first();
-      if (!existing) {
-        await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, 'studio', ?4, ?5, 'paid', ?6)")
-          .bind(newId("ord"), checkout.client_reference_id, checkout.id, (checkout.amount_total || 0) / 100, checkout.currency || "usd", new Date().toISOString()).run();
-        await recordServerEvent(env, "purchase", { provider: "stripe", order_id: checkout.id, plan: "studio", amount_usd: (checkout.amount_total || 0) / 100, test: !checkout.livemode });
-      }
-      return new Response(null, { status: 302, headers: { Location: "/?checkout=success#editor", "Cache-Control": "no-store" } });
+      // Fulfil through the same idempotent, contract-checked grant the webhook and the relay use.
+      // The session was retrieved server-side with the secret key above; the redirect itself grants nothing.
+      const tier = checkout.metadata?.shipsite_tier_id || "studio";
+      const ok = checkout.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID
+        && priceMatches(checkout, tier)
+        && await fulfillOnce(env, { userId: checkout.client_reference_id, providerOrderId: checkout.id, tier, amountUsd: (checkout.amount_total || 0) / 100, currency: checkout.currency, customerId: checkout.customer, subscriptionId: checkout.subscription, livemode: Boolean(checkout.livemode) });
+      return new Response(null, { status: 302, headers: { Location: ok ? "/?checkout=success#editor" : "/?checkout=pending#editor", "Cache-Control": "no-store" } });
     }
     return new Response(null, { status: 302, headers: { Location: "/?checkout=pending#editor", "Cache-Control": "no-store" } });
   } catch {
@@ -432,6 +433,75 @@ async function verifyStripeSignature(raw, header, secret) {
   return diff === 0;
 }
 
+// Approved pricing contract (the plan's pricing, USD): tier -> mode, amount, currency.
+// Any order whose amount, currency or tier does not match this is never granted.
+const TIER_CONTRACT = { studio: { mode: "subscription", amountUsd: 5, currency: "usd" } };
+const RELAY_HOST = "phototowatercolor.com";
+
+function priceMatches(obj, tier) {
+  const spec = TIER_CONTRACT[tier];
+  if (!spec) return false;
+  if (String(obj.currency || "").toLowerCase() !== spec.currency) return false;
+  const amount = (typeof obj.amount_total === "number" ? obj.amount_total : 0) / 100;
+  return Math.abs(amount - spec.amountUsd) <= 0.005;
+}
+
+async function markSeen(env, eventId, type) {
+  const seen = await env.DB.prepare("SELECT event_id FROM payment_events WHERE event_id = ?1").bind(eventId).first();
+  if (seen) return false;
+  await env.DB.prepare("INSERT INTO payment_events (event_id, type, processed_at) VALUES (?1, ?2, ?3)").bind(eventId, type, new Date().toISOString()).run();
+  return true;
+}
+
+// One atomic, idempotent grant shared by the direct return path, the signed webhook and the relay:
+// the same provider order can never grant twice, from whichever path arrives first.
+async function fulfillOnce(env, { userId, providerOrderId, tier, amountUsd, currency, customerId, subscriptionId, periodEnd, livemode }) {
+  const now = Math.floor(Date.now() / 1000);
+  await grantPlan(env, { userId, customerId, subscriptionId, periodStart: now, periodEnd: periodEnd || now + 31 * 86400, tier });
+  const existing = await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ?1").bind(providerOrderId).first();
+  if (existing) return false;
+  await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, 'paid', ?7)")
+    .bind(newId("ord"), userId, providerOrderId, tier, amountUsd, currency || "usd", new Date().toISOString()).run();
+  await recordServerEvent(env, "purchase", { provider: "stripe", order_id: providerOrderId, plan: tier, amount_usd: amountUsd, test: !livemode });
+  return true;
+}
+
+// Event bodies shared by every delivery path (webhook and relay alike).
+async function processStripeEvent(env, event) {
+  const obj = event.data?.object || {};
+  const test = !event.livemode;
+  if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
+    const userId = obj.client_reference_id || obj.metadata?.shipsite_user_id;
+    const tier = obj.metadata?.shipsite_tier_id || "studio";
+    if (userId && obj.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && priceMatches(obj, tier)) {
+      await fulfillOnce(env, { userId, providerOrderId: obj.id, tier, amountUsd: (obj.amount_total || 0) / 100, currency: obj.currency, customerId: obj.customer, subscriptionId: obj.subscription, livemode: Boolean(event.livemode) });
+    }
+  } else if (event.type === "invoice.paid" && obj.subscription) {
+    const plan = await env.DB.prepare("SELECT id, user_id FROM plans WHERE provider_subscription_id = ?1").bind(obj.subscription).first();
+    if (plan) {
+      const end = obj.lines?.data?.[0]?.period?.end || Math.floor(Date.now() / 1000) + 31 * 86400;
+      await env.DB.prepare("UPDATE plans SET status = 'active', period_end = ?1, updated_at = ?2 WHERE id = ?3").bind(end, new Date().toISOString(), plan.id).run();
+    }
+  } else if (event.type === "customer.subscription.updated") {
+    await env.DB.prepare("UPDATE plans SET cancel_at_period_end = ?1, status = ?2, updated_at = ?3 WHERE provider_subscription_id = ?4")
+      .bind(obj.cancel_at_period_end ? 1 : 0, obj.status === "active" ? "active" : obj.status, new Date().toISOString(), obj.id).run();
+  } else if (event.type === "customer.subscription.deleted") {
+    await env.DB.prepare("UPDATE plans SET status = 'cancelled', updated_at = ?1 WHERE provider_subscription_id = ?2").bind(new Date().toISOString(), obj.id).run();
+    await recordServerEvent(env, "paid_task", { provider: "stripe", order_id: obj.id, state: "revoked", test });
+  } else if (event.type === "charge.refunded") {
+    // Deduplicate refunds by refund id, not only by event id, so two event ids
+    // carrying the same refund never record two refunds.
+    const refundId = obj.refunds?.data?.[0]?.id || obj.refund?.id || null;
+    if (refundId && !(await markSeen(env, `refund_${refundId}`, "charge.refunded"))) return;
+    await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE provider_order_id = ?1").bind(obj.payment_intent || obj.id).run();
+    await recordServerEvent(env, "refund", { provider: "stripe", order_id: obj.payment_intent || obj.id, plan: "studio", amount_usd: (obj.amount_refunded || 0) / 100, test });
+  } else if (event.type === "checkout.session.expired") {
+    await recordServerEvent(env, "checkout_expired", { provider: "stripe", order_id: obj.id, test });
+  } else if (event.type === "invoice.payment_failed") {
+    await recordServerEvent(env, "payment_failed", { provider: "stripe", order_id: obj.id, test });
+  }
+}
+
 async function payWebhook(request, env) {
   const secret = env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return json({ error: "payment_not_connected" }, 503);
@@ -442,43 +512,50 @@ async function payWebhook(request, env) {
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_request" }, 400); }
   if (!event?.id || !event?.type) return json({ error: "invalid_request" }, 400);
-  const seen = await env.DB.prepare("SELECT event_id FROM payment_events WHERE event_id = ?1").bind(event.id).first();
-  if (seen) return json({ received: true });
-  await env.DB.prepare("INSERT INTO payment_events (event_id, type, processed_at) VALUES (?1, ?2, ?3)").bind(event.id, event.type, new Date().toISOString()).run();
-  const obj = event.data?.object || {};
-  const test = !event.livemode;
+  if (!(await markSeen(env, event.id, event.type))) return json({ received: true });
   try {
-    if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
-      const userId = obj.client_reference_id || obj.metadata?.shipsite_user_id;
-      if (userId && obj.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID) {
-        const periodEnd = Math.floor(Date.now() / 1000) + 31 * 86400;
-        await grantPlan(env, { userId, customerId: obj.customer, subscriptionId: obj.subscription, periodStart: Math.floor(Date.now() / 1000), periodEnd, tier: obj.metadata?.shipsite_tier_id || "studio" });
-        const existing = await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ?1").bind(obj.id).first();
-        if (!existing) {
-          await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, 'studio', ?4, ?5, 'paid', ?6)")
-            .bind(newId("ord"), userId, obj.id, (obj.amount_total || 0) / 100, obj.currency || "usd", new Date().toISOString()).run();
-          await recordServerEvent(env, "purchase", { provider: "stripe", order_id: obj.id, plan: "studio", amount_usd: (obj.amount_total || 0) / 100, test });
-        }
-      }
-    } else if (event.type === "invoice.paid" && obj.subscription) {
-      const plan = await env.DB.prepare("SELECT id, user_id FROM plans WHERE provider_subscription_id = ?1").bind(obj.subscription).first();
-      if (plan) {
-        const end = obj.lines?.data?.[0]?.period?.end || Math.floor(Date.now() / 1000) + 31 * 86400;
-        await env.DB.prepare("UPDATE plans SET status = 'active', period_end = ?1, updated_at = ?2 WHERE id = ?3").bind(end, new Date().toISOString(), plan.id).run();
-      }
-    } else if (event.type === "customer.subscription.updated") {
-      await env.DB.prepare("UPDATE plans SET cancel_at_period_end = ?1, status = ?2, updated_at = ?3 WHERE provider_subscription_id = ?4")
-        .bind(obj.cancel_at_period_end ? 1 : 0, obj.status === "active" ? "active" : obj.status, new Date().toISOString(), obj.id).run();
-    } else if (event.type === "customer.subscription.deleted") {
-      await env.DB.prepare("UPDATE plans SET status = 'cancelled', updated_at = ?1 WHERE provider_subscription_id = ?2").bind(new Date().toISOString(), obj.id).run();
-      await recordServerEvent(env, "paid_task", { provider: "stripe", order_id: obj.id, state: "revoked", test });
-    } else if (event.type === "charge.refunded") {
-      await recordServerEvent(env, "refund", { provider: "stripe", order_id: obj.payment_intent || obj.id, plan: "studio", amount_usd: (obj.amount_refunded || 0) / 100, test });
-    } else if (event.type === "checkout.session.expired") {
-      await recordServerEvent(env, "checkout_expired", { provider: "stripe", order_id: obj.id, test });
-    } else if (event.type === "invoice.payment_failed") {
-      await recordServerEvent(env, "payment_failed", { provider: "stripe", order_id: obj.id, test });
+    await processStripeEvent(env, event);
+  } catch {
+    return json({ error: "payment_provider_error" }, 502);
+  }
+  return json({ received: true });
+}
+
+// POST /api/pay/relay — the owner's relay channel, next to the direct webhook.
+// Verified with Stripe-Signature over "t.rawBody" using OWNER_RELAY_SECRET (constant-time,
+// fresh timestamp); fails closed when the secret is not on the Worker.
+async function payRelay(request, env) {
+  const secret = env.OWNER_RELAY_SECRET;
+  if (!secret) return json({ error: "relay_not_configured" }, 503);
+  const raw = await request.text();
+  if (!(await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret))) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let event;
+  try { event = JSON.parse(raw); } catch { return json({ error: "invalid_request" }, 400); }
+  if (!event?.type || typeof event.type !== "string") return json({ error: "invalid_request" }, 400);
+  if (event.type === "shipsite.relay.probe") {
+    // Connectivity probe only: answered from the signature and the identifiers alone,
+    // never touching business data.
+    const obj = event.data?.object || event;
+    if (obj.project !== env.SHIPSITE_PROJECT_ID || String(obj.host || "").toLowerCase() !== RELAY_HOST) {
+      return json({ error: "relay_mismatch" }, 403);
     }
+    return new Response(null, { status: 204, headers: { "X-Shipsite-Relay-Host": RELAY_HOST, "Cache-Control": "no-store" } });
+  }
+  // Actual events: live mode only, this project only, and a durable order with a purchaser,
+  // a plan and an amount that match the approved contract — else rejected ungranted.
+  if (!event.livemode) return json({ error: "not_live_mode" }, 403);
+  if (!event.id) return json({ error: "invalid_request" }, 400);
+  const obj = event.data?.object || {};
+  const meta = obj.metadata || {};
+  if (meta.shipsite_project_id !== env.SHIPSITE_PROJECT_ID) return json({ error: "project_mismatch" }, 403);
+  if (!obj.id || !(obj.client_reference_id || meta.shipsite_user_id)) return json({ error: "order_mismatch" }, 403);
+  const tier = meta.shipsite_tier_id;
+  if (!TIER_CONTRACT[tier] || !priceMatches(obj, tier)) return json({ error: "order_mismatch" }, 403);
+  if (!(await markSeen(env, event.id, event.type))) return json({ received: true });
+  try {
+    await processStripeEvent(env, event);
   } catch {
     return json({ error: "payment_provider_error" }, 502);
   }
@@ -643,6 +720,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
+    if (path === "/api/pay/relay" && method === "POST") return await payRelay(request, env);
     if (path === "/api/pay/plan" && method === "GET") return await payPlan(request, env);
     if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env);
     if (path === "/api/pay/status" && method === "GET") return await payStatus(request, env);
