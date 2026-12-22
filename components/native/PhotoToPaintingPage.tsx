@@ -190,7 +190,15 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {last ? (
+        {content.backToEditor ? (
+          <Section id={content.backToEditor.id ?? "back-to-the-editor"} title={content.backToEditor.title} lead={renderCopy(content.backToEditor.body)} band>
+            <p className="ss-full">
+              <a className="ss-text-link" href="#editor">{ui.backToEditor}</a>
+            </p>
+          </Section>
+        ) : null}
+
+        {last && last.id !== content.backToEditor?.id ? (
           <Section id={last.id} title={last.title} lead={last.body} band>
             <p className="ss-full">
               <a className="ss-button ss-primary" href="/#editor">
