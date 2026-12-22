@@ -79,6 +79,31 @@ function parseCookies(request) {
 function cookie(name, value, maxAge, secure = true) {
   return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
 }
+// Every sign-in start in flight keeps its own entry in the cookie, so a second
+// attempt never overwrites the first one's browser proof. Entries older than
+// 600 s (the state lifetime) are dropped on read.
+function readPendingOAuth(cookies) {
+  const raw = cookies[OAUTH_COOKIE];
+  if (!raw) return [];
+  // A cookie issued before this fix held the bare state; its proof is the state itself.
+  if (/^[0-9a-f]{16,64}$/.test(raw)) return [{ s: raw, p: raw, t: Math.floor(Date.now() / 1000) }];
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+  const now = Math.floor(Date.now() / 1000);
+  return parsed.filter(
+    (entry) =>
+      entry &&
+      typeof entry.s === "string" &&
+      typeof entry.p === "string" &&
+      typeof entry.t === "number" &&
+      now - entry.t < 600
+  );
+}
 function visitorKey(request) {
   const qa = request.headers.get("x-shipsite-qa-visit");
   if (qa) return `qa:${qa}`;
@@ -212,12 +237,16 @@ async function authStart(request, env) {
       [{ href: "/pricing/", label: "See plans" }]);
   }
   if (!(await rateLimit(env, `auth:${visitorKey(request)}`, 20, 600))) return json({ error: "rate_limited" }, 429);
+  // Each start gets its own state and its own browser proof; the state row
+  // stores the proof hash, never a value derived from the state itself.
   const state = randomHex(16);
+  const proof = randomHex(16);
   const next = safeNext(url.searchParams.get("next") || url.searchParams.get("returnTo"));
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare(
     "INSERT INTO oauth_states (state_hash, browser_hash, nonce, next_path, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)"
-  ).bind(await sha256(state), await sha256(state), randomHex(8), next, now + 600).run();
+  ).bind(await sha256(state), await sha256(proof), randomHex(8), next, now + 600).run();
+  await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?1").bind(now).run();
   const redirectUri = `${siteOrigin(request, env)}/api/auth/google/callback`;
   const google = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   google.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -228,7 +257,11 @@ async function authStart(request, env) {
   google.searchParams.set("prompt", "select_account");
   return new Response(null, {
     status: 302,
-    headers: { Location: google.toString(), "Set-Cookie": cookie(OAUTH_COOKIE, state, 600), "Cache-Control": "no-store" },
+    headers: {
+      Location: google.toString(),
+      "Set-Cookie": cookie(OAUTH_COOKIE, JSON.stringify([...readPendingOAuth(parseCookies(request)), { s: state, p: proof, t: now }].slice(-6)), 600),
+      "Cache-Control": "no-store",
+    },
   });
 }
 
@@ -236,13 +269,23 @@ async function authCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
+  const oauthError = url.searchParams.get("error");
   const cookies = parseCookies(request);
   const fail = (why) => humanPage(request, env, { status: 400, title: "Sign-in did not complete", message: why, links: [{ href: "/", label: "Try the editor" }] });
-  if (!code || !state || cookies[OAUTH_COOKIE] !== state) return fail("The sign-in request expired or came from a different browser. Start again from the header.");
-  const stateHash = await sha256(state);
-  const row = await env.DB.prepare("SELECT next_path, expires_at FROM oauth_states WHERE state_hash = ?1").bind(stateHash).first();
-  await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ?1").bind(stateHash).run();
-  if (!row || row.expires_at < Math.floor(Date.now() / 1000)) return fail("The sign-in request expired. Start again from the header.");
+  if (oauthError) return fail("Google did not approve the sign-in. Start again from the header.");
+  if (!code || !state) return fail("The sign-in request expired or came from a different browser. Start again from the header.");
+  // This attempt's own proof must be in this browser's cookie, so a stolen
+  // state from a link cannot complete in another browser.
+  const entry = readPendingOAuth(cookies).find((pending) => pending.s === state);
+  if (!entry) return fail("The sign-in request expired or came from a different browser. Start again from the header.");
+  // Consume the state atomically (one DELETE ... RETURNING, expiry inside the
+  // same statement) before any exchange: a repeated callback finds no row and
+  // a code is exchanged at most once.
+  const row = await env.DB.prepare(
+    "DELETE FROM oauth_states WHERE state_hash = ?1 AND expires_at > ?2 RETURNING next_path, browser_hash"
+  ).bind(await sha256(state), Math.floor(Date.now() / 1000)).first();
+  if (!row) return fail("The sign-in request expired or was already used. Start again from the header.");
+  if (row.browser_hash !== (await sha256(entry.p))) return fail("The sign-in request expired or came from a different browser. Start again from the header.");
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
