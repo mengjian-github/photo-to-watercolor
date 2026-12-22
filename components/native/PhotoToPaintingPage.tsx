@@ -180,7 +180,7 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
 
         {content.faq?.length ? (
           <Section id="faq" title={content.faqTitle || ui.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ question: entry.question ?? entry.q, answer: entry.answer ?? entry.a }))} />
+            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
 
