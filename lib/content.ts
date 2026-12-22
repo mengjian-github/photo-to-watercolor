@@ -73,11 +73,33 @@ export type PageContent = {
   heroText: string;
   ctas: PageCta[];
   sections: PageSection[];
-  faq?: { question: string; answer: string }[];
+  faq?: { question?: string; answer?: string; q?: string; a?: string }[];
+  faqTitle?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
+  /** /photo-to-painting/ extras: pre-print checklist, subject advice, extra FAQ, closing CTA. */
+  beforePrinting?: {
+    id?: string;
+    title: string;
+    lead?: string;
+    body?: string;
+    items?: { title: string; body: string }[];
+    sources?: { label: string; url: string; note?: string }[];
+    sourcesNote?: string;
+  };
+  whichPhotos?: {
+    id?: string;
+    title: string;
+    lead?: string;
+    body?: string;
+    items?: { title: string; body: string }[];
+    guideLink?: string;
+    examples?: { title: string; before: string; beforeAlt: string; after: string; afterAlt: string }[];
+  };
+  faqExtra?: { title: string; items: { q: string; a: string }[] };
+  backToEditor?: { id?: string; title: string; body: string };
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
