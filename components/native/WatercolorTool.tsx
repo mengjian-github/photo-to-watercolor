@@ -370,7 +370,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
             <p className="ss-hint">{strings.wcFormats}</p>
           </div>
           <p className="wc-sample-row">
-            <button type="button" id="sample" className="wc-sample" onClick={() => { void loadSample(); }}>{sampleLabel}</button>
+            <button type="button" id="sample" className="wc-sample" data-action="sample" data-tool-action="sample" data-shipsite-sample onClick={() => { void loadSample(); }}>{sampleLabel}</button>
             <span className="wc-privacy">{strings.privacy}</span>
           </p>
         </>
@@ -446,7 +446,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
             </Field>
           </Fields>
           <div className="wc-actions">
-            <PrimaryAction data-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
+            <PrimaryAction data-action="export" data-tool-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
               {strings.wcExport}
             </PrimaryAction>
             <div className="wc-quiet">
