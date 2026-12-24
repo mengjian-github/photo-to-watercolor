@@ -800,9 +800,9 @@
       "Turn one local JPEG, PNG or WebP photo into watercolor on-device with adjustable wash, detail and paper texture, optional ink, before-and-after comparison, undo and reset, and export a watermark-free PNG at its original pixel size."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -895,13 +895,6 @@
   "footerNote": "Photo to Watercolor is an independent site run by its owner.",
   "contactEmail": "hello@phototowatercolor.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-NNDX4KN8MS",
     "clarity": "zuhjel56hu",

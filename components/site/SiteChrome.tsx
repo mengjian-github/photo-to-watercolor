@@ -3,6 +3,7 @@
 import { Footer, Header } from "@/components/Layout";
 import { usePathname } from "next/navigation";
 import { Analytics } from "@/components/site/Analytics";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
 
@@ -22,6 +23,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
       brand={<a className="ss-brand" href="/" aria-label={config.brandName}><span className="ss-brand-mark"><img src={config.brandLogo ?? undefined} alt="" width="40" height="40" /></span><span>{config.brandName}</span></a>}
       links={links}
       menuLabel={ui.menu}
+      actions={<AccountArea planName={(id) => (id === "studio" ? "Studio" : "Free")} />}
     />
     <Analytics tags={config.analyticsTags ?? null} />
   </>;

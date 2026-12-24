@@ -51,6 +51,7 @@ const primary = {
   paintPhoto: "Paint a photo",
   openFreeEditor: "Open the free editor",
   comingSoon: "Coming soon",
+  getStudio: "Get Studio",
   perMonth: "per month",
   termsIndex: "On this page",
   photoPrivacy: "Read Photo Privacy",
