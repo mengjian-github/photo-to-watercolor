@@ -1,32 +1,22 @@
+import type { Metadata } from "next";
 import { PhotoToWatercolorStylesPage } from "@/components/native/PhotoToWatercolorStylesPage";
-import { routeFor } from "@/lib/content-loader";
+import { siteConfig, findRoute } from "@/lib/site-config";
 
-export const dynamicParams = false;
-export const dynamic = "force-static";
+export const metadata: Metadata = {
+  title: "Photo to Watercolor Styles — Four Presets to Try",
+  description:
+    "Try Loose Wash, Pen and Wash, Fine Detail and Soft Edge on one photo, compare wash, detail and ink lines, then fix muddy or lost detail.",
+  alternates: { canonical: "/photo-to-watercolor-styles/" },
+};
 
-type Params = { params: Promise<{ path: string[] }> };
-
-export async function generateMetadata() {
-  const route = routeFor("/photo-to-watercolor-styles/");
-  const title = route?.title ?? "Photo to Watercolor Styles";
-  const description = route?.description ?? "";
-  return {
-    title,
-    description,
-    alternates: { canonical: route?.canonical ?? "/photo-to-watercolor-styles/" },
-    robots: route?.index === false ? { index: false, follow: false } : undefined,
-  };
-}
-
-export default async function Page({ params }: Params) {
-  const { path } = await params;
-  const route = routeFor(`/${path.join("/")}/`);
-  if (!route) return null;
+export default async function Page() {
+  const route = findRoute("/photo-to-watercolor-styles/") ?? siteConfig.routes[0];
   const content = (await import("@/content/photo-to-watercolor-styles.json")).default;
-  const config = (await import("@/lib/site-config")).default;
-  return <PhotoToWatercolorStylesPage content={content as never} route={route} config={config} />;
-}
-
-export async function generateStaticParams() {
-  return [{ path: ["photo-to-watercolor-styles"] }];
+  return (
+    <PhotoToWatercolorStylesPage
+      route={route}
+      content={content}
+      config={siteConfig}
+    />
+  );
 }

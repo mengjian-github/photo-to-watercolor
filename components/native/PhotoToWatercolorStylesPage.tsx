@@ -1,215 +1,170 @@
+/* /photo-to-watercolor-styles/: the same four looks on one photo, side by
+   side, with the decoupled wash / detail / ink controls beneath it. Every
+   word comes from content/photo-to-watercolor-styles.json; nothing here
+   rewrites it. */
 "use client";
 
-/* /photo-to-watercolor-styles/: the same four looks on one photo, side by
-   equal-width cards, and the same editor under them. Every word comes from
-   content/photo-to-watercolor-styles.json; nothing here rewrites it. */
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Cards, Closing, Faq, HeroTool, Section } from "@/components/Layout";
+import { useRef, useState } from "react";
+import { Faq, Section, type FaqEntry } from "@/components/Layout";
+import { WatercolorTool } from "@/components/native/WatercolorTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { Route, SiteConfig } from "@/lib/content";
+import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { renderCopy } from "@/lib/render-copy";
-import { getUiStrings } from "@/lib/ui-strings";
-import { recipeStyles } from "./recipe-styles";
-import { WatercolorTool, type Ink, type Settings } from "./WatercolorTool";
-import type { NativeRouteProps } from "./registry";
+import type { PageContent } from "@/lib/content";
 
-type StylesContent = NativeRouteProps["content"] & {
-  sectionKicker?: string;
+type Content = PageContent & {
   sectionIntro?: string;
-  faq?: { question: string; answer: string }[];
+  sectionKicker?: string;
+  tool?: { intro?: string; emptyText?: string; actions?: { choose?: string; trySample?: string } };
+  closing?: { title?: string; line?: string; action?: { label?: string; href?: string } };
 };
 
-type RecipeStyle = (typeof recipeStyles)[number];
+/** The editor's own presets, in the order the copy names them; the page's four
+ *  style cards pair with them so a card's "Try it" opens the editor at that
+ *  look. The editor's control beside the preset stays the quiet switch it is. */
+const editorPresets = [
+  { value: "loose", label: "Loose Wash" },
+  { value: "pen", label: "Pen and Wash" },
+  { value: "detail", label: "Fine Detail" },
+  { value: "soft", label: "Soft Edge" },
+] as const;
 
-/** The sample photo every card on this page paints with. */
-const SAMPLE = "/sample-lake.jpg";
-const PREVIEW_W = 900;
-const PREVIEW_H = 563;
+export function PhotoToWatercolorStylesPage({ route, content, config }: NativeRouteProps) {
+  const typed = content as Content;
+  const strings = uiStringsFor(config.language);
+  const introRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<string>(editorPresets[0].value);
 
-/** Map one card's look onto the editor's decoupled wash, detail and ink controls. */
-// Equal-width style cards: the preset pairs with the editor's loosest look.
-const styleSettings = (style: RecipeStyle): Settings => ({
-  wash: style.wash,
-  detail: style.detail,
-  texture: style.texture,
-  ink: (style.ink ? "on" : "off") as Ink,
-});
+  /** Open the editor at a card's look: the photo and every edit already in the
+   *  tool stay as they are; only the quiet preset switches, then the editor
+   *  comes into view under the visitor's own hand. */
+  const openStyle = (value: string) => (event: React.MouseEvent) => {
+    event.preventDefault();
+    setActive(value);
+    window.requestAnimationFrame(() => {
+      introRef.current?.scrollIntoView({ block: "center" });
+      introRef.current?.focus({ preventScroll: true });
+    });
+  };
 
-type StyleCard = {
-  style: RecipeStyle;
-  title: string;
-  body: string;
-  caption: string;
-  alt: string;
-};
+  // The four style cards, in copy order, each paired with the preset it opens.
+  const looks = typed.sections
+    .find((section) => section.id === "editor")?.items ?? [];
+  const backHref = "/photo-to-painting/";
 
-/** One card per section item, in the copy's order, each wearing one of the four styles. */
-function gallery(content: StylesContent): StyleCard[] {
-  const items = content.sections.find((section) => section.id === "preset-switch")?.items ?? [];
-  return items.map((item, index) => {
-    const style = recipeStyles[index % recipeStyles.length];
-    return {
-      style,
-      title: item.title,
-      body: item.body,
-      caption: `The same photo painted with the ${style.name.toLowerCase()} preset.`,
-      alt: `The bundled lake photo painted with the ${style.name.toLowerCase()} preset.`,
-    };
-  });
-}
-
-export function PhotoToWatercolorStylesPage({ content: raw, config }: NativeRouteProps) {
-  const content = raw as StylesContent;
-  const strings = getUiStrings(config.language);
-  const cards = gallery(content);
-
-  /* The tool has no `tool` block: empty state and labels come from the
-     site's own strings, the same ones /photo-to-painting/ renders. */
-  const emptyText = strings.wcEmpty;
-  const chooseLabel = strings.wcChoose;
-  const sampleLabel = strings.wcSample;
-
-  /* Which card's look the editor is showing: the preset beside it, quiet. */
-  const [activeStyle, setActiveStyle] = useState<string | null>(null);
-  /* The last card the visitor came from, so "Back to the style" returns there. */
-  const lastStyleRef = useRef<string | null>(null);
-
-  const openStyle = useCallback((style: RecipeStyle) => {
-    lastStyleRef.current = style.name;
-    setActiveStyle(style.name);
-  }, []);
-
-  /* Paint the visitor's own photo with the look they chose; the settings hold. */
-  const paintWith = useCallback(
-    (style: RecipeStyle, run: (settings: Settings) => void) => {
-      openStyle(style);
-      run(styleSettings(style));
-    },
-    [openStyle],
-  );
-
-  /* Leave the editor: the same look stays selected, the edits stay in place. */
-  const backToStyle = useCallback(() => {
-    setActiveStyle(null);
-    if (typeof window !== "undefined") {
-      window.requestAnimationFrame(() => {
-        const target = lastStyleRef.current
-          ? document.getElementById(`style-${lastStyleRef.current.replace(/\s+/g, "-").toLowerCase()}`)
-          : null;
-        if (target) {
-          target.scrollIntoView({ block: "center" });
-          const heading = target.querySelector("h3");
-          heading?.setAttribute("tabindex", "-1");
-          heading?.focus({ preventScroll: true });
-        }
-      });
-    }
-  }, []);
+  const faqItems: FaqEntry[] = (typed.faq ?? []).map((entry) => ({
+    question: entry.question,
+    answer: entry.answer,
+  }));
 
   return (
     <>
-      <SiteHeader config={config} currentPath={content.path} />
+      <SiteHeader config={config as SiteConfig} currentPath={route.path} />
       <main id="main">
-        <HeroTool
-          id="editor"
-          title={content.h1}
-          intro={tool.intro ? renderCopy(tool.intro) : undefined}
-        >
-          <WatercolorTool
-            strings={strings}
-            chooseLabel={chooseLabel}
-            sampleLabel={sampleLabel}
-            emptyText={emptyText}
-            onPaint={paintWith}
-          />
-        </HeroTool>
-
-        {content.sections.map((section, index) => (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            lead={index === 0 ? (content.sectionKicker ?? undefined) : undefined}
-            band={index % 2 === 1}
+        <section className="ss-hero ss-lines" id="editor" aria-labelledby="editor-title">
+          <div className="ss-hero-head">
+            <h1 id="editor-title">{typed.h1}</h1>
+          </div>
+          <div
+            className="ss-hero-tool"
+            id="editor-intro"
+            ref={introRef}
+            tabIndex={-1}
+            aria-label={typed.tool?.intro}
           >
-            {index === 0 && content.sectionIntro ? <p>{renderCopy(content.sectionIntro)}</p> : null}
-            {section.id === "preset-switch" ? (
-              <Cards>
-                {cards.map((card) => {
-                  const active = activeStyle === card.style.name;
-                  const styleId = `style-${card.style.name.replace(/\s+/g, "-").toLowerCase()}`;
-                  return (
-                    <article
-                      className="ss-card"
-                      key={card.style.name}
-                      id={styleId}
-                      data-template={card.style.name.toLowerCase()}
-                      data-selected={active ? "" : undefined}
-                    >
-                      <figure className="wc-example">
-                        <img
-                          src={SAMPLE}
-                          alt={card.alt}
-                          width={PREVIEW_W}
-                          height={PREVIEW_H}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <figcaption>{card.caption}</figcaption>
-                      </figure>
-                      <h3>{card.title}</h3>
-                      <p>{renderCopy(card.body)}</p>
-                      <div className="ss-card-action">
-                        <button
-                          type="button"
-                          className="ss-secondary"
-                          data-template-open={card.style.name.toLowerCase()}
-                          aria-pressed={active}
-                          onClick={() => openStyle(card.style)}
-                        >
-                          {active ? "Back to the style" : "Open in the editor"}
-                        </button>
-                      </div>
-                    </article>
-                  );
-                })}
-              </Cards>
-            ) : null}
-            {section.items && section.id !== "preset-switch" ? (
-              <div className="ss-points ss-full">
-                {section.items.map((item) => (
-                  <article key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </article>
-                ))}
-              </div>
-            ) : null}
-            {!section.items && !section.steps ? null : null}
-          </Section>
-        ))}
+            <WatercolorTool
+              strings={strings}
+              chooseLabel={typed.tool?.actions?.choose ?? strings.wcChoose}
+              sampleLabel={typed.tool?.actions?.trySample ?? strings.wcTrySample}
+              emptyText={typed.tool?.emptyText}
+              onPaint={openStyle}
+              preset={active}
+              onPreset={setActive}
+            />
+          </div>
+          {typed.heroText ? <p className="ss-hero-intro">{typed.heroText}</p> : null}
+        </section>
 
-        {content.closing?.length ? (
-          <Closing
-            id="styles-close"
-            title={content.closing[0].line}
-            action={
-              <a className="ss-button ss-primary" href={content.closing[0].action.href}>
-                {content.closing[0].action.label}
-              </a>
-            }
-          />
+        {typed.sectionIntro ? (
+          <div className="ss-lead ss-wide" id="styles-intro">
+            {typed.sectionIntro}
+          </div>
         ) : null}
 
-        {content.faq?.length ? (
-          <Section id="faq" title={strings.faqTitle}>
-            <Faq items={content.faq} />
+        {/* Equal-width style cards: four looks, each opening the editor at its
+            preset; the kit's own grid keeps every card the same width, last row
+            included, and the labels stay short enough to sit on one line. */}
+        {looks.length ? (
+          <Section id="styles" title={typed.sections.find((s) => s.id === "editor")?.title}>
+            <div className="ss-card-grid">
+              {looks.map((item, index) => {
+                const preset = editorPresets[index % editorPresets.length];
+                return (
+                  <div className="ss-card" key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <button
+                      type="button"
+                      className="ss-secondary"
+                      onClick={openStyle(preset.value)}
+                    >
+                      {typed.tool?.actions?.choose ?? strings.wcChoose}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </Section>
+        ) : null}
+
+        {/* The remaining frozen sections, in copy order, each with its own anchor. */}
+        {typed.sections
+          .filter((section) => section.id !== "editor")
+          .map((section) => (
+            <Section key={section.id} id={section.id} title={section.title}>
+              {section.body ? <p>{section.body}</p> : null}
+              {section.items?.length ? (
+                <ul className="ss-points">
+                  {section.items.map((item) => (
+                    <li key={item.title}>
+                      <strong>{item.title}</strong> — {item.body}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
+          ))}
+
+        {typed.sectionKicker ? (
+          <div className="ss-lead ss-wide" id="styles-kicker">
+            {typed.sectionKicker}
+          </div>
+        ) : null}
+
+        {typed.closing ? (
+          <Section id="closing" title={typed.closing.title} className="ss-closing">
+            <p>{typed.closing.line}</p>
+            <p>
+              <a href={typed.closing.action?.href ?? backHref}>
+                {typed.closing.action?.label ?? strings.wcChoose}
+              </a>{" "}
+              — or keep the look you have open above, and adjust wash, detail and ink on your own photo.
+            </p>
+            <p>
+              Before you print, the [photo to painting page]({backHref}) and the [guide](/guide/) explain
+              what each setting does to the paper.
+            </p>
+          </Section>
+        ) : null}
+
+        {faqItems.length ? (
+          <Section id="faq" title={typed.faqTitle ?? "Common questions"}>
+            <Faq items={faqItems} />
           </Section>
         ) : null}
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config as SiteConfig} />
     </>
   );
 }
-
-export default PhotoToWatercolorStylesPage;
