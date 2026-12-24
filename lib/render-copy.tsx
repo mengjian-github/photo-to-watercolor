@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
 /** Render the limited inline Markdown used by approved page copy. */
+export function renderMarkdown(text: string): ReactNode {
+  return renderCopy(text);
+}
 export function renderCopy(text: string): ReactNode {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, index) => {

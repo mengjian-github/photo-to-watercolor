@@ -245,12 +245,27 @@
       "navLabel": "Photo to painting",
       "lastModified": "2026-12-21",
       "canonical": "/photo-to-painting/"
+    },
+    {
+      "path": "/photo-to-watercolor-styles/",
+      "contentKey": "photo-to-watercolor-styles",
+      "role": "tool_variant",
+      "title": "Photo to Watercolor Styles — Four Presets to Try",
+      "description": "Try Loose Wash, Pen and Wash, Fine Detail and Soft Edge on one photo, compare wash, detail and ink lines, then fix muddy or lost detail.",
+      "index": true,
+      "navLabel": "Watercolor styles",
+      "lastModified": "2026-12-24",
+      "canonical": "/photo-to-watercolor-styles/"
     }
   ],
   "nav": [
     {
       "label": "Photo to painting",
       "href": "/photo-to-painting/"
+    },
+    {
+      "label": "Watercolor styles",
+      "href": "/photo-to-watercolor-styles/"
     },
     {
       "label": "Pricing",

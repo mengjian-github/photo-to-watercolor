@@ -1,0 +1,107 @@
+{
+  "title": "Photo to Watercolor Styles — Four Presets to Try",
+  "description": "Try Loose Wash, Pen and Wash, Fine Detail and Soft Edge on one photo, compare wash, detail and ink lines, then fix muddy or lost detail.",
+  "h1": "Photo to Watercolor Styles",
+  "heroText": "The editor below is the site's own watercolor editor, preset so you can switch between four watercolor styles — Loose Wash, Pen and Wash, Fine Detail and Soft Edge — on the same photo. The input stays empty until you add a picture or press Try a sample.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The four-style editor",
+      "body": "This is the working editor, not a gallery. Add a photo or press Try a sample, then pick a style button: each one sets wash strength, image detail and ink outlines to that preset's values, and the before-and-after divider shows what changed. You can keep editing from any preset — the sliders stay live."
+    },
+    {
+      "id": "four-presets",
+      "title": "Four watercolor presets you can adjust",
+      "body": "Each preset moves the editor's own controls — wash strength, image detail and the ink outlines toggle — and leaves paper grain where it starts. Once a preset is applied, every slider is yours to fine-tune.",
+      "items": [
+        {
+          "title": "Loose Wash",
+          "body": "Raises wash strength so the pigment spreads further across the picture, and lowers image detail so broad shapes carry the image. Ink outlines stay off. The result is the loosest look: big passages of paint, less fine structure."
+        },
+        {
+          "title": "Pen and Wash",
+          "body": "Keeps wash strength moderate, keeps image detail moderate, and switches ink outlines on. Drawn edges appear around shapes, so the picture reads like an ink drawing tinted with washes."
+        },
+        {
+          "title": "Fine Detail",
+          "body": "Raises image detail so rooflines, window frames and petals survive, and keeps wash strength lower so the structure stays legible. Ink outlines stay off — the photo's own edges do the drawing."
+        },
+        {
+          "title": "Soft Edge",
+          "body": "Lowers both wash strength and image detail, with ink outlines off. Edges soften and the picture becomes gentler and less literal — often the most flattering look for faces-in-the-distance shots and stationery."
+        }
+      ]
+    },
+    {
+      "id": "one-sample-four-looks",
+      "title": "One sample photo, four finished looks",
+      "body": "The same site sample photo, rendered by the editor above at each preset's exact settings. Drag the divider on any card to compare the photo with that style, then load the sample into the editor and edit from that preset's starting point."
+    },
+    {
+      "id": "choosing-a-style",
+      "title": "Choose a style by contrast, edges and texture",
+      "body": "Let the photo decide. Look at three things before you pick: how much contrast it has, how crisp its edges are, and how much texture the subject carries.",
+      "items": [
+        {
+          "title": "Travel landscapes",
+          "body": "High contrast and broad, soft-edged shapes. Loose Wash suits them: the washes group sky and land into large shapes and the horizon stays readable without every branch surviving."
+        },
+        {
+          "title": "Houses and buildings",
+          "body": "Crisp straight edges and lots of fine structure. Fine Detail keeps the roofline and windows; if you want a drawn look instead, switch to Pen and Wash and let the ink outlines carry the architecture."
+        },
+        {
+          "title": "Bouquets",
+          "body": "Rich texture, busy edges. Pen and Wash outlines the arrangement's silhouette so the bouquet reads as one shape; Soft Edge if the photo is already close-up and you want the blooms to melt together."
+        },
+        {
+          "title": "Wedding stationery",
+          "body": "Low contrast, delicate florals. Soft Edge keeps the outer flower shapes clear so the design still reads small; Fine Detail if the design has fine line work that must survive."
+        }
+      ]
+    },
+    {
+      "id": "fixing-results",
+      "title": "Fix a muddy wash or lost detail",
+      "body": "Every fix below is a control the editor already has, so recover without starting over.",
+      "items": [
+        {
+          "title": "Muddy, over-painted result",
+          "body": "Lower wash strength until the subject's structure comes back. If it still looks heavy, undo steps back your last change."
+        },
+        {
+          "title": "Detail lost into the wash",
+          "body": "Raise image detail until the edges you need survive; if the wash still covers them, drop wash strength alongside it."
+        },
+        {
+          "title": "Ink lines too strong or missing",
+          "body": "Toggle ink outlines off to remove the drawn edges entirely, or on to bring them back — the change is instant and reversible."
+        },
+        {
+          "title": "Too many changes to untangle",
+          "body": "Reset returns every control to the starting values for the current image, so you can begin again from a clean slate."
+        }
+      ]
+    },
+    {
+      "id": "try-your-photo",
+      "title": "Try the styles on your own photo",
+      "body": "The fastest way to choose is on your own picture: press Try a sample to see all four looks on the site's photo, or add your own and click through the preset buttons above the editor until one fits. If you want help picking the photo itself, the [guide](/guide/) walks through each subject with the settings that work, and the [photo to painting](/photo-to-painting/) page covers choosing and printing in full."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which watercolor style keeps the most fine structure?",
+      "answer": "Fine Detail. Its preset raises image detail and keeps wash strength lower, so fine structure survives rather than dissolving into the wash. Pen and Wash keeps structure too, but through drawn ink outlines instead of the photo's own edges."
+    },
+    {
+      "question": "Can I change the style after applying a preset?",
+      "answer": "Yes. A preset only sets the sliders and the ink toggle to its starting values — after that every control stays live, so you can move to another look or hand-tune from where the preset left you."
+    },
+    {
+      "question": "How do I compare a style with the original photo?",
+      "answer": "Drag the before-and-after divider in the editor: the photo shows on one side and the current style on the other, at whatever preset or slider values you have set."
+    }
+  ]
+}
