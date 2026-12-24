@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-1e21d8e3-424-photo-to-waterc.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_1e21d8e3-424"
+# The payment platform's checkout: "STRIPE" and "STRIPE_TEST" (keys are Worker
+# secrets, PAYMENT_TEST_SECRET_KEY on preview only). The Worker reads its mode from
+# the key it charges with, never from a var.
+PAYMENT_PROVIDER = "STRIPE"
+PAYMENT_ENV = "STRIPE_TEST"
 
 [env.preview]
 name = "phototowatercolor-com-preview"
@@ -42,6 +48,15 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-1e21d8e3-424-photo-to-waterc.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_1e21d8e3-424"
+# Public selling switch (lib/site-config.json publicSalesAllowed). The Worker still
+# keeps sales closed until its payment key and the Studio price are bound.
+PUBLIC_SALES_ALLOWED = "1"
+# Test-mode checkout on the preview Worker (the test key is the PAYMENT_TEST_SECRET_KEY
+# secret); production below charges with the live keys and the live Studio price.
+PAYMENT_PROVIDER = "STRIPE"
+PAYMENT_ENV = "STRIPE_TEST"
+# Stripe test-mode price for the Studio tier ($5.00/month, tagged with this project).
+PAYMENT_PRICE_STUDIO = "price_1Uq4R0GILeKe9Uoail3c1C6C"
 
 [env.production]
 name = "phototowatercolor-com"
@@ -63,6 +78,14 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://phototowatercolor-com.xjtumj.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_1e21d8e3-424"
+# Public selling switch (lib/site-config.json publicSalesAllowed). The Worker still
+# keeps sales closed until its payment key and the Studio price are bound.
+PUBLIC_SALES_ALLOWED = "1"
+# Live-mode checkout on the production Worker (live keys are Worker secrets).
+PAYMENT_PROVIDER = "STRIPE"
+PAYMENT_ENV = "STRIPE"
+# Stripe live-mode price for the Studio tier ($5.00/month, tagged with this project).
+PAYMENT_PRICE_STUDIO = "price_1Uq4URGILeKe9UoaSsK1Fba6"
 
 [[env.preview.d1_databases]]
 binding = "DB"

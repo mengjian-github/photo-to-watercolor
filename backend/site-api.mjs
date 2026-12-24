@@ -357,8 +357,16 @@ async function payCheckout(request, env) {
   }
   try {
     const origin = siteOrigin(request, env);
-    const checkout = await stripeCall(env, "checkout/sessions", {
-      mode: "subscription",
+    const spec = TIER_CONTRACT.studio;
+    // A unique merchant reference saved before the redirect. The checkout session and the
+    // subscription (or the PaymentIntent of a one-time pack) carry it, so every later
+    // notification joins back to this exact order instead of to a guess.
+    const orderId = `ord_${randomHex(12)}`;
+    await env.DB.prepare(
+      "INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, 'pending', ?7)"
+    ).bind(orderId, session.user_id, orderId, "studio", spec.amountUsd, spec.currency, new Date().toISOString()).run();
+    const params = {
+      mode: spec.mode,
       "line_items[0][price]": env.PAYMENT_PRICE_STUDIO,
       "line_items[0][quantity]": 1,
       client_reference_id: session.user_id,
@@ -367,12 +375,19 @@ async function payCheckout(request, env) {
       cancel_url: `${origin}/api/pay/return?cancelled=1`,
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
       "metadata[shipsite_tier_id]": "studio",
+      "metadata[shipsite_order_id]": orderId,
+      "metadata[shipsite_user_id]": session.user_id,
       "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
       "subscription_data[metadata][shipsite_tier_id]": "studio",
-      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
-      "payment_intent_data[metadata][shipsite_tier_id]": "studio",
-      "payment_intent_data[metadata][shipsite_order_id]": `chk_studio_${session.user_id}`,
-    });
+      "subscription_data[metadata][shipsite_order_id]": orderId,
+    };
+    // Stripe refuses payment_intent_data in subscription mode, so only a one-time pack sends it.
+    if (spec.mode === "payment") {
+      params["payment_intent_data[metadata][shipsite_project_id]"] = env.SHIPSITE_PROJECT_ID;
+      params["payment_intent_data[metadata][shipsite_tier_id]"] = "studio";
+      params["payment_intent_data[metadata][shipsite_order_id]"] = orderId;
+    }
+    const checkout = await stripeCall(env, "checkout/sessions", params);
     await recordServerEvent(env, "checkout_started", { provider: "stripe", order_id: checkout.id, plan: "studio", test: stripeMode(stripeKey(env)) === "test" });
     return new Response(null, { status: 303, headers: { Location: checkout.url, "Cache-Control": "no-store" } });
   } catch (err) {
@@ -409,7 +424,7 @@ async function payReturn(request, env) {
       const tier = checkout.metadata?.shipsite_tier_id || "studio";
       const ok = checkout.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID
         && priceMatches(checkout, tier)
-        && await fulfillOnce(env, { userId: checkout.client_reference_id, providerOrderId: checkout.id, tier, amountUsd: (checkout.amount_total || 0) / 100, currency: checkout.currency, customerId: checkout.customer, subscriptionId: checkout.subscription, livemode: Boolean(checkout.livemode) });
+        && await fulfillOnce(env, { userId: checkout.client_reference_id, providerOrderId: checkout.id, orderId: checkout.metadata?.shipsite_order_id, tier, amountUsd: (checkout.amount_total || 0) / 100, currency: checkout.currency, customerId: checkout.customer, subscriptionId: checkout.subscription, livemode: Boolean(checkout.livemode) });
       return new Response(null, { status: 302, headers: { Location: ok ? "/?checkout=success#editor" : "/?checkout=pending#editor", "Cache-Control": "no-store" } });
     }
     return new Response(null, { status: 302, headers: { Location: "/?checkout=pending#editor", "Cache-Control": "no-store" } });
@@ -455,13 +470,24 @@ async function markSeen(env, eventId, type) {
 
 // One atomic, idempotent grant shared by the direct return path, the signed webhook and the relay:
 // the same provider order can never grant twice, from whichever path arrives first.
-async function fulfillOnce(env, { userId, providerOrderId, tier, amountUsd, currency, customerId, subscriptionId, periodEnd, livemode }) {
+async function fulfillOnce(env, { userId, providerOrderId, orderId, tier, amountUsd, currency, customerId, subscriptionId, periodEnd, livemode }) {
   const existing = await env.DB.prepare("SELECT id FROM orders WHERE provider_order_id = ?1").bind(providerOrderId).first();
   if (existing) return false;
   const now = Math.floor(Date.now() / 1000);
   await grantPlan(env, { userId, customerId, subscriptionId, periodStart: now, periodEnd: periodEnd || now + 31 * 86400, tier });
-  await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, 'paid', ?7)")
-    .bind(newId("ord"), userId, providerOrderId, tier, amountUsd, currency || "usd", new Date().toISOString()).run();
+  // Bind the paid provider order to the merchant reference saved before the redirect, when the
+  // event carries it; a path that loses that race finds no pending row and the insert below
+  // hits the unique provider order, so one order still grants once.
+  let bound = false;
+  if (orderId) {
+    const res = await env.DB.prepare("UPDATE orders SET provider_order_id = ?1, tier = ?2, amount_usd = ?3, currency = ?4, status = 'paid' WHERE id = ?5 AND user_id = ?6 AND status = 'pending'")
+      .bind(providerOrderId, tier, amountUsd, currency || "usd", orderId, userId).run();
+    bound = Number(res?.meta?.changes ?? res?.changes ?? 0) === 1;
+  }
+  if (!bound) {
+    await env.DB.prepare("INSERT INTO orders (id, user_id, provider, provider_order_id, tier, amount_usd, currency, status, created_at) VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, 'paid', ?7)")
+      .bind(newId("ord"), userId, providerOrderId, tier, amountUsd, currency || "usd", new Date().toISOString()).run();
+  }
   await recordServerEvent(env, "purchase", { provider: "stripe", order_id: providerOrderId, plan: tier, amount_usd: amountUsd, test: !livemode });
   return true;
 }
@@ -474,7 +500,7 @@ async function processStripeEvent(env, event) {
     const userId = obj.client_reference_id || obj.metadata?.shipsite_user_id;
     const tier = obj.metadata?.shipsite_tier_id || "studio";
     if (userId && obj.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID && priceMatches(obj, tier)) {
-      await fulfillOnce(env, { userId, providerOrderId: obj.id, tier, amountUsd: (obj.amount_total || 0) / 100, currency: obj.currency, customerId: obj.customer, subscriptionId: obj.subscription, livemode: Boolean(event.livemode) });
+      await fulfillOnce(env, { userId, providerOrderId: obj.id, orderId: obj.metadata?.shipsite_order_id, tier, amountUsd: (obj.amount_total || 0) / 100, currency: obj.currency, customerId: obj.customer, subscriptionId: obj.subscription, livemode: Boolean(event.livemode) });
     }
   } else if (event.type === "invoice.paid" && obj.subscription) {
     const plan = await env.DB.prepare("SELECT id, user_id FROM plans WHERE provider_subscription_id = ?1").bind(obj.subscription).first();
@@ -503,10 +529,11 @@ async function processStripeEvent(env, event) {
 }
 
 async function payWebhook(request, env) {
+  // The signature is checked first, always: an unverifiable signature is a 400 refusal,
+  // never a 5xx the provider would retry — including when the signing secret is absent.
   const secret = env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return json({ error: "payment_not_connected" }, 503);
   const raw = await request.text();
-  if (!(await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret))) {
+  if (!secret || !(await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret))) {
     return json({ error: "invalid_signature" }, 400);
   }
   let event;
@@ -580,7 +607,9 @@ async function payPlan(request, env) {
     remaining: studio ? remaining : 0,
     period_end: studio && plan ? plan.period_end : null,
     cancel_at_period_end: studio && plan ? Boolean(plan.cancel_at_period_end) : false,
-    plans: PLAN_CATALOG,
+    // The catalogue is public price information; a paid tier is listed as available
+    // only while this Worker can actually open checkout for it.
+    plans: PLAN_CATALOG.map((entry) => ({ ...entry, available: entry.id === "free" || salesOpen(env) })),
     user: session ? { email: session.email, name: session.name } : null,
   });
 }

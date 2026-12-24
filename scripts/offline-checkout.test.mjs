@@ -99,9 +99,10 @@ function makeDb() {
 // --- mock provider capture ---------------------------------------------------
 const captured = [];
 let originalFetch = globalThis.fetch;
-function captureProvider() {
+function captureProvider(respond) {
   globalThis.fetch = async (url, init) => {
     captured.push({ url: String(url), init });
+    if (respond) return respond(String(url), init);
     return new Response(JSON.stringify({ error: { message: "mock_provider_offline" } }), { status: 500 });
   };
 }
@@ -235,6 +236,46 @@ console.log("relay: fail-closed, signature, probe");
   check("probe mutated nothing", !planRows(env).length && !orderRows(env).length && !(env.DB._tables.payment_events || []).length);
 }
 
+// === Relay probe: the exact raw body, declared production settings only =======
+console.log("relay probe: exact raw body, declared production settings + temporary key");
+{
+  const env = baseEnv({
+    SHIPSITE_ENVIRONMENT: "production",
+    NEXT_PUBLIC_SITE_URL: "https://phototowatercolor-com.xjtumj.workers.dev",
+    PAYMENT_TEST_SECRET_KEY: undefined,
+    PAYMENT_SECRET_KEY: undefined,
+    PAYMENT_PRICE_STUDIO: undefined,
+    STRIPE_WEBHOOK_SECRET: undefined,
+  });
+  let dbCalls = 0;
+  const prepare = env.DB.prepare.bind(env.DB);
+  env.DB.prepare = (sql) => { dbCalls += 1; return prepare(sql); };
+  const raw = '{"type":"shipsite.relay.probe","project":"prj_1e21d8e3-424","host":"phototowatercolor.com"}';
+  let res = await relay(env, raw, sign(raw, RELAY_SECRET));
+  eq("exact probe body -> 204", res.status, 204);
+  eq("exact probe host header", res.headers.get("X-Shipsite-Relay-Host"), "phototowatercolor.com");
+  eq("probe made no database call", dbCalls, 0);
+
+  const wrongHost = '{"type":"shipsite.relay.probe","project":"prj_1e21d8e3-424","host":"other-site.com"}';
+  res = await relay(env, wrongHost, sign(wrongHost, RELAY_SECRET));
+  eq("re-signed wrong host -> 403", res.status, 403);
+  const wrongProject = '{"type":"shipsite.relay.probe","project":"prj_00000000-0000","host":"phototowatercolor.com"}';
+  res = await relay(env, wrongProject, sign(wrongProject, RELAY_SECRET));
+  eq("re-signed wrong project -> 403", res.status, 403);
+  const schemeHost = '{"type":"shipsite.relay.probe","project":"prj_1e21d8e3-424","host":"https://phototowatercolor.com"}';
+  res = await relay(env, schemeHost, sign(schemeHost, RELAY_SECRET));
+  eq("host carrying a scheme -> 403", res.status, 403);
+  res = await relay(env, raw, sign(raw, "whsec_not_the_owner_secret"));
+  check("wrong signature -> 400/401/403", [400, 401, 403].includes(res.status), `status ${res.status}`);
+  eq("rejected probes made no database call", dbCalls, 0);
+  check("probes wrote nothing", !planRows(env).length && !orderRows(env).length && !(env.DB._tables.payment_events || []).length);
+
+  // A real event without an id is refused before any transaction check.
+  const noId = stripeEvent({ type: "checkout.session.completed", livemode: true, data: { object: { id: "cs_x", client_reference_id: "user_a" } } });
+  res = await relay(env, noId, sign(noId, RELAY_SECRET));
+  check("real event without an id -> 4xx", res.status >= 400 && res.status < 500, `status ${res.status}`);
+}
+
 // === Relay actual events: live mode, project, order, replay ====================
 console.log("relay: live events, idempotent fulfillment across paths");
 {
@@ -325,7 +366,11 @@ console.log("relay: live events, idempotent fulfillment across paths");
 // === Checkout mapping: the request Stripe receives (mock provider captured) ====
 console.log("checkout mapping (mock provider, no network)");
 {
-  captureProvider();
+  // The mock provider answers the checkout creation with a hosted session; nothing leaves this process.
+  captureProvider((url) => new Response(
+    JSON.stringify({ id: "cs_map_hosted", url: "https://checkout.stripe.com/c/pay/cs_map_hosted" }),
+    { status: 200, headers: { "Content-Type": "application/json" } },
+  ));
   try {
     const env = baseEnv({ PAYMENT_PRICE_STUDIO: "price_studio_monthly_5" });
     // Simulate a signed-in session row so checkout proceeds to the provider call.
@@ -337,14 +382,32 @@ console.log("checkout mapping (mock provider, no network)");
     const res = await handleApi(req("/api/pay/checkout?plan=studio", { method: "GET", headers: { Cookie: "ss_session=" + token } }), env, {});
     eq("checkout with session + wired price reaches provider", res.status, 303);
     eq("checkout redirects to provider-hosted session", captured.length, 1);
+    eq("redirect points at the hosted session", res.headers.get("Location"), "https://checkout.stripe.com/c/pay/cs_map_hosted");
+    eq("provider call went to Stripe checkout sessions", captured[0].url, "https://api.stripe.com/v1/checkout/sessions");
     const params = new URLSearchParams(captured[0].init.body);
     eq("mode=subscription for recurring plan", params.get("mode"), "subscription");
     eq("approved price id charged", params.get("line_items[0][price]"), "price_studio_monthly_5");
     eq("session metadata project stamp", params.get("metadata[shipsite_project_id]"), PROJ);
     eq("subscription metadata project stamp", params.get("subscription_data[metadata][shipsite_project_id]"), PROJ);
     eq("subscription metadata tier stamp", params.get("subscription_data[metadata][shipsite_tier_id]"), "studio");
-    eq("payment_intent metadata project stamp", params.get("payment_intent_data[metadata][shipsite_project_id]"), PROJ);
-    eq("payment_intent metadata order stamp", params.get("payment_intent_data[metadata][shipsite_order_id]"), "chk_studio_user_map");
+    check("no payment_intent_data in subscription mode (Stripe refuses it there)", params.get("payment_intent_data[metadata][shipsite_project_id]") === null);
+    const orderId = params.get("metadata[shipsite_order_id]");
+    check("session carries a unique merchant order reference", /^ord_[0-9a-f]{24}$/.test(String(orderId)), String(orderId));
+    eq("subscription metadata order stamp matches the session", params.get("subscription_data[metadata][shipsite_order_id]"), orderId);
+    const pending = orderRows(env);
+    eq("merchant reference persisted before the redirect", pending.length, 1);
+    eq("pending order is bound to the buyer", pending[0].user_id, "user_map");
+    eq("pending order carries the approved amount", pending[0].amount_usd, 5);
+    eq("pending order carries the approved currency", pending[0].currency, "usd");
+    eq("pending order is not granted yet", pending[0].status, "pending");
+    // The paid notification carrying that reference binds to the saved order instead of adding one.
+    const paidRaw = stripeEvent({ id: "evt_map", type: "checkout.session.completed", livemode: true, data: { object: { id: "cs_map", object: "checkout.session", payment_status: "paid", amount_total: 500, currency: "usd", client_reference_id: "user_map", customer: "cus_map", subscription: "sub_map", metadata: { shipsite_project_id: PROJ, shipsite_tier_id: "studio", shipsite_order_id: orderId } } } });
+    const paidRes = await handleApi(req("/api/pay/webhook", { body: paidRaw, headers: { "Stripe-Signature": sign(paidRaw, WEBHOOK_SECRET) } }), env, {});
+    eq("paid notification for the saved order -> 200", paidRes.status, 200);
+    eq("saved order bound to the provider order, still one order", orderRows(env).length, 1);
+    eq("bound order provider id", orderRows(env)[0].provider_order_id, "cs_map");
+    eq("bound order paid", orderRows(env)[0].status, "paid");
+    eq("bound order granted once", planRows(env).length, 1);
     const ev = (env.DB._tables.shipsite_events || []).find((e) => e.name === "checkout_started");
     check("checkout_started recorded", Boolean(ev));
     // one-time packs use payment mode (contract: studio is subscription; nothing else is sellable)

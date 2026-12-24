@@ -8,7 +8,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Free is available now. Studio is not currently available to buy.",
+      "body": "Free needs no account. Studio is $5 a month, billed in advance, and you can cancel it any time.",
       "items": [
         {
           "title": "Free",
@@ -16,7 +16,7 @@
         },
         {
           "title": "Studio",
-          "body": "$5 a month. Apply a watercolor finish to a set of photos without opening them one by one. Up to 20 images per job. Monthly allowance: 500 images. Planned, not available to buy yet."
+          "body": "$5 a month. Apply a watercolor finish to a set of photos without opening them one by one. Up to 20 images per job. Monthly allowance: 500 images. Billed monthly; cancel any time."
         }
       ]
     },
@@ -32,8 +32,8 @@
       "table": {
         "columns": [
           "Workflow",
-          "Free (available now)",
-          "Studio (planned)"
+          "Free",
+          "Studio"
         ],
         "rows": [
           {
@@ -76,19 +76,19 @@
   "faq": [
     {
       "question": "Will I be charged today?",
-      "answer": "No. This page does not collect a payment or ask for card details."
+      "answer": "Only if you choose Studio and complete checkout on the payment provider's hosted page. This page itself does not collect a payment or ask for card details."
     },
     {
       "question": "Do I need to cancel anything if I use Free?",
       "answer": "No. Using Free does not start a subscription."
     },
     {
-      "question": "How would Studio billing work?",
-      "answer": "Studio is planned at $5 per month, billed in advance and renewing monthly until cancelled. It is not on sale yet, so nothing can be charged today."
+      "question": "How does Studio billing work?",
+      "answer": "Studio is $5 per month, billed in advance and renewing monthly until you cancel. Checkout opens on the payment provider's hosted page."
     },
     {
-      "question": "How would I cancel Studio?",
-      "answer": "The confirmed policy is cancel at any time from your account, with no further charges; the period you already paid for stays usable to its end. Accounts and Studio are not open yet."
+      "question": "How do I cancel Studio?",
+      "answer": "Cancel any time from the Manage or cancel Studio link on this page, or from the Manage link in your account menu; both open the payment provider's billing portal. No further charge is made, and the period you already paid for stays usable to its end."
     },
     {
       "question": "What is the confirmed refund policy?",
