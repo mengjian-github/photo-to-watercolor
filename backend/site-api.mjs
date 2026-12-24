@@ -529,10 +529,11 @@ async function processStripeEvent(env, event) {
 }
 
 async function payWebhook(request, env) {
+  // The signature is checked first, always: an unverifiable signature is a 400 refusal,
+  // never a 5xx the provider would retry — including when the signing secret is absent.
   const secret = env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) return json({ error: "payment_not_connected" }, 503);
   const raw = await request.text();
-  if (!(await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret))) {
+  if (!secret || !(await verifyStripeSignature(raw, request.headers.get("Stripe-Signature"), secret))) {
     return json({ error: "invalid_signature" }, 400);
   }
   let event;
