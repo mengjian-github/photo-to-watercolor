@@ -607,7 +607,9 @@ async function payPlan(request, env) {
     remaining: studio ? remaining : 0,
     period_end: studio && plan ? plan.period_end : null,
     cancel_at_period_end: studio && plan ? Boolean(plan.cancel_at_period_end) : false,
-    plans: PLAN_CATALOG,
+    // The catalogue is public price information; a paid tier is listed as available
+    // only while this Worker can actually open checkout for it.
+    plans: PLAN_CATALOG.map((entry) => ({ ...entry, available: entry.id === "free" || salesOpen(env) })),
     user: session ? { email: session.email, name: session.name } : null,
   });
 }
