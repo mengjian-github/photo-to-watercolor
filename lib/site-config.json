@@ -211,8 +211,8 @@
     {
       "path": "/guide/",
       "contentKey": "guide",
-      "title": "Watercolor Settings Guide | Photo to Watercolor",
-      "description": "How scene adjustments, framing, paper and export limits shape your watercolor result, explained step by step.",
+      "title": "Photo to Watercolor Settings: Wash, Detail & Paper Guide",
+      "description": "Pick wash strength, detail and paper texture with side-by-side before-and-after pairs on the same lake photo, plus starting settings you can copy in one pass.",
       "index": true,
       "canonical": "/guide/",
       "navLabel": "Settings guide",
