@@ -125,6 +125,57 @@ async function rateLimit(env, bucket, limit, windowSeconds) {
   await env.DB.prepare("UPDATE rate_limits SET hits = hits + 1 WHERE bucket_hash = ?1").bind(hash).run();
   return true;
 }
+// Shipsite_sessions row in the auth module's exact shape (id, token_hash =
+// SHA-256 hex of the shipsite_session cookie token, user_sub, user_email,
+// expires_at ISO). The table is created by lib/shipsite-auth.mjs's
+// ensureTables; create it here too when missing so a direct login works
+// before any broker binding has run.
+async function ensureShipsiteTables(env) {
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_sessions (id TEXT, token_hash TEXT PRIMARY KEY, user_sub TEXT, user_email TEXT, expires_at TEXT)"
+  ).run();
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_auth_identities (user_sub TEXT PRIMARY KEY, name TEXT, picture TEXT)"
+  ).run();
+}
+
+// Insert a row into shipsite_sessions with the auth module's exact shape
+// (id, token_hash, user_sub, user_email, expires_at ISO). Falls back to
+// probing columns that exist in the module's current schema when present.
+async function insertShipsiteSessionRow(env, { id, tokenHash, userSub, userEmail, expiresIso }) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "INSERT OR REPLACE INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)"
+    ).bind(id, tokenHash, userSub || "", userEmail || "", expiresIso).run();
+    return;
+  } catch { /* fall through to column probing */ }
+  try {
+    const info = await env.DB.prepare("PRAGMA table_info(shipsite_sessions)").all();
+    const cols = (info.results || []).map((c) => c.name);
+    const names = ["id", "token_hash", "user_sub", "user_email", "expires_at"].filter((c) => cols.includes(c));
+    const values = { id, token_hash: tokenHash, user_sub: userSub, user_email: userEmail, expires_at: expiresIso };
+    const placeholders = names.map((_, i) => `?${i + 1}`).join(", ");
+    await env.DB.prepare(`INSERT INTO shipsite_sessions (${names.join(", ")}) VALUES (${placeholders})`)
+      .bind(...names.map((n) => values[n])).run();
+  } catch { /* session still valid via the legacy sessions table */ }
+}
+
+async function readShipsiteSession(request, env) {
+  const cookies = parseCookies(request);
+  const token = cookies["shipsite_session"] || cookies[SESSION_COOKIE] || "";
+  if (!env.DB || !token || !/^[A-Za-z0-9_-]{16,128}$/.test(token)) return null;
+  const tokenHash = await sha256(token);
+  const row = await env.DB.prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?1 LIMIT 1")
+    .bind(tokenHash).first();
+  if (!row) return null;
+  const rawExp = row.expires_at;
+  let expMs = typeof rawExp === "number" ? rawExp : Date.parse(String(rawExp || ""));
+  if (typeof rawExp === "number" && expMs < 1e12) expMs *= 1000;
+  if (!Number.isFinite(expMs) || expMs <= Date.now()) return null;
+  return row;
+}
+
 async function getSession(request, env) {
   if (!env.DB) return null;
   const token = parseCookies(request)[SESSION_COOKIE];
@@ -232,9 +283,15 @@ async function authConfig(request, env) {
 async function authStart(request, env) {
   const url = new URL(request.url);
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-    return unavailable(request, env, "sign_in_unavailable", "Sign-in is not connected yet",
-      "The owner has not connected Google sign-in for this site. The editor is free and needs no account.",
-      [{ href: "/pricing/", label: "See plans" }]);
+    // No provider is configured: never a dead link. Browsers are redirected
+    // back to the site, fetch clients get a 409.
+    if (wantsHtml(request)) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/?signin=unavailable", "Cache-Control": "no-store" },
+      });
+    }
+    return json({ error: "sign_in_unavailable", available: false }, 409);
   }
   if (!(await rateLimit(env, `auth:${visitorKey(request)}`, 20, 600))) return json({ error: "rate_limited" }, 429);
   // Each start gets its own state and its own browser proof; the state row
@@ -309,36 +366,96 @@ async function authCallback(request, env) {
       "INSERT INTO users (id, google_sub, email, name, picture, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(google_sub) DO UPDATE SET email = ?3, name = ?4, picture = ?5"
     ).bind(userId, info.sub, info.email || "", info.name || "", info.picture || "", new Date().toISOString()).run();
     const token = randomHex(24);
+    const tokenHash = await sha256(token);
+    const expiresIso = new Date((now + 30 * 86400) * 1000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?1, ?2, ?3, ?4)")
-      .bind(await sha256(token), userId, now + 30 * 86400, new Date().toISOString()).run();
-    return new Response(null, {
-      status: 302,
-      headers: {
-        Location: safeNext(row.next_path),
-        "Set-Cookie": cookie(SESSION_COOKIE, token, 30 * 86400),
-        "Cache-Control": "no-store",
-      },
+      .bind(tokenHash, userId, now + 30 * 86400, new Date().toISOString()).run();
+    // Same session in the unified shipsite_sessions table (the auth module's
+    // shape), so /api/auth/me and /api/auth/logout answer from one table
+    // whether the broker or this direct flow created the session.
+    await insertShipsiteSessionRow(env, {
+      id: userId,
+      tokenHash,
+      userSub: info.sub,
+      userEmail: info.email || "",
+      expiresIso,
     });
+    const successHeaders = new Headers({ Location: safeNext(row.next_path), "Cache-Control": "no-store" });
+    successHeaders.append("Set-Cookie", cookie(SESSION_COOKIE, token, 30 * 86400));
+    successHeaders.append("Set-Cookie", cookie("shipsite_session", token, 30 * 86400));
+    return new Response(null, { status: 302, headers: successHeaders });
   } catch {
     return fail("Google could not be reached. Try again in a moment.");
   }
 }
 
 async function authMe(request, env) {
+  if (!env.DB) return json({ signedIn: false }, 401);
+  // Unified shipsite_sessions first (written by the broker or the direct flow)
+  const srow = await readShipsiteSession(request, env).catch(() => null);
+  if (srow) {
+    let name = null, picture = null;
+    try {
+      const identity = await env.DB.prepare("SELECT name, picture FROM shipsite_auth_identities WHERE user_sub = ?1 LIMIT 1").bind(srow.user_sub).first();
+      if (identity) { name = identity.name || null; picture = identity.picture || null; }
+    } catch { /* optional table */ }
+    if (!name) {
+      try {
+        const u = await env.DB.prepare("SELECT name, picture FROM users WHERE google_sub = ?1 LIMIT 1").bind(srow.user_sub).first();
+        if (u) { name = u.name || null; picture = u.picture || null; }
+      } catch { /* legacy users table optional */ }
+    }
+    let plan = "free", subscription = false;
+    try {
+      let uid = typeof srow.id === "string" && srow.id.startsWith("usr_") ? srow.id : null;
+      if (!uid && srow.user_sub) {
+        const u = await env.DB.prepare("SELECT id FROM users WHERE google_sub = ?1 LIMIT 1").bind(srow.user_sub).first();
+        uid = u ? u.id : null;
+      }
+      if (uid) {
+        const p = await getPlan(env, uid);
+        if (p && p.tier) { plan = p.tier; subscription = true; }
+      }
+      if (plan === "free") {
+        const ent = await env.DB.prepare("SELECT tier FROM shipsite_plans WHERE client_ref = ?1 AND status = 'active' ORDER BY current_period_end DESC LIMIT 1")
+          .bind(srow.id).first();
+        if (ent && ent.tier) { plan = String(ent.tier); subscription = true; }
+      }
+    } catch { /* plan tables optional */ }
+    return json({ signedIn: true, user: { email: srow.user_email, name, picture }, plan, subscription });
+  }
+  // Legacy direct-login session (ss_session in the sessions table)
   const session = await getSession(request, env);
-  if (!session) return json({ user: null, plan: "free" });
+  if (!session) return json({ signedIn: false }, 401);
   const plan = await getPlan(env, session.user_id);
   return json({
-    user: { id: session.user_id, email: session.email, name: session.name, picture: session.picture },
+    signedIn: true,
+    user: { email: session.email, name: session.name, picture: session.picture },
     plan: plan ? plan.tier : "free",
-    subscription: plan ? { tier: plan.tier, period_end: plan.period_end, cancel_at_period_end: Boolean(plan.cancel_at_period_end) } : null,
+    subscription: Boolean(plan),
   });
 }
 
 async function authLogout(request, env) {
-  const token = parseCookies(request)[SESSION_COOKIE];
-  if (token && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(await sha256(token)).run();
-  return json({ ok: true }, 200, { "Set-Cookie": cookie(SESSION_COOKIE, "", 0) });
+  const cookies = parseCookies(request);
+  const token = cookies["shipsite_session"] || cookies[SESSION_COOKIE] || "";
+  if (token && env.DB) {
+    const tokenHash = await sha256(token);
+    try { await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?1").bind(tokenHash).run(); } catch { /* optional table */ }
+    try { await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?1").bind(tokenHash).run(); } catch { /* legacy table */ }
+  }
+  const isFetch = (request.headers.get("x-requested-with") || "").toLowerCase() === "fetch"
+    || (request.headers.get("Accept") || "").includes("application/json");
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", cookie("shipsite_session", "", 0));
+  headers.append("Set-Cookie", cookie("shipsite_session_hint", "", 0));
+  headers.append("Set-Cookie", cookie(SESSION_COOKIE, "", 0));
+  if (isFetch) {
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
+  }
+  headers.set("Location", siteOrigin(request, env) + "/");
+  return new Response(null, { status: 303, headers });
 }
 
 async function payCheckout(request, env) {
@@ -493,7 +610,10 @@ async function fulfillOnce(env, { userId, providerOrderId, orderId, tier, amount
 }
 
 // Event bodies shared by every delivery path (webhook and relay alike).
-async function processStripeEvent(env, event) {
+export async function fulfillStripeEvent(event, env) {
+  // Deduplicate by Stripe event id across both entry points (direct webhook and
+  // the owner relay): whichever delivers first grants, the retry is a no-op.
+  if (!(await markSeen(env, event.id, event.type))) return true;
   const obj = event.data?.object || {};
   const test = !event.livemode;
   if (event.type === "checkout.session.completed" && obj.payment_status === "paid") {
@@ -539,9 +659,8 @@ async function payWebhook(request, env) {
   let event;
   try { event = JSON.parse(raw); } catch { return json({ error: "invalid_request" }, 400); }
   if (!event?.id || !event?.type) return json({ error: "invalid_request" }, 400);
-  if (!(await markSeen(env, event.id, event.type))) return json({ received: true });
   try {
-    await processStripeEvent(env, event);
+    await fulfillStripeEvent(event, env);
   } catch {
     return json({ error: "payment_provider_error" }, 502);
   }
@@ -580,9 +699,8 @@ async function payRelay(request, env) {
   if (!obj.id || !(obj.client_reference_id || meta.shipsite_user_id)) return json({ error: "order_mismatch" }, 403);
   const tier = meta.shipsite_tier_id;
   if (!TIER_CONTRACT[tier] || !priceMatches(obj, tier)) return json({ error: "order_mismatch" }, 403);
-  if (!(await markSeen(env, event.id, event.type))) return json({ received: true });
   try {
-    await processStripeEvent(env, event);
+    await fulfillStripeEvent(event, env);
   } catch {
     return json({ error: "payment_provider_error" }, 502);
   }
@@ -745,7 +863,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/google/start" && method === "GET") return await authStart(request, env);
     if (path === "/api/auth/google/callback" && method === "GET") return await authCallback(request, env);
     if (path === "/api/auth/me" && method === "GET") return await authMe(request, env);
-    if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
+    if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) return await authLogout(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);

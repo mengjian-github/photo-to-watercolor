@@ -44,6 +44,286 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: one lake photo, from file to print",
+      "body": "The fastest way to understand the editor is to follow one picture through it end to end. The steps below are the exact journey the sample photo takes, and your own photo takes the same journey: nothing here needs an account, a payment or an upload, because the whole conversion happens on your device.",
+      "steps": [
+        {
+          "title": "Step 1 — Open the file",
+          "body": "Click 'Choose photo' and pick a JPEG straight off a camera or phone. A typical phone picture is about 4000 x 3000 pixels and 4-6 MiB, comfortably inside the 32 MiB, 4096 px and 12-megapixel limits, so it is accepted immediately and read locally."
+        },
+        {
+          "title": "Step 2 — Read the first pass",
+          "body": "The editor paints a first watercolor at its default settings: a medium wash strength, a medium image detail and a light paper grain. Within seconds the before-and-after divider appears, and dragging it shows the photograph on the left and the painted result on the right."
+        },
+        {
+          "title": "Step 3 — Judge what to change",
+          "body": "On this lake scene the water reads well but the far shoreline has gone soft, so image detail comes up two notches. The sky's reflections feel too literal, so wash strength rises one notch to merge them into broader strokes. Two sliders, one pass, no guesswork."
+        },
+        {
+          "title": "Step 4 — Add ink and grain",
+          "body": "Turning on ink outlines draws a fine edge along the tree line and the dock posts, which suits this kind of subject. Paper grain goes up one notch so the print will carry visible texture under the washes. Undo is there if a change goes too far."
+        },
+        {
+          "title": "Step 5 — Export and check",
+          "body": "Export writes a full-resolution, watermark-free PNG at exactly the photo's original pixel dimensions — about 4000 x 3000 here. Divided by 300 ppi that is a print roughly 34 cm on the long edge, so this file goes to the printer without any resizing."
+        }
+      ]
+    },
+    {
+      "id": "settings-for-the-job",
+      "title": "Decision criteria: which settings for which job",
+      "body": "A painting made to post on social media and one made for a framed A3 print want different settings, even from the same photograph. Use these recipes as starting points, then trust your own eye against the divider — they are deliberate starting positions, not rules enforced by the editor.",
+      "items": [
+        {
+          "title": "Social post or profile picture",
+          "body": "The image will be viewed small and briefly, so favor boldness: raise wash strength above its default, keep paper grain light so the texture does not turn to noise at thumbnail size, and leave ink outlines off unless the subject has a strong silhouette. Export as usual — the full-resolution PNG can be scaled down anywhere."
+        },
+        {
+          "title": "Framed print or poster",
+          "body": "The picture will be seen from a metre away and inspected up close, so favor structure: keep image detail high so rooflines, branches and eyelashes survive, hold wash strength at or below the default so the composition stays readable, and add paper grain, because grain is what tells the eye 'painting' at print size."
+        },
+        {
+          "title": "Gift or keepsake (pet portrait, house portrait)",
+          "body": "Single-subject photos reward gentle settings: detail just above the default for the fur or brickwork, wash strength just below it so the subject's face stays unmistakable, and ink outlines on to give the portrait a drawn finish that reads as hand-painted."
+        },
+        {
+          "title": "Wedding stationery or invitation suite",
+          "body": "The painting becomes a background, so it must not fight the text that will sit on top: push wash strength down until large areas settle into quiet tone, keep grain subtle, and export at the largest size the source allows so a print shop can place the artwork at any trim size."
+        },
+        {
+          "title": "Quick comparison before committing",
+          "body": "When two recipes both seem plausible, paint once, change only the slider in question, and drag the divider — the left half keeps the earlier pass in view while the right half shows the new one, which is the fairest comparison the editor can give you."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: when the painting doesn't look right",
+      "body": "Most disappointing results come from one control set wrong for that particular photograph, not from the picture itself. Find your symptom below, apply the one fix, and repaint — each change is instant and reversible, so diagnosing costs nothing.",
+      "items": [
+        {
+          "title": "The result looks muddy or overworked",
+          "body": "Wash strength is too high for this picture: busy textures and repeated detail turn to gray soup when every area gets full pigment. Lower wash strength noticeably, repaint, and restore clarity with a small rise in image detail rather than by lowering the wash all the way to flat."
+        },
+        {
+          "title": "Everything looks soft; nothing is crisp",
+          "body": "Fine structures are being washed away. Raise image detail and check that your source photo is sharp to begin with — a blurred original cannot be sharpened into a painting, and no slider recovers focus the camera never captured."
+        },
+        {
+          "title": "The texture looks like noise, not paper",
+          "body": "Paper grain is set too strong for the export size. Grain that reads as paper on a full-screen image becomes speckle when the same pixels are printed small or displayed at thumbnail size; reduce grain one notch and re-export."
+        },
+        {
+          "title": "Colors came out flat or washed out",
+          "body": "Watercolor pigments lighten saturated areas by nature, but a result that loses its color entirely usually means wash strength is diluting everything evenly. Try lowering wash strength first; if the picture is a sunset or heavily saturated scene, a lower detail setting also helps the washes pool into richer passages."
+        },
+        {
+          "title": "The file was rejected",
+          "body": "A rejection message names its reason: a file over 32 MiB, a long edge over 4096 px, or more than 12 megapixels. Nothing was uploaded and nothing was altered — resize or re-export the source photo (most phone editors offer a 'compress' or 'reduce size' option) and try again."
+        },
+        {
+          "title": "The exported PNG prints blurry",
+          "body": "Blurry prints almost always come from the print settings, not the file: the PNG holds its full pixel dimensions, so check that the print dialog is not enlarging the image past its natural print size. Divide the pixel dimensions by your print shop's ppi requirement before choosing a paper size, and never let a driver upscale a painting beyond about 150 ppi."
+        },
+        {
+          "title": "It runs slowly on an older phone",
+          "body": "Conversion time grows with pixel count, and a 12-megapixel photo from an older device can take several seconds. Nothing is wrong: the page stays responsive, and exporting a smaller source photo first makes each repaint snappier if you plan to iterate on the sliders."
+        }
+      ]
+    },
+    {
+      "id": "six-looks",
+      "title": "Six looks you can dial in with the same sliders",
+      "body": "The three sliders are knobs, not a recipe — what they should say depends on what the finished painting is for. These six combinations cover most jobs; start from the closest one and adjust from there.",
+      "items": [
+        {
+          "title": "Loose sketchbook wash",
+          "body": "Wash strength high, image detail low, grain medium, outlines off. Subjects blur into soft pigment pools and the white paper does most of the drawing. Good for landscapes, skies, seascapes and any picture where atmosphere matters more than exact likeness."
+        },
+        {
+          "title": "Detailed travel-poster look",
+          "body": "Wash medium, image detail high, grain light, outlines on. Buildings, boats and tree lines keep their edges so the scene stays readable from across a room. This is the closest match to the vintage railway and airline posters people hang in hallways."
+        },
+        {
+          "title": "Botanical-plate study",
+          "body": "Wash low, image detail high, grain light, outlines on. Flowers, leaves and fruit stay scientifically legible while the washes add gentle color like hand-tinted engravings. Best on a single stem or bouquet photographed against a plain background."
+        },
+        {
+          "title": "Storybook portrait",
+          "body": "Wash medium, image detail medium, grain medium, outlines on. Faces and pets keep their features but read as illustrated rather than photographed — the look of a children's book spread. Keep the subject's eyes sharp; that is where viewers look first."
+        },
+        {
+          "title": "Faded heirloom tintype",
+          "body": "Wash low, image detail medium, grain high, outlines off. Heavy paper texture and restrained pigment make a new photo feel like something kept in a family album for decades. Pair it with a warm-toned frame for anniversary or memorial gifts."
+        },
+        {
+          "title": "Bold greeting-card graphic",
+          "body": "Wash high, image detail medium, grain low, outlines on. Strong color blocks and crisp outlines survive being reduced to a 5×7 card or a phone wallpaper. Try it on doorways, markets and brightly painted buildings."
+        }
+      ]
+    },
+    {
+      "id": "printing-materials",
+      "title": "Paper, sizes and framing for the printed painting",
+      "body": "A watercolor file only looks finished once it is on the right paper. These choices cost little and decide whether the print reads as a painting or as a filtered photo.",
+      "items": [
+        {
+          "title": "Paper: matte textured, never glossy",
+          "body": "Glossy photo paper reflects light in a way watercolor pigment never does and instantly gives the game away. Choose a matte or fine-art textured stock — cold-press watercolor paper if your print shop offers it — so the printed grain and the paper's own tooth reinforce each other."
+        },
+        {
+          "title": "Weight: 200 gsm or heavier",
+          "body": "Thin printer paper curls and feels flimsy in the hand. At 200–300 gsm the sheet has the slight stiffness of real watercolor paper, survives framing without waviness, and ships flat in a rigid envelope."
+        },
+        {
+          "title": "Size: match the export's aspect ratio",
+          "body": "The exported PNG keeps your photo's proportions. Crop to 4×5, 3×2 or A4 in the editor's frame step before exporting, so the print shop never trims pigment off the edges. A print at the exact aspect ratio also avoids the stretched look of forced fills."
+        },
+        {
+          "title": "Margins: leave a deckle-friendly border",
+          "body": "Ask for a 10–15 mm white border around the image. It mimics the deckled edge of hand-made paper, gives any frame's mat something to overlap, and hides the tiny trimming tolerance every print shop works to."
+        },
+        {
+          "title": "Framing: light wood or slim white",
+          "body": "Watercolor paintings traditionally sit in pale timber or narrow white frames with a wide mat. Dark, chunky frames fight the airy washes. Glass is optional — matte stock looks good bare on a shelf ledge, and unglazed prints are lighter to post."
+        }
+      ]
+    },
+    {
+      "id": "how-it-compares",
+      "title": "How a converted painting compares with the alternatives",
+      "body": "There are three honest ways to get a painted version of a photo, and each suits a different budget, deadline and standard. Knowing the trade-offs helps you pick this tool for the right job.",
+      "items": [
+        {
+          "title": "Versus hiring a watercolor artist",
+          "body": "A commissioned original costs from roughly $80 to several hundred dollars and takes one to four weeks, but carries genuine brushwork, invented details and the artist's judgment. A conversion takes seconds and costs nothing, yet it can only rearrange the pixels you gave it. For a wedding gift or a memorial, commission; for décor, cards and drafts, convert."
+        },
+        {
+          "title": "Versus painting it yourself",
+          "body": "Learning watercolor well takes months of practice, and a first attempt at a loved one's portrait often disappoints. Converting the photo first gives you a target: some painters print the converted result lightly, then glaze real pigment over it, combining the guide with authentic texture."
+        },
+        {
+          "title": "Versus generic filter apps",
+          "body": "Most phone filters overlay one fixed texture at one strength, so every picture comes out looking like the same sticker. Here you set wash, detail and grain per picture, control where ink outlines appear, and export at the photo's full original size rather than a compressed social-media resolution."
+        },
+        {
+          "title": "What no automatic tool can do",
+          "body": "No converter invents content: a blown-out sky stays blank, a cluttered background stays cluttered, and a two-megapixel source stays soft however it is painted. Fix those in the source photo — retake, crop or clean the frame — before converting. The editor's honest job is painterly interpretation, not restoration."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-result",
+      "title": "Reading your result before you export",
+      "body": "Thirty seconds of checking the preview against this list saves a wasted print. Judge each item at the size you will actually use.",
+      "items": [
+        {
+          "title": "Step back three paces",
+          "body": "Squint at the preview from across the room, the way a visitor will see it on the wall. If the subject still reads clearly as a person, house or landscape, the balance of wash and detail is right. If it dissolves into abstract color, lower wash strength or raise image detail."
+        },
+        {
+          "title": "Check the lights kept their paper",
+          "body": "Watercolor's charm lives in untouched white paper. Look at the sky, highlights on water and the whites of eyes: they should show bare paper, not milky pigment. Too much fill means wash strength is higher than the picture needs."
+        },
+        {
+          "title": "Look for stray outlines",
+          "body": "Ink outlining sometimes draws edges you never wanted — a horizon line through a forehead, a rim around soft fur. Toggle outlines off for those pictures, or crop the problem edge out before converting."
+        },
+        {
+          "title": "Confirm nothing important got cropped",
+          "body": "The painted effect can push quiet details — a signature, a distant figure, a house number — into visual noise. Zoom in on the parts that carry meaning and confirm they survived; if not, simplify the background or raise image detail slightly."
+        }
+      ]
+    },
+    {
+      "id": "painters-vocabulary",
+      "title": "A painter's vocabulary for judging the result",
+      "body": "The editor borrows its look from traditional watercolour practice, and the words painters use describe exactly what each slider changes. Knowing them turns the preview from a matter of taste into a judgement you can explain: you can point at a muddy junction and say the wash flooded, or at a lively corner and name the granulation doing the work. This glossary is also a troubleshooting dictionary — every defect listed above has a name here, and every named effect has a slider that produces or removes it.",
+      "items": [
+        {
+          "title": "Wash, glaze and graded wash",
+          "body": "A wash is one broad, even layer of diluted pigment; a glaze is a thin, transparent layer laid over a dried one, deepening colour without hiding what is underneath. The wash strength slider sets how many glazes the engine stacks: at its lowest it lays a single pale veil, at its highest the pigment accumulates like a painter returning to the same passage again and again. A graded wash fades smoothly from dark to light across one stroke — look for it in skies, where the top of the painting holds more colour than the horizon."
+        },
+        {
+          "title": "Wet-on-wet and wet-on-dry",
+          "body": "Wet-on-wet means dropping pigment into paper that is still damp, so colour blooms outward with soft, feathered edges; wet-on-dry means painting onto dried paper, which keeps every edge crisp. The editor mixes both: broad washes spread as if into damp paper, while ink outlines and the darkest accents land dry and sharp. A photo full of soft haze wants more wet-on-wet behaviour; architecture wants the crisp edges to win."
+        },
+        {
+          "title": "Bloom, backrun and cauliflower",
+          "body": "When more water touches a half-dried wash, the fresh water pushes pigment aside and leaves a ragged ring painters call a bloom, backrun or — less kindly — a cauliflower. Traditional teaching treats it as an accident to avoid. In small doses it is exactly the texture that makes a painted sky convincing, which is why the paper grain slider stirs a controlled amount of it into flat areas rather than leaving them perfectly smooth."
+        },
+        {
+          "title": "Granulation",
+          "body": "Some pigments — ultramarine, cobalt, raw sienna — settle into the dips of rough paper instead of staining it evenly, giving a speckled, mineral texture called granulation. Watercolourists pay extra for these colours on purpose. The paper grain control reproduces the effect: it breaks each flat wash into thousands of faint tone shifts, the difference between a printed flat colour and a surface that reads as pigment sitting in paper."
+        },
+        {
+          "title": "Muddy colour and overworking",
+          "body": "A passage turns muddy when complementary pigments are mixed into grey-brown sludge, usually by layering too many glazes or stirring wet colours together. Painters call the habit overworking. If your result looks dull and lifeless, lower the wash strength before anything else: most muddiness here is simply too many layers of mixed pigment, not the wrong photo."
+        },
+        {
+          "title": "Lost and found edges",
+          "body": "A found edge is crisp and draws the eye; a lost edge melts into its neighbour. Good paintings alternate them deliberately — sharp around the focal point, dissolving toward the borders. The image detail slider is an edge controller in exactly this sense: high detail finds edges everywhere (busy, restless), low detail loses almost all of them (soft, dreamy), and the useful middle loses edges in the background while keeping them on your subject."
+        },
+        {
+          "title": "White paper and negative painting",
+          "body": "Watercolour is transparent, so the brightest highlights are not painted white — they are the bare paper left uncovered, preserved around the subject in what painters call negative painting. The engine follows the same rule: it never paints white pigment over your photo, it reserves the lightest values as untouched paper. That is why a blown-out sky keeps a luminous quality even when every other area is heavily washed."
+        },
+        {
+          "title": "Cold-press, hot-press and rough paper",
+          "body": "Paper comes in three surface finishes: hot-press is smooth and takes fine detail, cold-press has a modest tooth and is the everyday default, and rough is deeply textured for maximum granulation. The paper grain slider walks this same spectrum from smooth to rough. Pair it with the subject: portraits and product shots tolerate smooth paper; landscapes and stone want grain."
+        },
+        {
+          "title": "Gouache, pen-and-wash and line dominance",
+          "body": "Watercolour's neighbours matter for the ink toggle. Pen-and-wash is drawing first, colour second, and the line carries the structure; gouache is opaque, so it covers rather than glows. Turning ink outlines on moves the result toward pen-and-wash; leaving them off keeps the pure transparent watercolour. Neither is better — a loose sketch of a street wants its line, a misty lake never does."
+        },
+        {
+          "title": "Value study and thumbnail",
+          "body": "Painters plan a picture as a value study: a small thumbnail in grey that checks the big light-and-dark pattern before any colour is mixed. You can do the same here for free — squint at your preview, or glance at it from across the room. If the painting still reads as one clear subject with a light background and a darker centre of interest, the value structure is sound and no slider can improve it much."
+        },
+        {
+          "title": "Gouache and body colour",
+          "body": "Gouache is watercolour with a chalk binder that dries opaque and matte, so a stroke of it sits on top of the paper instead of soaking in. Painters call an opaque pass body colour, and they use it to pull a highlight back out of a wash that went too dark. The editor's ink-outlines toggle plays a similar role in reverse: instead of adding light back, it re-asserts the drawing, so a pale wash regains the edges a real brush would have kept."
+        },
+        {
+          "title": "Wet-on-wet, wet-on-dry and blooms",
+          "body": "Wet-on-wet means laying pigment into paper that is still damp, so colours bleed into one another with soft, unpredictable ferning at the margins. Wet-on-dry means each layer dries first, which keeps every stroke exactly where the brush put it. When too much water meets a half-dry wash, the pigment pushes outward and dries into a flower-shaped blob called a bloom or backrun. The wash-strength slider biases the engine toward the wet-in-wet look — wider bleed, softer boundaries — while detail strength pulls the result back toward the crisp, layered strokes of wet-on-dry work."
+        },
+        {
+          "title": "Cold-press, hot-press and rough paper",
+          "body": "Paper finishes change how a wash reads. Cold-press, the all-purpose middle sheet despite its name, has a fine tooth that breaks a flat tone into thousands of tiny highlights, the classic watercolour surface. Hot-press is ironed smooth, so pigment pools evenly and fine pen lines stay sharp. Rough paper has deep valleys that catch pigment in every dip. The paper-grain slider mimics this spectrum: low grain approximates hot-press smoothness, mid values read as cold-press, and the highest settings give the speckled sparkle of rough stock."
+        },
+        {
+          "title": "Graded washes, glazing and scumbling",
+          "body": "A graded wash fades from dark to pale in one continuous pass, and painters judge it by whether any band or tide mark shows where the brush paused. Glazing is layering a transparent film of colour over a dry one, letting the underneath show through — sky blue over yellow sand gives green no mixture could match. Scumbling drags a drier, paler brush across texture so only the peaks catch colour. The engine glazes its washes in passes rather than mixing one flat colour, which is why distant hills in its output stay cooler and paler than the foreground even when both use the same pigment."
+        },
+        {
+          "title": "Cool shadows, warm light and colour temperature",
+          "body": "Watercolour teachers repeat one rule: cool the shadows and warm the light. A violet or slate shadow beside a peach-lit surface reads as sunlight, while grey shadows flatten the picture. Ultramarine, cobalt, cerulean, alizarin crimson, burnt sienna, raw umber, ochre and sepia are the traditional names behind those temperature shifts. The palette the engine leans toward keeps sky washes diluted and shadow masses thinned with blue rather than black, so whites stay luminous instead of going chalky or sooty."
+        },
+        {
+          "title": "Hard edges, soft edges and lost-and-found lines",
+          "body": "A hard edge is a boundary the eye can trace exactly; a soft edge dissolves into the neighbouring tone. Painters speak of lost-and-found edges: some borders deliberately disappear so the few crisp ones carry more weight. Inked outlines in urban sketching sharpen select boundaries and leave foliage or water soft, which is precisely the balance the outlines toggle offers — assert the roofline and the horizon, let the leaves and reflections blur."
+        },
+        {
+          "title": "Composition, focal points and vignettes",
+          "body": "Composition is where shapes sit; the focal point is where the eye lands first. Painters steer attention with contrast, saturation and detail density, and a vignette — a soft darkening toward the margins — gently fences the view without a frame. When you crop your photograph before painting it, crop for one focal point; the engine's faithful-tone handling then keeps that subject the most saturated mass in the result, the way a plein-air painter would leave the periphery unfinished."
+        },
+        {
+          "title": "Mounting, mats and deckle edges",
+          "body": "A finished watercolour is rarely sold loose. It is hinged to a backing board and floated inside a window mat cut from acid-free matboard, glazed with glass and framed without touching the paint. Collectors prize a deckle edge — the feathery untrimmed border of handmade mould-made paper — so framers sometimes float the sheet rather than hide it under a mat. If you print your result for framing, leave a margin wider than the window opening so the sheet tucks behind the mat the way an original would."
+        },
+        {
+          "title": "Plein air, studio work and alla prima",
+          "body": "Plein air painting is made outdoors in one sitting, chasing real light before it moves; studio work is slower, layered and corrected. Alla prima means finishing wet-in-wet in a single session with no underdrawing. The editor sits between the two: it responds to your photograph's actual light like a plein-air sketch, but layers its washes with the patience of studio glazing, which is why a painted portrait photo keeps both the likeness and the atmosphere."
+        },
+        {
+          "title": "Values, notans and value studies",
+          "body": "Value is how light or dark a shape is, independent of its hue. Painters block in a value study — often three tones only — before touching colour, because a picture whose darks clump into one readable pattern succeeds before any pigment arrives. A notan is the Japanese term for the same idea compressed to black and white. Squint at your photograph: if the subject and background merge into one grey, the painted result will feel flat no matter how strong the wash settings are, so pick an image with separation before you start."
+        }
+      ]
+    },
+    {
       "id": "from-screen-to-paper",
       "title": "From screen to paper",
       "body": "If you plan to print, match the export to the paper size first: a 3000 px long edge prints cleanly up to about 25 cm at 300 DPI. For wedding stationery and small prints, export at full size and let the print shop scale down rather than painting from a small source. If the result feels too literal, lower the detail slider and raise the wash strength, then re-export; the controls are non-destructive, so every export can start from the same photo."
@@ -54,13 +334,28 @@
     "title": "The complete pre-print checklist: size, resolution and paper",
     "body": "When you export, you get a full-resolution, watermark-free PNG. Run through this checklist before you send the file to a print shop — it takes a minute and prevents the most common bad print.",
     "items": [
-      { "title": "Size", "body": "Check the downloaded file's pixel dimensions and aspect ratio against your photo — they should match exactly. The editor never caps or watermarks the PNG, and an export that cannot finish at full size says so rather than quietly lowering the resolution." },
-      { "title": "Resolution", "body": "To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches (about 25 cm). Ask the print shop what DPI they want, then divide before you choose a paper size." },
-      { "title": "Paper", "body": "Cold press paper's tooth flatters the painted grain; hot press suits finer line work like stationery. Matte photo paper also holds the washes well. Export at full size and let the print shop scale down rather than painting from a small source." }
+      {
+        "title": "Size",
+        "body": "Check the downloaded file's pixel dimensions and aspect ratio against your photo — they should match exactly. The editor never caps or watermarks the PNG, and an export that cannot finish at full size says so rather than quietly lowering the resolution."
+      },
+      {
+        "title": "Resolution",
+        "body": "To size the print, divide each pixel dimension by the print shop's pixels-per-inch: a 3000 px long edge at 300 ppi prints 10 inches (about 25 cm). Ask the print shop what DPI they want, then divide before you choose a paper size."
+      },
+      {
+        "title": "Paper",
+        "body": "Cold press paper's tooth flatters the painted grain; hot press suits finer line work like stationery. Matte photo paper also holds the washes well. Export at full size and let the print shop scale down rather than painting from a small source."
+      }
     ],
     "sources": [
-      { "label": "MDN: HTTP 413 Content Too Large", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413" },
-      { "label": "WCAG 2.2, Success Criterion 1.4.10 Reflow", "url": "https://www.w3.org/TR/WCAG22/#reflow" }
+      {
+        "label": "MDN: HTTP 413 Content Too Large",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413"
+      },
+      {
+        "label": "WCAG 2.2, Success Criterion 1.4.10 Reflow",
+        "url": "https://www.w3.org/TR/WCAG22/#reflow"
+      }
     ],
     "sourcesNote": "The two limits this page quotes that come from outside the editor are documented here (accessed December 17, 2026)."
   },
@@ -69,20 +364,124 @@
     "title": "Photos that take watercolor well, by subject",
     "body": "Almost any clear photo can become a painting, but what the result must keep legible depends on the subject. Here is each subject with its own advice, so you can pick the right picture and the right settings before you start.",
     "items": [
-      { "title": "Travel landscapes", "body": "Keep the horizon and the shapes of the land readable; raise wash strength so the sky reads as one passage of paint." },
-      { "title": "Houses and buildings", "body": "The roofline and window positions must survive; keep image detail higher and wash strength lower than for landscapes." },
-      { "title": "Bouquets and flowers", "body": "The silhouette of the whole arrangement matters more than individual petals; let the washes group the blooms into larger shapes." },
-      { "title": "Wedding stationery", "body": "Keep the flowers' outer shapes clear so the design still reads at small sizes; export at full size and let the print shop scale down." },
-      { "title": "What to avoid", "body": "Very dark, blurry or heavily filtered pictures rarely convert well. Photos with one clear subject, good light and uncluttered backgrounds take watercolor best." }
+      {
+        "title": "Travel landscapes",
+        "body": "Keep the horizon and the shapes of the land readable; raise wash strength so the sky reads as one passage of paint."
+      },
+      {
+        "title": "Houses and buildings",
+        "body": "The roofline and window positions must survive; keep image detail higher and wash strength lower than for landscapes."
+      },
+      {
+        "title": "Bouquets and flowers",
+        "body": "The silhouette of the whole arrangement matters more than individual petals; let the washes group the blooms into larger shapes."
+      },
+      {
+        "title": "Wedding stationery",
+        "body": "Keep the flowers' outer shapes clear so the design still reads at small sizes; export at full size and let the print shop scale down."
+      },
+      {
+        "title": "What to avoid",
+        "body": "Very dark, blurry or heavily filtered pictures rarely convert well. Photos with one clear subject, good light and uncluttered backgrounds take watercolor best."
+      }
     ],
     "guideLink": "The [guide](/guide/) walks through each subject with the settings that work."
   },
   "faqExtra": {
-    "title": "More answers: file size, phones, and commercial use",
+    "title": "More answers: settings, styles, files and privacy",
     "items": [
-      { "q": "How large can my file be?", "a": "Up to 32 MiB, a long edge of 4096 px and 12 megapixels. Files larger than that get a clear message instead of a silently altered picture. If a rejection says the file is too large, this is the standard HTTP 413 case: the editor refuses the request up front rather than damaging the image ([MDN documents HTTP 413](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413), accessed December 17, 2026)." },
-      { "q": "Does it work on a phone?", "a": "Yes. The painting still runs on your device, and a very large photo simply takes longer to convert. The layout reflows to narrow screens, so the upload control, the sliders and the export stay reachable (WCAG 2.1.4 Reflow is the standard the page follows: [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow), accessed December 17, 2026)." },
-      { "q": "Can I use the exported painting commercially?", "a": "Yes. The exported PNG is yours, full resolution and watermark-free, with no account or payment required, so you can use it on products, cards or client work. The painting is made from your own photo on your own device." }
+      {
+        "q": "How large can my file be?",
+        "a": "Up to 32 MiB, a long edge of 4096 px and 12 megapixels. Files larger than that get a clear message instead of a silently altered picture. If a rejection says the file is too large, this is the standard HTTP 413 case: the editor refuses the request up front rather than damaging the image ([MDN documents HTTP 413](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/413), accessed December 17, 2026)."
+      },
+      {
+        "q": "Does it work on a phone?",
+        "a": "Yes. The painting still runs on your device, and a very large photo simply takes longer to convert. The layout reflows to narrow screens, so the upload control, the sliders and the export stay reachable (WCAG 2.1.4 Reflow is the standard the page follows: [WCAG 2.2, 1.4.10](https://www.w3.org/TR/WCAG22/#reflow), accessed December 17, 2026)."
+      },
+      {
+        "q": "Can I use the exported painting commercially?",
+        "a": "Yes. The exported PNG is yours, full resolution and watermark-free, with no account or payment required, so you can use it on products, cards or client work. The painting is made from your own photo on your own device."
+      },
+      {
+        "q": "What is the difference between wash strength and image detail?",
+        "a": "Wash strength controls how much pigment accumulates — how deep and saturated the colour layers become. Image detail controls how much of the photograph's small structure survives — edges, texture, foliage. Turn them independently: a high-detail, low-wash result looks like a tinted drawing, while a low-detail, high-wash result looks like a loose painterly sketch. The first mistake most beginners make is raising both at once, which crowds the painting."
+      },
+      {
+        "q": "Why does my result look flat even though the photo looked dramatic?",
+        "a": "Drama in a photograph usually lives in strong contrast between light and shadow. If the painted version looks evenly lit, the wash layers have narrowed that gap — every tone pulled toward the middle. Raise wash strength one notch and lower image detail slightly: deeper darks against reserved white paper restore the contrast a value study would demand. Overcast portraits suffer this most."
+      },
+      {
+        "q": "Can I match a particular artist's or era's style?",
+        "a": "You can approximate families of style, not individuals. A loose, wet landscape with grain and no outlines sits near the classical English tradition; sharp outlines with restrained washes suggest pen-and-wash travel sketching; heavy detail with muted colour drifts toward botanical illustration. What the editor will not do is imitate oil impasto, palette-knife texture or a named painter's signature palette — those depend on opaque paint and brushwork a transparent wash engine cannot honestly produce."
+      },
+      {
+        "q": "How many times can I re-export the same photo?",
+        "a": "As often as you like. Nothing is consumed by exporting: the conversion happens on your device, exports cost nothing on the free tier, and tweaking a slider and exporting again costs nothing. Keep a note of the three slider positions you liked — the editor does not store settings between visits for anonymous users."
+      },
+      {
+        "q": "Does the painted result depend on my browser or device?",
+        "a": "The algorithm is identical everywhere — the same photo and the same sliders produce the same painting on any modern browser, phone or desktop. Rendering speed differs: a recent laptop paints a large photo in a couple of seconds, an older phone may take five. The export resolution matches the source photo on every device, so a print made from a phone conversion is as sharp as one from a desktop."
+      },
+      {
+        "q": "What should I do if faces or hands look strange?",
+        "a": "Faces and hands are the hardest subjects for any edge-driven painterly filter: small features produce short, noisy edges that fragment into speckles. Lower image detail so short edges merge, keep outlines off for skin, and lean on wash strength for the painterly feel. Straight-on, well-lit portraits fare far better than candid or tilted shots."
+      },
+      {
+        "q": "Is there a way to compare settings side by side?",
+        "a": "Export two or three variants and open them as tabs, or paste them into any document side by side. Keep the exports small while comparing — you are judging composition and wash balance, not print sharpness — then re-export your favourite at full resolution once the decision is made. Comparing at full size on screen wastes time and tempts you toward judging texture the printer will render differently."
+      },
+      {
+        "q": "Will conversion work on black-and-white or sepia photos?",
+        "a": "Yes, and old family photographs are among the most rewarding inputs. A monochrome source simply paints in the pigment the engine maps from its tones — expect a restrained, almost monochrome wash, with colour suggested subtly from luminance rather than invented boldly. Scans should be cleaned of dust and creases first, since every scratch is an edge the detail slider will faithfully paint."
+      },
+      {
+        "q": "Why do straight lines sometimes wobble in the result?",
+        "a": "Deliberately. Watercolourists paint edges with a brush, and a hand-held brush wavers; a perfectly ruler-straight edge reads as digital. The engine adds a slight, irregular deviation to long straight boundaries so buildings, window frames and horizons keep the trembling quality of a brushed line. If you want geometric precision, this painterly treatment is the wrong tool — a vector drawing app will serve you better."
+      },
+      {
+        "q": "What happens to EXIF data and location tags on export?",
+        "a": "Exports are stripped to the pixels: no EXIF, no GPS coordinates, no camera model survives into the PNG or JPEG you download, because the file is written fresh by the conversion code rather than copied from your original. Your original photo is never modified or uploaded, so its metadata stays private on your device regardless."
+      },
+      {
+        "q": "Does the painted result use real pigments and paper?",
+        "a": "It renders pigment-like washes on a simulated cold-press grain in your browser, so nothing physical is mixed or soaked. The paper texture, bleed and glazing behaviour are modelled on real materials, which is why the export prints convincingly on actual watercolour stock — but the pixels are digital, and no physical print is mailed to you."
+      },
+      {
+        "q": "Why does my watercolour look flat, and which slider fixes it?",
+        "a": "Flatness almost always means the photograph had no value separation, or the wash slider was pushed so high that every tone converged into mid-grey mush. Lower the wash strength a step, raise detail strength, and if the source itself lacks contrast, pick a picture whose subject stands clearly against its background — the value-study habit above explains how to judge that in two seconds."
+      },
+      {
+        "q": "Can I get the pencil-sketch or oil-painting look instead?",
+        "a": "No, deliberately. This editor is a watercolour specialist: the washes, grain and outlines are tuned to one medium rather than averaging five. If you want graphite hatching or impasto brushwork, a dedicated pencil or oil tool will serve you better; mixing half-measures here would give you neither look properly."
+      },
+      {
+        "q": "How does the editor decide where to keep photograph detail?",
+        "a": "The detail-strength setting protects edges and small features — eyes, window frames, lettering — while washes carry broad areas of sky, water and foliage. Between them, the result keeps a likeness where viewers look first and dissolves into pigment where an original painting would have left the paper bare."
+      },
+      {
+        "q": "What is the difference between a glaze and a wash in the editor?",
+        "a": "A wash is one broad layer of diluted colour laid at once, while a glaze is a thin transparent layer painted over a dried earlier layer so the colours mix optically in the eye. In the editor, the wash-strength slider sets the boldness of the first washes, and stacking a second pass at low strength reproduces glazing: the darker values deepen without the outlines turning muddy."
+      },
+      {
+        "q": "Why does graininess sometimes look like printed dots instead of paper texture?",
+        "a": "That happens when the grain slider fights the detail slider: both want the same pixels. Paper fibre breaks a tone into irregular flecks, whereas halftone dots are mechanical and regular. Drop the grain a notch and raise the paper-colour warmth, and the flecks regroup along the fibre direction the way cold-press flecks do in a real painting."
+      },
+      {
+        "q": "Can I imitate other water-based media, like gouache or ink wash?",
+        "a": "Partly. Gouache is opaque, so it reads as flat matte shapes with soft edges — raise wash strength, lower transparency-imitating highlights and switch outlines off for that feel. An ink-wash drawing is all values and no hue: desaturate completely, push wash strength high and turn ink outlines on, and the editor behaves like a sumi brush."
+      },
+      {
+        "q": "Does the order I apply the sliders matter?",
+        "a": "Yes, the same way painters work light to dark. Set wash strength first because it decides the value structure, then detail, which decides where edges survive, then paper grain, which sits on top of everything, and outlines last, as a pen accent added over a finished painting. Changing wash strength after outlines usually asks for an outline touch-up too."
+      },
+      {
+        "q": "What resolution should I export for a card or a large print?",
+        "a": "A greeting card at 5 by 7 inches wants about 1500 by 2100 pixels; an A4 print wants roughly 2480 by 3508 at 300 dots per inch. The editor exports at the source resolution, so a modern phone photo of 4000 pixels on the long edge comfortably covers A4. Do not upscale in the editor — let the print shop scale, because their RIP software interpolates more gently than a browser canvas."
+      },
+      {
+        "q": "How do I keep faces from looking overworked?",
+        "a": "Skin survives soft transitions: keep wash strength moderate, detail low around the head (crop tighter if the slider cannot be selective), grain low so flecks do not pockmark cheeks, and let the ink-outline toggle stay off or use its faintest setting. A portrait reads best when the background carries the texture and the face stays quiet."
+      }
     ]
   },
   "faq": [
@@ -109,6 +508,42 @@
     {
       "question": "Can I adjust how painterly the result looks?",
       "answer": "The editor has three sliders — wash strength, image detail and paper grain — plus an optional ink outlines toggle, so you can tune the painted look by hand."
+    },
+    {
+      "question": "Why does the exported painting look different from the preview?",
+      "answer": "Usually a scaled preview: the on-screen preview is resized to fit your window, while the exported PNG keeps the photo's original pixel size, so paper grain and ink lines appear finer at 100%. If the difference is bigger than that — washed-out color or a shifted crop — see the troubleshooting section above."
+    },
+    {
+      "question": "Can I turn the same photo into several different paintings?",
+      "answer": "Yes. Each export saves a fresh PNG from the current settings, so you can keep one photo and make a loose wash version, a detailed version and an inked version in the same session, then choose the one you like."
+    },
+    {
+      "question": "Does converting work on old scanned photographs?",
+      "answer": "Often, yes. A scan at 300 dpi or more behaves like any other photo. Expect the converter to inherit whatever the scan kept: scratches, fading and blur all become part of the painting, which sometimes reads as charming age and sometimes as damage. Clean the worst specks in any photo app first."
+    },
+    {
+      "question": "What resolution should a photo be before converting?",
+      "answer": "Work backwards from the print: a 20×30 cm print at 150 dpi needs about 1200×1800 pixels, and any modern phone exceeds that. Very small images under roughly 800 pixels wide will paint, but textures and outlines are drawn at a scale meant for larger canvases, so results look coarse. Upscaling does not help — detail cannot be invented."
+    },
+    {
+      "question": "Can I use the painted result commercially?",
+      "answer": "The painting is derived from your photo, so the rights question follows the photo: pictures you took yourself are yours to print, sell and gift. Do not convert images you found online or photos of artworks, since the underlying rights stay with their owners."
+    },
+    {
+      "question": "Why does a portrait sometimes look better with outlines off?",
+      "answer": "Ink lines are drawn along strong edges, and skin usually has soft ones — so the outline wanders around cheeks and jaws in ways a pen--and-ink artist never would. Landscapes and buildings have crisp edges and take outlines beautifully; faces usually want pigment alone."
+    },
+    {
+      "question": "How long does the whole process take?",
+      "answer": "Conversion runs in a few seconds in your browser because nothing travels to a server. The time you actually spend is in choosing the photo, trying two or three slider combinations and printing — call it ten minutes end to end for a first picture."
+    },
+    {
+      "question": "Is there a batch way to paint a whole album?",
+      "answer": "The free editor paints one photo at a time. If you need a consistent look across a set — event galleries, product photos, a book's illustrations — the Studio plan adds batch jobs: apply one saved setting combination to up to twenty images per job and download them together."
+    },
+    {
+      "question": "Do I need to create an account or install anything?",
+      "answer": "No installation and no account for the free editor: it runs in the browser, keeps your photo on your device and works anonymously. An account only matters if you want saved jobs, batches or purchase history."
     }
   ],
   "backToEditor": {
