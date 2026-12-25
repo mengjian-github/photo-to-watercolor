@@ -1,4 +1,6 @@
-import { handleApi } from "./backend/site-api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/site-api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -204,6 +206,10 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's API answers before the asset layer. /api/ paths never take
     // the page canonicalization or trailing-slash redirects.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
