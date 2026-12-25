@@ -206,9 +206,9 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's API answers before the asset layer. /api/ paths never take
     // the page canonicalization or trailing-slash redirects.
-    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_1e21d8e3-424" });
     if (authResponse) return authResponse;
-    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: "prj_1e21d8e3-424", fulfill: (event, e) => fulfillStripeEvent(event, e) });
     if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const canonical = publicHostRedirect(request, env);
