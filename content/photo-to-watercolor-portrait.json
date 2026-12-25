@@ -1,0 +1,117 @@
+{
+  "title": "Photo to Watercolor Portrait — Clean Skin Tones",
+  "description": "Turn a portrait photo into a watercolor online: a recognizable face, clean skin tones, one portrait preset, slider fixes and a full-resolution watermark-free PNG export.",
+  "h1": "Photo to Watercolor Portrait",
+  "heroText": "The editor below is preset for portraits: one starting position built so the face stays recognizable, the skin reads as clean passages of pigment, and a busy background falls into soft wash. Drop in your photo and turn a portrait photo into a watercolor without learning any controls first — then adjust each slider below if you want to steer it by hand.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "editor",
+      "title": "The portrait editor",
+      "body": "This is the site's own watercolor editor, already set for faces. The portrait preset loads with wash strength at 45, image detail at 70, paper grain at 25 and ink outlines off. Those four values are chosen for one purpose: eyes, mouth and jawline keep their place while everything around the face loosens into paint. Add your photo and the portrait is painted on your device — no upload, no account. The before-and-after divider lets you drag between the photograph and the painting, and undo and reset are there while you experiment. Every fix described further down this page is a move in this editor, not a claim about a different tool. It works the same on a phone held upright as on a desktop monitor, so you can start on the sofa and finish at your desk."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked portrait, start to finish",
+      "body": "The example below is a real, licensed portrait photo rendered by this same editor at exactly the preset values — the same engine, the same four settings, no retouching. Drag the divider to see the photograph beside the watercolor. To reproduce it with your own picture, load your photo into the editor above and, if you have moved any slider, press reset: the result you get at the starting position is the result shown here. From there, treat the example as a first draft you can correct. Notice in the sample how the skin holds a single even tone across the cheeks and forehead, the background has melted into one pale wash, and the face is still unmistakably the same person. If your first pass looks different from the sample, the troubleshooting section below tells you which slider moves it back — and once you are happy, export straight from the editor. If you want a refresher on how the three sliders behave outside portraits, the same controls are explained subject by subject on [/photo-to-painting/](/photo-to-painting/)."
+    },
+    {
+      "id": "keep-the-face-recognizable",
+      "title": "Keeping the face recognizable",
+      "body": "Wash strength works by grouping nearby colors into larger shapes — that is what makes the result look painted rather than filtered. But a face is made of exactly the small shapes a strong wash flattens: the highlight on a nose, the line of a lip, the shadow under a jaw. Keep the wash gentle enough that those shapes survive, and the painting reads as a portrait instead of a smudge. The preset's 45 is deliberately lower than a landscape would take. The second half of the trick is image detail: raise it for the face, because the face is the part people should look at first. Detail is what keeps an eyelid an eyelid and a nostril a nostril after the wash has done its work. In practice, if you can name the expression in the painted result at a glance — smiling, pensive, caught mid-laugh — the face is recognizable, and that is your test before you export."
+    },
+    {
+      "id": "hair-glasses-fabric",
+      "title": "Hair, glasses and fabric edges",
+      "body": "Ink outlines draw crisp edges around shapes, which flatters architecture but fights faces. A drawn line across wavy hair chops the strands into segments; a line across a glasses frame turns a natural reflection into a cartoon; a line along a cheekbone ages the subject. When ink outlines chop hair strands or cut across a glasses frame, switch them off entirely — the preset already has them off — and let wash strength and image detail carry the edge instead. A soft edge at a hairline is what watercolor does naturally, and it looks right precisely because no pen drew it. The reverse problem is an edge that disappears: when a collar or a fabric boundary melts into the background, lower wash strength a notch until the boundary returns. Fabric usually needs less help than you expect — a slight drop in wash recovers a lapel without making the face stiff again."
+    },
+    {
+      "id": "background-and-skin",
+      "title": "Soft backgrounds and clean skin",
+      "body": "A portrait photograph often has a busy background: a room, a garden, a crowd. In watercolor that busyness competes with the face, so let it fall into one pale pigment wash while detail stays on the face. The preset's split — gentle wash, higher detail — does exactly this: the background simplifies because it has less detail to begin with, and the face keeps its structure because it has more. Skin is the other half of the job. Keep paper grain light, at the preset's 25 or below, so skin reads as a single clean passage of pigment rather than texture sitting over the cheeks. Heavy grain on a forehead or a cheekbone reads as stubble or blemish at print size, which is the single most common reason a portrait conversion looks wrong. Faces forgive soft washes; they do not forgive speckle."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Portrait troubleshooting: the symptom, the slider, the fix",
+      "body": "Nearly every disappointing portrait result comes from one control set wrong for that particular photograph. Find your symptom below, apply the one fix in the editor above, and repaint — each change is instant and reversible, so diagnosing costs nothing.",
+      "items": [
+        {
+          "title": "The skin looks gray or dull",
+          "body": "The wash swallowed the skin color. Lower wash strength and raise image detail: the warm tones of the face come back as pigment stops pooling over them, and the features sharpen at the same time."
+        },
+        {
+          "title": "The skin looks waxy or plastic",
+          "body": "That is over-smoothing — the face has been flattened past the point where skin texture survives. Raise image detail until pores, faint lines and small shadows return; do not touch wash strength for this one."
+        },
+        {
+          "title": "The hair is cut to pieces",
+          "body": "Ink outlines are on. Switch them off and let the wash soften the hairline naturally; raise image detail slightly if individual strands matter to the likeness."
+        },
+        {
+          "title": "The eyes or mouth have lost their shape",
+          "body": "Wash strength is too high for this face. Lower it until the features hold, then restore any lost overall painted feel with a small rise in image detail rather than pushing the wash back up."
+        },
+        {
+          "title": "The whole result looks like a filtered photo",
+          "body": "Nothing has been simplified enough to read as paint. Raise wash strength in small steps until backgrounds merge into washes, watching the face after each step — stop the moment the features start to soften."
+        }
+      ]
+    },
+    {
+      "id": "settings-for-the-job",
+      "title": "Portrait decision criteria: which settings for which picture",
+      "body": "The preset is a starting position, not a verdict. These are deliberate departures from it, chosen by what the finished watercolor portrait is for.",
+      "items": [
+        {
+          "title": "Profile picture or avatar",
+          "body": "It will be viewed small, so favor clarity: keep image detail at or above the preset so the eyes stay crisp at thumbnail size, and leave paper grain light because texture turns to noise when scaled down."
+        },
+        {
+          "title": "Framed print or gift",
+          "body": "It will be inspected up close, so favor structure: hold wash strength at or below the preset, keep detail high for lashes and hair wisps, and add only a touch more grain if the print wants visible paper."
+        },
+        {
+          "title": "Wedding or event keepsake",
+          "body": "Two or more faces in one frame: lower wash strength one step from the preset, because every extra face multiplies the risk that one of them softens past recognition."
+        },
+        {
+          "title": "Watercolor stationery with a portrait",
+          "body": "Text will sit over the painting, so push wash strength down until the background is quiet, keep the face as the only detailed area, and export at the largest size the source allows."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Export: size, format and what your file is good for",
+      "body": "Export writes a watermark-free full-resolution PNG at exactly the original pixel dimensions and aspect ratio of the photo you loaded — nothing is scaled, cropped or stamped. The input limits, stated once here: a single JPEG, PNG or WebP file up to 32 MiB, with a long edge up to 4096 px and up to 12 megapixels. To estimate print size, divide the pixel dimensions by your intended print resolution — for example, a 3000 px long edge at 300 ppi prints at 10 inches. A typical phone portrait therefore prints comfortably at common frame sizes without any resizing, and the file drops straight into a print shop's upload as it is."
+    },
+    {
+      "id": "privacy",
+      "title": "Your photo never leaves your device",
+      "body": "Processing and export run entirely on your device: the portrait is painted in your browser and written to your downloads locally, with no upload at any step. Once the page has loaded, the whole job works even if the connection drops. That matters more for portraits than for any other subject — a face is the most private photograph most people own, and here it never becomes someone else's data. If you would like a broader introduction to turning photographs into painted images before settling on settings, the step-by-step overview is on [/guide/](/guide/)."
+    },
+    {
+      "id": "reproduce-and-export",
+      "title": "Now paint yours",
+      "body": "Scroll back to the editor at the top of this page, load your portrait photo, press reset if you experimented with the sample, and paint your first pass at the portrait preset. Check the expression reads at a glance, run the fixes above on any symptom you spot, and export the PNG when the face is unmistakably the person you photographed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I turn several portrait photos into watercolors in one session?",
+      "answer": "Yes — load one photo, adjust, export, then load the next. Each photo keeps the settings you leave in the editor, so if you tuned a look you like, it carries over to the next portrait automatically."
+    },
+    {
+      "question": "Why does my portrait look different from the sample on this page?",
+      "answer": "The engine and preset are identical, but every photograph starts from different colors, lighting and sharpness. A dim or blurred original gives the washes less to work with — try the troubleshooting fixes first, and if the face still will not hold, a sharper photo of the same person will."
+    },
+    {
+      "question": "Do you offer hand-painted portraits on canvas?",
+      "answer": "No. This page and its editor make a digital watercolor from your photo, entirely on your device, exported as a PNG file you can print or use yourself."
+    },
+    {
+      "question": "Is there a limit on how many portraits I can convert?",
+      "answer": "No. The only limits are the per-file ones stated in the export section above — file type, file size, long edge and megapixels — and they apply to each photo individually, not to how many you convert."
+    }
+  ]
+}

@@ -549,6 +549,6 @@
   "backToEditor": {
     "id": "back-to-the-editor",
     "title": "Paint your photo",
-    "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject."
+    "body": "Everything on this page serves one action: [convert your photo to a painting](#editor) in the editor at the top of this page. Choose a picture or try the sample, adjust the washes until it looks right, and export. When you're picking which photo to use, the [painting guide](/guide/) has the settings for each subject. Working from a face rather than a scene? The [photo to watercolor portrait](/photo-to-watercolor-portrait/) page starts this same editor at the portrait preset."
   }
 }

@@ -245,12 +245,27 @@
       "navLabel": "Photo to painting",
       "lastModified": "2026-12-21",
       "canonical": "/photo-to-painting/"
+    },
+    {
+      "path": "/photo-to-watercolor-portrait/",
+      "contentKey": "photo-to-watercolor-portrait",
+      "role": "tool_variant",
+      "title": "Photo to Watercolor Portrait — Clean Skin Tones",
+      "description": "Turn a portrait photo into a watercolor online: a recognizable face, clean skin tones, one preset, slider fixes and real export limits.",
+      "index": true,
+      "navLabel": "Watercolor portrait",
+      "lastModified": "2026-12-25",
+      "canonical": "/photo-to-watercolor-portrait/"
     }
   ],
   "nav": [
     {
       "label": "Photo to painting",
       "href": "/photo-to-painting/"
+    },
+    {
+      "label": "Watercolor portrait",
+      "href": "/photo-to-watercolor-portrait/"
     },
     {
       "label": "Pricing",
@@ -867,6 +882,10 @@
         {
           "label": "Photo to painting",
           "href": "/photo-to-painting/"
+        },
+        {
+          "label": "Watercolor portrait",
+          "href": "/photo-to-watercolor-portrait/"
         }
       ]
     },

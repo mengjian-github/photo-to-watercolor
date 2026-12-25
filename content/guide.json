@@ -139,7 +139,7 @@
     {
       "id": "export-limits",
       "title": "Size the finished print",
-      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends. Before you commit to a size or a frame, see how this one photo becomes a painting: the [photo to painting page](/photo-to-painting/) shows the painted results and how to check the print size.",
+      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends. Before you commit to a size or a frame, see how this one photo becomes a painting: the [photo to painting page](/photo-to-painting/) shows the painted results and how to check the print size. Painting a face instead of a scene? The [photo to watercolor portrait](/photo-to-watercolor-portrait/) page starts the same editor at a portrait preset for clean skin tones.",
       "steps": [
         {
           "title": "Read both dimensions",

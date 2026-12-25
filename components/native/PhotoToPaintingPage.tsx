@@ -210,6 +210,13 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                 {ui.guideLink}
               </a>
             </p>
+            <p className="ss-full">
+              Working from a face rather than a scene? The{" "}
+              <a className="ss-text-link" href="/photo-to-watercolor-portrait/">
+                photo to watercolor portrait
+              </a>{" "}
+              page starts this same editor at the portrait preset.
+            </p>
           </Section>
         ) : null}
       </main>

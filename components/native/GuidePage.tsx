@@ -141,7 +141,13 @@ export function GuidePage({ content, config }: NativeRouteProps) {
             <>
               This guide covers one editor's settings. The{" "}
               <a href="/photo-to-painting/">photo to painting page</a> compares
-              approaches and helps you pick, tune and check a print size.
+              approaches and helps you pick, tune and check a print size. For
+              faces, the{" "}
+              <a href="/photo-to-watercolor-portrait/">
+                photo to watercolor portrait
+              </a>{" "}
+              page starts the same editor at a portrait preset for clean skin
+              tones.
             </>
           }
           action={
