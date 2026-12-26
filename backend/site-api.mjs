@@ -3,7 +3,8 @@
 // "not connected" until the owner adds the keys and opens sales.
 // Every GET a visitor can click answers a styled HTML page, never raw JSON.
 
-const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed"]);
+const SERVER_ONLY_EVENTS = new Set(["purchase", "refund", "paid_task", "checkout_started", "checkout_completed", "checkout_expired", "payment_failed", "trial_task"]);
+import { settleTrialTask } from "./trial-task.mjs";
 const SESSION_COOKIE = "ss_session";
 const OAUTH_COOKIE = "ss_oauth";
 
@@ -789,17 +790,36 @@ async function studioBatch(request, env) {
   const count = body?.count;
   if (typeof requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) return json({ error: "invalid_request" }, 400);
   if (!Number.isInteger(count) || count < 1 || count > 20) return json({ error: "invalid_request" }, 400);
-  if (!(await rateLimit(env, `batch:${session.user_id}`, 30, 60))) return json({ error: "rate_limited" }, 429);
+  if (!(await rateLimit(env, `batch:${session.user_id}`, 30, 60))) {
+    try { await settleTrialTask(env, request, { jobId: requestId, access: "paid", outcome: "error", costMicros: 0 }); } catch {}
+    return json({ error: "rate_limited" }, 429);
+  }
   const prior = await env.DB.prepare("SELECT count FROM batch_usage WHERE user_id = ?1 AND request_id = ?2").bind(session.user_id, requestId).first();
   if (prior) {
-    if (prior.count !== count) return json({ error: "idempotency_conflict" }, 409);
+    if (prior.count !== count) {
+      try { await settleTrialTask(env, request, { jobId: requestId, access: "paid", outcome: "error", costMicros: 0 }); } catch {}
+      return json({ error: "idempotency_conflict" }, 409);
+    }
   } else {
     const used = await env.DB.prepare("SELECT COALESCE(SUM(count), 0) AS used FROM batch_usage WHERE user_id = ?1 AND period_end = ?2").bind(session.user_id, plan.period_end).first();
-    if ((used?.used || 0) + count > 500) return json({ error: "quota_exceeded" }, 409);
+    if ((used?.used || 0) + count > 500) {
+      try { await settleTrialTask(env, request, { jobId: requestId, access: "paid", outcome: "error", costMicros: 0 }); } catch {}
+      return json({ error: "quota_exceeded" }, 409);
+    }
     await env.DB.prepare("INSERT INTO batch_usage (id, user_id, request_id, count, period_end, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
       .bind(newId("bat"), session.user_id, requestId, count, plan.period_end, new Date().toISOString()).run();
   }
   const used = await env.DB.prepare("SELECT COALESCE(SUM(count), 0) AS used FROM batch_usage WHERE user_id = ?1 AND period_end = ?2").bind(session.user_id, plan.period_end).first();
+  // Server-only production measurement: one trial_task row per logical job,
+  // keyed on the client's stable idempotent request_id so a replay inserts
+  // nothing. access is "paid" because the server reserved the Studio
+  // entitlement; outcome stays null (the painting itself is device work, the
+  // server has no delivery evidence); no provider calls or retries happened,
+  // so the actual cost is 0; the site enforces no free-server allowance and
+  // measurement was not continuous since launch, so those stay null.
+  try {
+    await settleTrialTask(env, request, { jobId: requestId, access: "paid", outcome: null, costMicros: 0 });
+  } catch { /* measurement never breaks the job */ }
   return json({ request_id: requestId, accepted: count, remaining: Math.max(0, 500 - (used?.used || 0)), period_end: plan.period_end });
 }
 
