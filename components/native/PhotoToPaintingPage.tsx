@@ -199,26 +199,15 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {last && last.id !== content.backToEditor?.id ? (
-          <Section id={last.id} title={last.title} lead={last.body} band>
-            <p className="ss-full">
-              <a className="ss-button ss-primary" href="/#editor">
-                {ui.openFreeEditor}
-              </a>
-            </p>
-            <p className="ss-full">
-              <a className="ss-text-link" href="/guide/">
-                {ui.guideLink}
-              </a>
-            </p>
-            <p className="ss-full">
-              Working from a face rather than a scene? The{" "}
-              <a className="ss-text-link" href="/photo-to-watercolor-portrait/">
-                photo to watercolor portrait
-              </a>{" "}
-              page starts this same editor at the portrait preset.
-            </p>
-          </Section>
+          <Section id={last.id} title={last.title} lead={last.body} band />
         ) : null}
+
+        <Section id="paint-your-photo" title={ui.choosePhoto} band>
+          <p className="ss-full">Everything on this page runs on one photo — choose yours and the editor paints the first watercolor in seconds.</p>
+          <p className="ss-full">
+            <a className="ss-button ss-primary" href="#painting-hero">{ui.choosePhoto}</a>
+          </p>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>
