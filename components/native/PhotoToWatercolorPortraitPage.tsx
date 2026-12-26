@@ -15,7 +15,7 @@ export function PhotoToWatercolorPortraitPage({ content, config }: NativeRoutePr
     <>
       <SiteHeader config={config} currentPath="/photo-to-watercolor-portrait/" />
       <main id="main" className="photo-to-watercolor-portrait-page">
-        <HeroTool id="editor" title={content.h1} intro={renderCopy(content.heroText)}>
+        <HeroTool id="portrait-hero" title={content.h1} intro={renderCopy(content.heroText)}>
           <WatercolorTool
             strings={ui}
             chooseLabel={ui.choosePhoto}
@@ -26,7 +26,7 @@ export function PhotoToWatercolorPortraitPage({ content, config }: NativeRoutePr
         {sections.map((section) => (
           <Section
             key={section.id}
-            id={section.id === "editor" ? "portrait-editor" : section.id}
+            id={section.id}
             title={section.title}
             lead={section.body ? renderCopy(section.body) : undefined}
           >

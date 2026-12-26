@@ -6,7 +6,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "editor",
+      "id": "the-editor",
       "title": "The editor",
       "body": "This is the site's own editor, preset for watercolor. Add a photo and it paints the watercolor on your device, with a before-and-after divider you can drag to compare the photo beside the painted result. Nothing you see here is a distant promise — every control described below is in the editor above."
     },

@@ -6,7 +6,7 @@
   "ctas": [],
   "sections": [
     {
-      "id": "editor",
+      "id": "portrait-editor",
       "title": "The portrait editor",
       "body": "This is the site's own watercolor editor, already set for faces. The portrait preset loads with wash strength at 45, image detail at 70, paper grain at 25 and ink outlines off. Those four values are chosen for one purpose: eyes, mouth and jawline keep their place while everything around the face loosens into paint. Add your photo and the portrait is painted on your device — no upload, no account. The before-and-after divider lets you drag between the photograph and the painting, and undo and reset are there while you experiment. Every fix described further down this page is a move in this editor, not a claim about a different tool. It works the same on a phone held upright as on a desktop monitor, so you can start on the sofa and finish at your desk."
     },

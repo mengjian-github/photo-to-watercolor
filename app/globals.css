@@ -321,6 +321,33 @@ main p { max-inline-size: var(--ss-measure); }
   .ss-header-row > .ss-header-nav { margin-inline-start: auto; }
   .ss-header-nav:has(> a:only-child) + .ss-header-actions:has(> .ss-header-menu:only-child) { display: none; }
 }
+/* Narrow screens: the full brand name wraps to two lines beside its mark instead of clipping. Local to the
+   header row — no global override of the kit's .ss-brand, and desktop keeps the one-line treatment. */
+@container ss-nav (width < 30rem) {
+  .ss-header-row > .ss-brand {
+    max-inline-size: 100%;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    gap: 4px;
+    font-size: 15px;
+  }
+  .ss-header-row > .ss-brand > span:last-of-type {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: normal;
+    word-break: normal;
+    line-height: 1.15;
+  }
+  .ss-brand-mark > img, .ss-brand-mark > svg { width: 24px; height: 24px; }
+  /* The kit drops the nav and the actions row keeps its own gap, so the name is
+     never crowded into an ellipsis: every word stays whole and the account control
+     stays a full-width, tappable target beside it. */
+  .ss-header-actions { gap: 12px; }
+}
 
 /* Keep the native file input in the drop area as the single picker. */
 .ss-hero-tool:has(.wc-tool-root) + .ss-hero-intro { grid-column: feature; align-items: center; text-align: center; text-wrap: balance; }

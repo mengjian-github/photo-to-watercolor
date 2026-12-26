@@ -29,7 +29,7 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath="/photo-to-painting/" />
       <main id="main" className="photo-to-painting-page">
-        <HeroTool id="editor" title={content.h1} intro={renderCopy(content.heroText)}>
+        <HeroTool id="painting-hero" title={content.h1} intro={renderCopy(content.heroText)}>
           <WatercolorTool
             strings={ui}
             chooseLabel={ui.choosePhoto}
