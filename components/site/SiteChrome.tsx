@@ -3,6 +3,7 @@
 import { Footer, Header } from "@/components/Layout";
 import { usePathname } from "next/navigation";
 import { Analytics } from "@/components/site/Analytics";
+import { CtaTracker } from "@/components/site/CtaTracker";
 import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "@/components/native/registry";
@@ -26,6 +27,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
       actions={<AccountArea planName={(id) => (id === "studio" ? "Studio" : "Free")} />}
     />
     <Analytics tags={config.analyticsTags ?? null} />
+    <CtaTracker />
   </>;
 }
 

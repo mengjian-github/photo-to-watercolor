@@ -709,7 +709,22 @@ async function payRelay(request, env) {
 
 async function payPlan(request, env) {
   const session = await getSession(request, env);
-  const plan = session ? await getPlan(env, session.user_id) : null;
+  // The catalogue is public price information; a paid tier is listed as available
+  // only while this Worker can actually open checkout for it.
+  const plans = PLAN_CATALOG.map((entry) => ({ ...entry, available: entry.id === "free" || salesOpen(env) }));
+  if (!session) {
+    // A cookie-free visitor sees only the free plan and public limits — no buyer
+    // identity, no private grant, and no per-buyer counters.
+    return json({
+      tier: "free",
+      paid: false,
+      batch_enabled: false,
+      images_per_job: 1,
+      period_limit: 0,
+      plans,
+    });
+  }
+  const plan = await getPlan(env, session.user_id);
   const tier = plan ? plan.tier : "free";
   const studio = tier === "studio";
   let remaining = 0;
@@ -719,16 +734,15 @@ async function payPlan(request, env) {
   }
   return json({
     tier,
+    paid: tier !== "free",
     batch_enabled: studio,
     images_per_job: studio ? 20 : 1,
     period_limit: studio ? 500 : 0,
     remaining: studio ? remaining : 0,
     period_end: studio && plan ? plan.period_end : null,
     cancel_at_period_end: studio && plan ? Boolean(plan.cancel_at_period_end) : false,
-    // The catalogue is public price information; a paid tier is listed as available
-    // only while this Worker can actually open checkout for it.
-    plans: PLAN_CATALOG.map((entry) => ({ ...entry, available: entry.id === "free" || salesOpen(env) })),
-    user: session ? { email: session.email, name: session.name } : null,
+    plans,
+    user: { email: session.email, name: session.name },
   });
 }
 
