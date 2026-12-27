@@ -756,25 +756,29 @@
       "acceptance": [
         {
           "id": "small",
-          "given": {
-            "wash": "70",
-            "detail": "55",
-            "texture": "35",
-            "ink": "off"
-          },
-          "expect": [
+          "given": {},
+          "expect": [],
+          "actions": [
             {
-              "kind": "contains",
-              "value": "1 × 1"
+              "do": "upload",
+              "target": "photo",
+              "fixture": "image-png"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "64 × 48"
+            },
+            {
+              "do": "download",
+              "target": "Export PNG",
+              "type": "png"
             }
-          ],
-          "files": {
-            "photo": {
-              "name": "dot.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
-            }
-          }
+          ]
         },
         {
           "id": "color",
