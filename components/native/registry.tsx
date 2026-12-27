@@ -9,6 +9,7 @@ import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { GuidePage } from "./GuidePage";
 import { PhotoToPaintingPage } from "./PhotoToPaintingPage";
+import { PhotoToPenAndWashPage } from "./PhotoToPenAndWashPage";
 import { PhotoToWatercolorPortraitPage } from "./PhotoToWatercolorPortraitPage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/guide/": GuidePage,
   "/photo-to-painting/": PhotoToPaintingPage,
+  "/photo-to-pen-and-wash/": PhotoToPenAndWashPage,
   "/photo-to-watercolor-portrait/": PhotoToWatercolorPortraitPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

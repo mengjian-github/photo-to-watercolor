@@ -256,6 +256,17 @@
       "navLabel": "Watercolor portrait",
       "lastModified": "2026-12-25",
       "canonical": "/photo-to-watercolor-portrait/"
+    },
+    {
+      "path": "/photo-to-pen-and-wash/",
+      "contentKey": "photo-to-pen-and-wash",
+      "role": "tool_variant",
+      "title": "Pen and Wash From Photo — Ink Lines and Light Washes",
+      "description": "Turn a photo into pen and wash: clear ink outlines over light watercolor washes, with a preset ready to adjust and a full-resolution PNG export.",
+      "index": true,
+      "navLabel": "Pen and wash",
+      "lastModified": "2026-12-27",
+      "canonical": "/photo-to-pen-and-wash/"
     }
   ],
   "nav": [
@@ -266,6 +277,10 @@
     {
       "label": "Watercolor portrait",
       "href": "/photo-to-watercolor-portrait/"
+    },
+    {
+      "label": "Pen and wash",
+      "href": "/photo-to-pen-and-wash/"
     },
     {
       "label": "Pricing",
@@ -890,6 +905,10 @@
         {
           "label": "Watercolor portrait",
           "href": "/photo-to-watercolor-portrait/"
+        },
+        {
+          "label": "Pen and wash",
+          "href": "/photo-to-pen-and-wash/"
         }
       ]
     },

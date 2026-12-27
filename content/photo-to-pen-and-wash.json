@@ -1,0 +1,113 @@
+{
+  "title": "Pen and Wash From Photo — Ink Lines and Light Washes",
+  "description": "Turn a photo into pen and wash: clear ink outlines over light watercolor washes, with a preset ready to adjust and a full-resolution PNG export.",
+  "h1": "Pen and Wash From a Photo",
+  "heroText": "The editor is preloaded for pen and wash: ink outlines on, a mid-low wash strength and light paper grain. Choose a photo or try the sample, then compare the drawing lines and washes against the original.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-editor",
+      "title": "The editor, set up for pen and wash",
+      "body": "This is the site's working watercolor editor with the pen-and-wash preset already applied. Ink outlines draw the fine edges that hold roofs, windows, walls and street furniture together; a mid-low wash strength keeps the colour light enough for those edges to read; light paper grain adds texture without covering small shapes. The input and its controls are visible here in the first screen on a phone or a desktop. Use 'Choose photo' for a local JPEG, PNG or WebP file, or 'Try a sample' to load the site's original example. The before-and-after divider lets you drag the photograph back across the finished drawing. Nothing is uploaded: your picture is read and painted on your device. Undo steps back a change, and reset returns the controls to their starting positions."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: a street front in ink and wash",
+      "body": "The sample beside the editor is an original, self-shot photograph of a small street with adjoining shop fronts, pitched roofs and a clear pavement line. It is shown before and after using the same live engine and the same preset, rather than as a separately painted illustration. In the photograph, repeated windows and brickwork compete for attention. In the rendered result, the ink follows the main building outlines, sill lines, eaves and shopfront divisions, while the washes settle into broad warm and cool areas. Drag the comparison handle from one side to the other to judge that difference yourself. To reproduce the look, leave the preset's values exactly as displayed on Ink outlines, Wash strength and Paper grain; the editor shows the selected ink state and the current positions of the two sliders. Image detail remains at the preset's displayed setting. If your street has more foliage or signage, change one control at a time and use undo when a change makes the drawing busier rather than clearer. The sample also shows the style's limit: very distant windows, lettering and dense masonry cannot all become clean individual pen marks. They should either merge into washes or disappear behind the strongest contour lines."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to the finished image",
+      "body": "Pen and wash works best when you decide what the ink must describe before you start chasing effects. The preset gives you a sound starting point, so the three steps below are about selecting a suitable photograph, making only purposeful adjustments and checking the exported file.",
+      "items": [
+        {
+          "title": "Choose a photo with clear contours and simple shapes",
+          "body": "Look for a readable roofline, a few strong verticals and distinct large areas of light and dark. A street seen slightly from the side, a facade with separated windows or a building against a plain sky usually gives the ink something coherent to follow. Extremely crowded markets, tangled branches across a facade and strongly blurred originals give even good outlines too many competing paths."
+        },
+        {
+          "title": "Set ink outlines over a light wash strength",
+          "body": "Keep ink outlines on for this variant. Use the preset's mid-low wash strength as your baseline and lower it if colour begins to fill every gap between lines. Raise image detail modestly only when a structural edge that matters to you is disappearing. Keep paper grain light while you judge the drawing: heavy texture can make weak lines look broken and busy colour look duller."
+        },
+        {
+          "title": "Export and check the PNG",
+          "body": "When the before-and-after comparison looks right, export the watermark-free full-resolution PNG. It keeps the original pixel dimensions and aspect ratio after orientation correction; it is not merely a copy of a smaller screen preview. Open the saved file and check a corner, a window group and the sky edge at full size. If fine lines only look clean when zoomed out, return to the editor and reduce competing detail or soften the wash before exporting again."
+        }
+      ]
+    },
+    {
+      "id": "ink-versus-wash",
+      "title": "Pen and wash against a pure watercolor wash",
+      "body": "A pure watercolor wash lets colour boundaries carry the subject. In that approach, lowering wash strength can make pale passages disappear into one another: a roof, a chimney and a wall may all become similar soft shapes, and the picture loses the scaffolding that tells you what belongs to what. Ink outlines hold structure in precisely that situation. At low wash strength, a drawn roof edge, parapet or window surround continues to describe the building even where pigment has become thin. That is why pen and wash is especially useful for architecture and other subjects whose identity depends on edges. The trade-off is visual emphasis. Every inked edge asks to be noticed, so a line around an unimportant drainpipe can compete with a line around the whole gable. Use the comparison divider to check whether the drawing reads from a distance as well as up close. Leave ink off when colour boundaries already carry the subject: a loose garden wash where foliage masses separate cleanly, a misty landscape built from broad tonal planes, or an abstract crop with strong colour shapes and little architectural structure. In those cases, outlines can make a gentle painting feel like a colouring book. You can also begin with ink off to judge the colour shapes honestly, then switch ink on and decide whether it adds necessary structure or merely repeats boundaries the wash already made clear. For broader choices between painting looks and guidance on printing the result, see the site's [photo to painting guide](/photo-to-painting/)."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Common problems, fixed with the editor controls",
+      "body": "Each fix below uses a control already in the live editor. Change one setting, repaint and drag the divider back over the problem area. That order matters: changing wash, detail and grain together makes it difficult to know which adjustment caused the improvement.",
+      "items": [
+        {
+          "title": "Fragmented or broken lines",
+          "body": "If outlines stop and restart along a wall or roof, the colour and detail underneath are giving the edge detector conflicting signals. Lower paper grain first so texture is not interrupting the line, then raise image detail slightly to help preserve a real structural edge. If the result becomes a net of tiny lines around bricks, leaves or signs, lower image detail instead and accept a simpler contour. Undo returns you to the previous setting if the cleaner version loses an edge you needed."
+        },
+        {
+          "title": "Gray or muddy colour",
+          "body": "Mud usually means too much pigment is being asked to sit in the same busy passages, especially where shadows, foliage and brick texture overlap. Lower wash strength until larger light and colour areas separate again. Use a small rise in image detail only after that, to restore structure rather than to force more colour back into the picture. Keep paper grain light during this correction; stronger grain over dull washes tends to make the surface look dirty rather than textured. Compare against the untouched side of the divider and check whether the grey came from the original's overcast light before trying to paint colour that is not there."
+        },
+        {
+          "title": "Paper grain swallowing detail",
+          "body": "Heavy grain is most destructive in small windows, railings and shopfront lettering. Reduce paper grain toward a lighter texture, then inspect the same area with the divider partly across it. If detail is still absent, raise image detail slightly while leaving wash strength steady. Do not raise wash strength to compensate for grain: more pigment covers small marks without restoring a clean edge. When you are happy with the close view, also zoom out or view the divider from farther away, because texture that looks pleasantly tactile close up can become a uniform speckle across a small print."
+        }
+      ]
+    },
+    {
+      "id": "suitable-photos",
+      "title": "Which photos suit pen and wash",
+      "body": "Clear contours and a simple value structure make the ink read cleanly. Value structure means the arrangement of broad light, midtone and dark areas, not how many small details the photograph contains. When those large areas are easy to name, the wash can describe volume while the ink describes construction. When every area has the same busy midtone detail, both treatments compete. You can often improve a borderline photograph before you even touch a slider by cropping with the editor's accepted workflow or simply choosing a different frame from the same shoot: one step to the left may remove a car that cuts across a doorway, and a straighter camera position may stop converging verticals from crowding a narrow facade. Backlit subjects need extra care because deep shadow can merge several outlines into one dark mass, while very flat front lighting can leave too little tonal separation for the washes to explain. Overcast light is often more useful than harsh midday sun for this style: shadows stay readable without becoming black holes, and pale washes retain delicate colour differences.",
+      "items": [
+        {
+          "title": "Street scenes and buildings",
+          "body": "Perspective lines, repeated openings and clear roof shapes give ink a natural job. Keep the main silhouette and the strongest horizontal divisions, and let secondary brick texture recede into wash."
+        },
+        {
+          "title": "Old houses",
+          "body": "Weathered timber, stone surrounds and irregular rooflines benefit from drawn structure, but the original should still separate walls from shadows. If every surface is equally textured, simplify with detail and wash before adding grain."
+        },
+        {
+          "title": "Travel sketches",
+          "body": "A recognizable landmark framed with a little surrounding street often makes a better travel piece than a view containing everything you saw. Light colour can suggest place without turning a memento into a literal record."
+        },
+        {
+          "title": "Shop fronts",
+          "body": "Window frames, awnings and fascia lines create ready-made drawing structure. Expect tiny lettering to simplify; judge whether the shop remains recognizable from its proportions and colour blocks rather than requiring every letter to survive."
+        }
+      ]
+    },
+    {
+      "id": "using-the-style",
+      "title": "Taking pen and wash from photo further",
+      "body": "If you want to turn a photo into pen and wash for a house portrait, a travel journal page or a small print, judge the result in three passes. First, ignore colour and ask whether the ink drawing alone explains the subject. Second, look only at large colour areas and check that washes have not greyed or merged them. Third, inspect texture last, because paper grain is the easiest effect to enjoy on screen and the easiest to overdo. People searching for photo to pen and wash often expect a heavy sketched filter; this preset is lighter by design, leaving white and pale paper between marks. Likewise, ink and wash from a photo should feel like two cooperating layers, not an ink drawing with colour placed behind it. If the lines dominate, reduce the visual busyness they have to describe rather than adding more pigment. Keep notes of the settings that work for a particular kind of facade so you have a personal starting recipe, then return to the preset whenever a new photograph behaves differently."
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Make your own pen and wash",
+      "body": "Your photograph can take the same path as the example: load it locally, judge the preset over the before-and-after divider, make one small adjustment at a time and export the full-resolution file. Ready to turn yours into ink lines and light washes? [Convert photo](#the-editor)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I keep ink outlines on or off?",
+      "answer": "Keep ink on for this pen-and-wash look when low wash strength would otherwise leave roofs, walls or objects dissolving into similar colour shapes. Switch it off when the subject is already carried by clear colour boundaries and outlines make the picture look overly drawn. Compare both states with the divider rather than assuming architecture always needs lines."
+    },
+    {
+      "question": "Which photos work best?",
+      "answer": "Street scenes, buildings, old houses, travel views and shop fronts work well when they have clear outer contours, separated shapes and a simple arrangement of light and dark. Sharp focus helps, but an uncluttered composition matters just as much. Dense foliage, heavy signage and blur give the ink too many competing edges."
+    },
+    {
+      "question": "What does the exported PNG contain?",
+      "answer": "The file contains the painted result with your chosen wash, detail, paper-grain and ink settings. It has no watermark and is exported at the original pixel dimensions and aspect ratio, after orientation correction, rather than at the dimensions of the on-screen preview."
+    },
+    {
+      "question": "Where does processing happen?",
+      "answer": "Processing happens on your device in your browser. Your photo is read locally, painted locally and exported locally; nothing is uploaded to a server."
+    }
+  ]
+}

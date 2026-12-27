@@ -217,6 +217,13 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
               </a>{" "}
               page starts this same editor at the portrait preset.
             </p>
+            <p className="ss-full">
+              Want ink outlines first with a light wash on top? The{" "}
+              <a className="ss-text-link" href="/photo-to-pen-and-wash/">
+                pen and wash
+              </a>{" "}
+              page starts this same editor at the pen-and-wash preset.
+            </p>
           </Section>
         ) : null}
       </main>

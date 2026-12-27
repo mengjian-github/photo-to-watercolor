@@ -17,12 +17,16 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
   const links = config.nav.map((item) => (
     <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
   ));
+  // The kit keeps at most HEADER_LINKS_MAX links in the row and folds the rest into its
+  // group dropdown (repeated in the drawer); without `group`, a fifth link would hide
+  // the whole desktop nav. Same links, same order — only where the kit shows them.
   return <>
     <a className="ss-skip" href="#main">{ui.skip}</a>
     <Header
       className="ss-header"
       brand={<a className="ss-brand" href="/" aria-label={config.brandName}><span className="ss-brand-mark"><img src={config.brandLogo ?? undefined} alt="" width="40" height="40" /></span><span>{config.brandName}</span></a>}
       links={links}
+      group={{ label: "More", links: [] }}
       menuLabel={ui.menu}
       actions={<AccountArea planName={(id) => (id === "studio" ? "Studio" : "Free")} />}
     />

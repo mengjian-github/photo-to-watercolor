@@ -9,8 +9,12 @@ import { Dropzone, Field, Fields, PrimaryAction, ToolFrame } from "@/components/
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Ink = "off" | "on";
-type Settings = { wash: number; detail: number; texture: number; ink: Ink };
-const DEFAULTS: Settings = { wash: 55, detail: 60, texture: 25, ink: "off" };
+export type Settings = { wash: number; detail: number; texture: number; ink: Ink };
+/** The tool's own default look (the one / and /photo-to-painting/ open on). */
+export const WATERCOLOR_DEFAULTS: Settings = { wash: 55, detail: 60, texture: 25, ink: "off" };
+const DEFAULTS = WATERCOLOR_DEFAULTS;
+/** One named look a tool page may preload, with a quiet switch beside the preset. */
+export type WatercolorTemplate = { id: string; label: string; settings: Settings };
 const PREVIEW_MAX = 1280;
 const MAX_BYTES = 48 * 1024 * 1024;
 const MAX_PIXELS = 64_000_000;
@@ -20,8 +24,9 @@ const same = (a: Settings, b: Settings) => a.wash === b.wash && a.detail === b.d
 type Phase = "empty" | "opening" | "painting" | "ready" | "exporting";
 type Job = { id: number; kind: "preview" | "export"; settings: Settings };
 
-export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings: UiStrings; chooseLabel: string; sampleLabel: string }) {
-  const [settings, setSettings] = useState<Settings>(DEFAULTS);
+export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, templateLabel }: { strings: UiStrings; chooseLabel: string; sampleLabel: string; templates?: WatercolorTemplate[]; templateLabel?: string }) {
+  const [settings, setSettings] = useState<Settings>(templates?.[0]?.settings ?? DEFAULTS);
+  const [templateId, setTemplateId] = useState(templates?.[0]?.id ?? "");
   const [historyLen, setHistoryLen] = useState(0);
   const [phase, setPhase] = useState<Phase>("empty");
   const [progress, setProgress] = useState(0);
@@ -50,8 +55,14 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
   const gestureRef = useRef(false);
   const draggingRef = useRef(false);
   const repaintTimer = useRef<number | undefined>(undefined);
+  // The current template's settings are the look the tool returns to on load and reset.
+  const base = templates?.find((entry) => entry.id === templateId)?.settings ?? templates?.[0]?.settings ?? DEFAULTS;
+  const baseRef = useRef(base);
+  const templateIdRef = useRef(templateId);
   stringsRef.current = strings;
   photoRef.current = photo;
+  baseRef.current = base;
+  templateIdRef.current = templateId;
 
   const fail = useCallback((code: string, message: string) => {
     setError(message);
@@ -210,8 +221,8 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
       previewSrcRef.current = ctx.getImageData(0, 0, pw, ph);
       historyRef.current = [];
       setHistoryLen(0);
-      settingsRef.current = DEFAULTS;
-      setSettings(DEFAULTS);
+      settingsRef.current = baseRef.current;
+      setSettings({ ...baseRef.current });
       setCompare(false);
       setSplit(50);
       setPhoto({ name: file.name, width, height });
@@ -290,7 +301,14 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
   }, []);
   const reset = useCallback(() => {
     pushHistory({ ...settingsRef.current });
-    setSettings({ ...DEFAULTS });
+    setSettings({ ...baseRef.current });
+  }, [pushHistory]);
+
+  const applyTemplate = useCallback((entry: WatercolorTemplate) => {
+    if (entry.id === templateIdRef.current) return;
+    pushHistory({ ...settingsRef.current });
+    setSettings({ ...entry.settings });
+    setTemplateId(entry.id);
   }, [pushHistory]);
 
   const setLevel = (key: "wash" | "detail" | "texture", value: number) => {
@@ -450,6 +468,15 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
           ) : null}
         </>
       )}
+      {templates && templates.length > 1 ? (
+        <div className="wc-templates" role="group" aria-label={templateLabel ?? "Look"}>
+          {templates.map((entry) => (
+            <button key={entry.id} type="button" className="wc-template" aria-pressed={templateId === entry.id} onClick={() => applyTemplate(entry)}>
+              {entry.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {fieldsPanel}
       {photo ? (
         <>
@@ -464,7 +491,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
               <button type="button" className="ss-secondary" data-action="undo" onClick={undo} disabled={historyLen === 0}>
                 {strings.undo}
               </button>
-              <button type="button" className="ss-secondary" data-action="reset" onClick={reset} disabled={same(settings, DEFAULTS)}>
+              <button type="button" className="ss-secondary" data-action="reset" onClick={reset} disabled={same(settings, base)}>
                 {strings.reset}
               </button>
             </div>

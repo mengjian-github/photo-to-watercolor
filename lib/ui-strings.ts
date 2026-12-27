@@ -89,6 +89,11 @@ const primary = {
   feedbackNote: "— the form sends your words, never your photo.",
   chunkError: "Something on this page did not finish loading, so it stopped. Your photo and your work are still here.",
   chunkRetry: "Try again",
+  styleLabel: "Look",
+  styleWatercolor: "Watercolor",
+  stylePenWash: "Pen and wash",
+  penWashRelatedTitle: "Try pen and wash",
+  penWashRelated: "The same editor is preloaded for pen and wash on the [pen and wash page](/photo-to-pen-and-wash/): ink outlines on, a mid-low wash strength and light paper grain, ready to adjust and export.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
