@@ -339,6 +339,35 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
 
   const errorLine = error ? <p className="wc-error" role="alert">{error}</p> : null;
 
+  const fieldsPanel = (
+    <Fields columns={2} className="wc-fields">
+      <Field label={strings.wash} htmlFor="wash" value={settings.wash}>
+        <input id="wash" data-tool-input="wash" type="range" min={0} max={100} value={settings.wash} disabled={!photo || busy}
+          onChange={(event) => setLevel("wash", Number(event.target.value))}
+          onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
+      </Field>
+      <Field label={strings.detail} htmlFor="detail" value={settings.detail}>
+        <input id="detail" data-tool-input="detail" type="range" min={0} max={100} value={settings.detail} disabled={!photo || busy}
+          onChange={(event) => setLevel("detail", Number(event.target.value))}
+          onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
+      </Field>
+      <Field label={strings.texture} htmlFor="texture" value={settings.texture}>
+        <input id="texture" data-tool-input="texture" type="range" min={0} max={100} value={settings.texture} disabled={!photo || busy}
+          onChange={(event) => setLevel("texture", Number(event.target.value))}
+          onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
+      </Field>
+      <Field label={strings.ink} htmlFor="ink" value={inkLabel}>
+        <select id="ink" data-tool-input="ink" value={settings.ink} disabled={!photo || busy} onChange={(event) => {
+          pushHistory({ ...settingsRef.current });
+          setSettings({ ...settingsRef.current, ink: event.target.value as Ink });
+        }}>
+          <option value="off">{strings.inkOff}</option>
+          <option value="on">{strings.inkOn}</option>
+        </select>
+      </Field>
+    </Fields>
+  );
+
   return (
     <div className="wc-tool-root" data-capability="watercolor" data-operation="tool-spec" data-state={frameState}>
     <ToolFrame id="editor" label={chooseLabel} state={frameState} error={errorCode} className={photo ? "ss-stack wc-has-photo" : "ss-stack"}>
@@ -419,32 +448,11 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
               <output htmlFor="compare-split">{Math.round(split)}%</output>
             </div>
           ) : null}
-          <Fields columns={2} className="wc-fields">
-            <Field label={strings.wash} htmlFor="wash" value={settings.wash}>
-              <input id="wash" data-tool-input="wash" type="range" min={0} max={100} value={settings.wash}
-                onChange={(event) => setLevel("wash", Number(event.target.value))}
-                onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
-            </Field>
-            <Field label={strings.detail} htmlFor="detail" value={settings.detail}>
-              <input id="detail" data-tool-input="detail" type="range" min={0} max={100} value={settings.detail}
-                onChange={(event) => setLevel("detail", Number(event.target.value))}
-                onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
-            </Field>
-            <Field label={strings.texture} htmlFor="texture" value={settings.texture}>
-              <input id="texture" data-tool-input="texture" type="range" min={0} max={100} value={settings.texture}
-                onChange={(event) => setLevel("texture", Number(event.target.value))}
-                onPointerDown={beginGesture} onPointerUp={endGesture} onKeyDown={beginGesture} onKeyUp={endGesture} onBlur={endGesture} />
-            </Field>
-            <Field label={strings.ink} htmlFor="ink" value={inkLabel}>
-              <select id="ink" data-tool-input="ink" value={settings.ink} onChange={(event) => {
-                pushHistory({ ...settingsRef.current });
-                setSettings({ ...settingsRef.current, ink: event.target.value as Ink });
-              }}>
-                <option value="off">{strings.inkOff}</option>
-                <option value="on">{strings.inkOn}</option>
-              </select>
-            </Field>
-          </Fields>
+        </>
+      )}
+      {fieldsPanel}
+      {photo ? (
+        <>
           <div className="wc-actions">
             <PrimaryAction data-action="export" data-tool-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
               {strings.wcExport}
@@ -467,7 +475,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel }: { strings:
             </p>
           ) : null}
         </>
-      )}
+      ) : null}
       <canvas ref={downloadCanvasRef} data-output="download" className="wc-download" aria-hidden="true" />
     </ToolFrame>
     </div>
