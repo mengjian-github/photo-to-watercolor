@@ -116,7 +116,7 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
 
         {beforePrinting ? (
           <Section id={beforePrinting.id ?? "before-printing"} title={beforePrinting.title} lead={beforePrinting.lead ?? beforePrinting.body} band>
-            <ol className="ss-flow">
+            <ol className="ss-points ss-full">
               {(beforePrinting.items ?? []).map((item) => (
                 <li key={item.title}>
                   <div className="ss-sidebar">

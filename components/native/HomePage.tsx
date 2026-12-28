@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { WatercolorTool } from "./WatercolorTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
+import { ExampleSample } from "./ExampleSample";
 
 function SectionVisual({ id }: { id: string }) {
   if (id === "scene-adjustments") {
@@ -97,8 +98,8 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <div className="wc-example" data-product-demo="public-sample">
                 <div className="wc-example-head ss-full">
                   <h3>{ui.exampleTitle}</h3>
-                  <a href="#editor">{ui.exampleChoose}</a>
                 </div>
+                <ExampleSample label={ui.exampleChoose} result={ui.exampleResult} />
                 <div className="wc-example-pair ss-full">
                   <figure>
                     <img src="/example-before.jpg" alt={ui.exampleOriginalAlt} width="900" height="563" loading="lazy" />

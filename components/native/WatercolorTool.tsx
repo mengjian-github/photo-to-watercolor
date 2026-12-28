@@ -455,7 +455,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
             </div>
           ) : null}
           {progressBlock}
-          <p className="wc-status" data-tool-output>
+          <p className="wc-status" data-tool-output data-state={frameState}>
             {photo.width} × {photo.height}
             {phase === "ready" ? ` · ${strings.wcOriginal}` : ""}
           </p>
