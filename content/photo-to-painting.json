@@ -294,8 +294,16 @@
           "body": "Paper finishes change how a wash reads. Cold-press, the all-purpose middle sheet despite its name, has a fine tooth that breaks a flat tone into thousands of tiny highlights, the classic watercolour surface. Hot-press is ironed smooth, so pigment pools evenly and fine pen lines stay sharp. Rough paper has deep valleys that catch pigment in every dip. The paper-grain slider mimics this spectrum: low grain approximates hot-press smoothness, mid values read as cold-press, and the highest settings give the speckled sparkle of rough stock."
         },
         {
-          "title": "Graded washes, glazing and scumbling",
-          "body": "A graded wash fades from dark to pale in one continuous pass, and painters judge it by whether any band or tide mark shows where the brush paused. Glazing is layering a transparent film of colour over a dry one, letting the underneath show through — sky blue over yellow sand gives green no mixture could match. Scumbling drags a drier, paler brush across texture so only the peaks catch colour. The engine glazes its washes in passes rather than mixing one flat colour, which is why distant hills in its output stay cooler and paler than the foreground even when both use the same pigment."
+          "title": "Graded wash",
+          "body": "A graded wash fades from dark to pale in one continuous pass, and painters judge it by whether any band or tide mark shows where the brush paused."
+        },
+        {
+          "title": "Glazing",
+          "body": "Glazing is layering a transparent film of colour over a dry one, letting the underneath show through — sky blue over yellow sand gives green no mixture could match."
+        },
+        {
+          "title": "Scumbling",
+          "body": "Scumbling drags a drier, paler brush across texture so only the peaks catch colour. The engine glazes its washes in passes rather than mixing one flat colour, which is why distant hills in its output stay cooler and paler than the foreground even when both use the same pigment."
         },
         {
           "title": "Cool shadows, warm light and colour temperature",
@@ -332,7 +340,7 @@
   "beforePrinting": {
     "id": "before-printing",
     "title": "The complete pre-print checklist: size, resolution and paper",
-    "body": "When you export, you get a full-resolution, watermark-free PNG. Run through this checklist before you send the file to a print shop — it takes a minute and prevents the most common bad print.",
+    "body": "Run through this checklist before you send the file to a print shop — it takes a minute and prevents the most common bad print.",
     "items": [
       {
         "title": "Size",
@@ -344,7 +352,7 @@
       },
       {
         "title": "Paper",
-        "body": "Cold press paper's tooth flatters the painted grain; hot press suits finer line work like stationery. Matte photo paper also holds the washes well. Export at full size and let the print shop scale down rather than painting from a small source."
+        "body": "Cold press paper's tooth flatters the painted grain; hot press suits finer line work like stationery. Matte photo paper also holds the washes well."
       }
     ],
     "sources": [
@@ -378,7 +386,7 @@
       },
       {
         "title": "Wedding stationery",
-        "body": "Keep the flowers' outer shapes clear so the design still reads at small sizes; export at full size and let the print shop scale down."
+        "body": "Keep the flowers' outer shapes clear so the design still reads at small sizes."
       },
       {
         "title": "What to avoid",
