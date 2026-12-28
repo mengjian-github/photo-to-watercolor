@@ -93,6 +93,8 @@ const primary = {
   styleLabel: "Look",
   styleWatercolor: "Watercolor",
   stylePenWash: "Pen and wash",
+  closingTitle: "Turn your photo into a watercolor",
+  closingLine: "Pick a photo, and the painting is ready in seconds — right where the page began.",
   penWashRelatedTitle: "Try pen and wash",
   penWashRelated: "The same editor is preloaded for pen and wash on the [pen and wash page](/photo-to-pen-and-wash/): ink outlines on, a mid-low wash strength and light paper grain, ready to adjust and export.",
 } satisfies Record<string, string>;
