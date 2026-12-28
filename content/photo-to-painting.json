@@ -120,7 +120,7 @@
         },
         {
           "title": "The file was rejected",
-          "body": "A rejection message names its reason: a file over 32 MiB, a long edge over 4096 px, or more than 12 megapixels. Nothing was uploaded and nothing was altered — resize or re-export the source photo (most phone editors offer a 'compress' or 'reduce size' option) and try again."
+          "body": "A rejection message names its reason; the exact numbers are the ones listed under Choosing a photo. Nothing was uploaded and nothing was altered — resize or re-export the source photo (most phone editors offer a 'compress' or 'reduce size' option) and try again."
         },
         {
           "title": "The exported PNG prints blurry",
@@ -139,27 +139,27 @@
       "items": [
         {
           "title": "Loose sketchbook wash",
-          "body": "Wash strength high, image detail low, grain medium, outlines off. Subjects blur into soft pigment pools and the white paper does most of the drawing. Good for landscapes, skies, seascapes and any picture where atmosphere matters more than exact likeness."
+          "body": "Push wash strength high, drop image detail low and let grain sit medium with outlines off: subjects blur into soft pigment pools and the white paper does most of the drawing. Good for landscapes, skies, seascapes and any picture where atmosphere matters more than exact likeness."
         },
         {
           "title": "Detailed travel-poster look",
-          "body": "Wash medium, image detail high, grain light, outlines on. Buildings, boats and tree lines keep their edges so the scene stays readable from across a room. This is the closest match to the vintage railway and airline posters people hang in hallways."
+          "body": "A medium wash with image detail high, light grain and outlines on keeps buildings, boats and tree lines crisp, so the scene stays readable from across a room. This is the closest match to the vintage railway and airline posters people hang in hallways."
         },
         {
           "title": "Botanical-plate study",
-          "body": "Wash low, image detail high, grain light, outlines on. Flowers, leaves and fruit stay scientifically legible while the washes add gentle color like hand-tinted engravings. Best on a single stem or bouquet photographed against a plain background."
+          "body": "Set the wash low with image detail high, light grain and outlines on, and flowers, leaves and fruit stay scientifically legible while the washes add gentle color like hand-tinted engravings. Best on a single stem or bouquet photographed against a plain background."
         },
         {
           "title": "Storybook portrait",
-          "body": "Wash medium, image detail medium, grain medium, outlines on. Faces and pets keep their features but read as illustrated rather than photographed — the look of a children's book spread. Keep the subject's eyes sharp; that is where viewers look first."
+          "body": "Faces and pets keep their features at a medium wash, medium image detail, medium grain and outlines on but read as illustrated rather than photographed — the look of a children's book spread. Keep the subject's eyes sharp; that is where viewers look first."
         },
         {
           "title": "Faded heirloom tintype",
-          "body": "Wash low, image detail medium, grain high, outlines off. Heavy paper texture and restrained pigment make a new photo feel like something kept in a family album for decades. Pair it with a warm-toned frame for anniversary or memorial gifts."
+          "body": "Heavy paper texture with restrained pigment — wash low, image detail medium, grain high, outlines off — makes a new photo feel like something kept in a family album for decades. Pair it with a warm-toned frame for anniversary or memorial gifts."
         },
         {
           "title": "Bold greeting-card graphic",
-          "body": "Wash high, image detail medium, grain low, outlines on. Strong color blocks and crisp outlines survive being reduced to a 5×7 card or a phone wallpaper. Try it on doorways, markets and brightly painted buildings."
+          "body": "Strong color blocks and crisp outlines — wash high, image detail medium, grain low, outlines on — survive being reduced to a 5×7 card or a phone wallpaper. Try it on doorways, markets and brightly painted buildings."
         }
       ]
     },
