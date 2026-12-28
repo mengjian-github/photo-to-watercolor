@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
+import { siteConfig } from "@/lib/site-config";
 
 /* The owner's connected analytics, injected on the production build only.
-   GA4 runs with client_storage 'none' and Clarity with storage consent denied,
-   so the cookie policy's "no non-essential cookies" stays true. Scripts are
-   appended as real elements (no inline HTML), once per page load. */
+   Scripts are appended as real elements; every vendor bootstrap runs as
+   ordinary code in this effect — never as inline script text. Once per page
+   load, guarded by window.__shipsiteAnalytics. */
 export type AnalyticsTags = {
   ga4?: string;
   gtm?: string;
   clarity?: string;
-  plausibleDomain?: string;
-  plausibleScript?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string } | null;
 };
 
 declare global {
@@ -23,46 +24,57 @@ declare global {
   }
 }
 
-export function Analytics({ tags }: { tags: AnalyticsTags | null }) {
+export function Analytics() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || !tags || window.__shipsiteAnalytics) return;
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" || window.__shipsiteAnalytics) return;
+    const tags = siteConfig.analyticsTags;
+    if (!tags || (!tags.ga4 && !tags.gtm && !tags.clarity && !tags.cloudflare && !tags.plausible?.domain)) return;
     window.__shipsiteAnalytics = true;
-    const load = (src: string, attrs: Record<string, string> = {}) => {
+    const load = (src: string, attrs: Record<string, string> = {}, defer = false) => {
       const script = document.createElement("script");
-      script.async = true;
       script.src = src;
+      script.async = !defer;
+      script.defer = defer;
       for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value);
       document.head.appendChild(script);
     };
-    const inline = (code: string) => {
-      const script = document.createElement("script");
-      script.textContent = code;
-      document.head.appendChild(script);
-    };
     if (tags.ga4) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(...args: unknown[]) {
+        window.dataLayer!.push(args);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", tags.ga4);
       load(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`);
-      inline(
-        `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tags.ga4}',{client_storage:'none',anonymize_ip:true});`,
-      );
     }
     if (tags.gtm) {
-      inline(
-        `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${tags.gtm}');`,
-      );
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      load(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`);
     }
     if (tags.clarity) {
-      inline(
-        `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${tags.clarity}");`,
-      );
-      window.clarity?.("consent", { ad_Storage: "denied", analytics_Storage: "denied" });
+      window.clarity =
+        window.clarity ||
+        function (...args: unknown[]) {
+          (window.clarity!.q = window.clarity!.q || []).push(args);
+        };
+      load(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
     }
-    if (tags.plausibleDomain) {
-      const script = document.createElement("script");
-      script.defer = true;
-      script.setAttribute("data-domain", tags.plausibleDomain);
-      script.src = tags.plausibleScript || "https://plausible.io/js/script.js";
-      document.head.appendChild(script);
+    if (tags.cloudflare) {
+      load("https://static.cloudflareinsights.com/beacon.min.js", {
+        "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }),
+      });
     }
-  }, [tags]);
+    if (tags.plausible?.domain && tags.plausible.src) {
+      try {
+        const src = new URL(tags.plausible.src);
+        if (src.protocol === "https:") {
+          load(src.toString(), { "data-domain": tags.plausible.domain }, true);
+        }
+      } catch {
+        // An unparseable or non-https Plausible URL is skipped.
+      }
+    }
+  }, []);
   return null;
 }

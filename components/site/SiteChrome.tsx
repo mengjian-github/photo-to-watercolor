@@ -30,7 +30,7 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
       menuLabel={ui.menu}
       actions={<AccountArea planName={(id) => (id === "studio" ? "Studio" : "Free")} />}
     />
-    <Analytics tags={config.analyticsTags ?? null} />
+    <Analytics />
     <CtaTracker />
   </>;
 }
