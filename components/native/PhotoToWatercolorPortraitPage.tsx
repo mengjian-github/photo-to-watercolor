@@ -1,4 +1,4 @@
-import { Faq, HeroTool, Section } from "@/components/Layout";
+import { Closing, Faq, HeroTool, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-copy";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -44,9 +44,17 @@ export function PhotoToWatercolorPortraitPage({ content, config }: NativeRoutePr
         ))}
 
         {content.faq?.length ? (
-          <Section id="faq" title={content.faqTitle || ui.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
-          </Section>
+          <>
+            <Section id="faq" title={content.faqTitle || ui.faqTitle}>
+              <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+            </Section>
+            <Closing
+              id="closing"
+              title={ui.closingTitle}
+              line={ui.closingLine}
+              action={<a className="ss-button ss-primary" href="#portrait-hero">{ui.choosePhoto}</a>}
+            />
+          </>
         ) : null}
       </main>
       <SiteFooter config={config} />
