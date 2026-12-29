@@ -169,7 +169,10 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <a className="ss-text-link" href="/pricing/">{ui.studioPricing}</a>
             ) : null}
             {section.id === "settings-guide" ? (
-              <a className="ss-text-link" href="/guide/">{ui.guideLink}</a>
+              <>
+                <a className="ss-text-link" href="/guide/">{ui.guideLink}</a>
+                <a className="ss-text-link" href="/guide/">watercolor painting tips for photographers</a>
+              </>
             ) : null}
           </Section>
           );
