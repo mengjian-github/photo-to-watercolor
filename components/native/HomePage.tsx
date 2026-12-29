@@ -5,6 +5,36 @@ import { WatercolorTool } from "./WatercolorTool";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-copy";
 import { ExampleSample } from "./ExampleSample";
+import { imageDerivatives } from "@/lib/images";
+
+function DerivedPicture({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const derived = imageDerivatives(src);
+  if (!derived) {
+    return <img src={src} alt={alt} loading="lazy" />;
+  }
+  return (
+    <picture>
+      {derived.sources.map((source) => (
+        <source key={source.type} type={source.type} srcSet={source.srcSet} />
+      ))}
+      <img
+        src={src}
+        alt={alt}
+        width={derived.width}
+        height={derived.height}
+        loading="lazy"
+      />
+    </picture>
+  );
+}
 
 function SectionVisual({ id }: { id: string }) {
   if (id === "scene-adjustments") {
@@ -36,7 +66,7 @@ function SectionVisual({ id }: { id: string }) {
     return (
       <div className="wc-example">
         <figure>
-          <img src="/images/ridge.png" alt="A white house stands clear of two overlapping blue ridges in a framing study." loading="lazy" />
+          <DerivedPicture src="/images/ridge.png" alt="A white house stands clear of two overlapping blue ridges in a framing study." />
           <figcaption>A framing study: the white house stands clear of the overlapping ridges.</figcaption>
         </figure>
       </div>
