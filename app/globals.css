@@ -448,10 +448,21 @@ main > .ss-hero + .ss-section { padding-top: 0; }
 .wc-example-demo img.wc-example-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .wc-example-result { margin: 8px 0 0; color: var(--text); }
 
-/* Reading pages (/privacy/, /terms/): the policy text as one scannable list. */
-.terms-list { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 16px; }
+/* Reading pages (/privacy/, /terms/): the policy text as one scannable list.
+   Each item is a bold label on its own line with its sentence beneath, and
+   the items are spaced as separate blocks, so the eye finds the label first
+   (the policy words themselves are unchanged). */
+.terms-list { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 24px; }
 .terms-list > li { margin: 0; padding-left: 20px; position: relative; max-width: 80ch; }
+.terms-list > li > strong { display: block; margin-bottom: 4px; }
 .terms-list > li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, currentColor); }
+
+/* Photo-to-pen-and-wash page: a group of three long items is stacked at the
+   page's reading measure (three card columns left about 30 characters a line,
+   the eye jumping back every few words). */
+.pw-items { display: grid; gap: var(--ss-group); max-inline-size: 62ch; }
+.pw-items > article { display: grid; gap: var(--space-2xs); min-inline-size: 0; }
+.pw-items > article > * { margin-block: 0; }
 
 /* Photo-to-painting page: a code-drawn tone scale for the painters'
    vocabulary section, and the print-size table the checklist refers to. */

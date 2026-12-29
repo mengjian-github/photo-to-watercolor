@@ -39,14 +39,28 @@ export function PhotoToPenAndWashPage({ content, config }: NativeRouteProps) {
             lead={section.body ? renderCopy(section.body) : undefined}
           >
             {section.items ? (
-              <Cards>
-                {section.items.map((item) => (
-                  <article key={item.title} className="ss-card">
-                    <h3>{item.title}</h3>
-                    <p>{renderCopy(item.body)}</p>
-                  </article>
-                ))}
-              </Cards>
+              // Three cards side by side leave about 30 characters a line for
+              // these long items. A group of three reads as stacked items
+              // instead, at the page's 80ch measure; other counts stay cards.
+              section.items.length === 3 ? (
+                <div className="pw-items">
+                  {section.items.map((item) => (
+                    <article key={item.title}>
+                      <h3>{item.title}</h3>
+                      <p>{renderCopy(item.body)}</p>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <Cards>
+                  {section.items.map((item) => (
+                    <article key={item.title} className="ss-card">
+                      <h3>{item.title}</h3>
+                      <p>{renderCopy(item.body)}</p>
+                    </article>
+                  ))}
+                </Cards>
+              )
             ) : null}
           </Section>
         ))}
