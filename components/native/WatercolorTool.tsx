@@ -45,7 +45,9 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
   const stringsRef = useRef(strings);
   const photoRef = useRef(photo);
   const previewSrcRef = useRef<ImageData | null>(null);
+  const [drawn, setDrawn] = useState<Settings | null>(null);
   const previewDrawnRef = useRef(false);
+  const requestRef = useRef(0);
   const fullRef = useRef<{ source: CanvasImageSource; width: number; height: number } | null>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
   const originalCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -65,6 +67,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
   templateIdRef.current = templateId;
 
   const fail = useCallback((code: string, message: string) => {
+    jobRef.current = null;
     setError(message);
     setErrorCode(code);
     setPhase(previewDrawnRef.current ? "ready" : "empty");
@@ -82,13 +85,15 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
     worker.postMessage({ data: copy.buffer, width: src.width, height: src.height, settings: job.settings, id: job.id }, [copy.buffer]);
   }, []);
 
-  const finishExport = useCallback((image: ImageData) => {
+  const finishExport = useCallback((image: ImageData, job: Job) => {
     const canvas = downloadCanvasRef.current;
     if (!canvas) return;
     canvas.width = image.width;
     canvas.height = image.height;
     canvas.getContext("2d")?.putImageData(image, 0, 0);
     canvas.toBlob((blob) => {
+      if (jobRef.current !== job) return;
+      jobRef.current = null;
       if (!blob) {
         fail("provider_error", stringsRef.current.wcFail);
         return;
@@ -130,29 +135,34 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
             canvas.height = msg.image.height;
             canvas.getContext("2d")?.putImageData(msg.image, 0, 0);
             previewDrawnRef.current = true;
+            setDrawn(job.settings);
           }
+          jobRef.current = null;
           setPhase("ready");
-          if (!same(settingsRef.current, job.settings)) startPreview();
         } else {
-          finishExport(msg.image);
+          finishExport(msg.image, job);
         }
       }
     };
     worker.onerror = () => fail("provider_error", stringsRef.current.wcFail);
-    return () => worker.terminate();
+    return () => {
+      requestRef.current++;
+      jobRef.current = null;
+      worker.terminate();
+    };
   }, [fail, finishExport, startPreview]);
 
   /* Repaint a moment after the visitor stops moving a control. */
   useEffect(() => {
     settingsRef.current = settings;
-    if (!photo || phase === "exporting") return;
-    window.clearTimeout(repaintTimer.current);
-    repaintTimer.current = window.setTimeout(() => {
-      if (jobRef.current?.kind !== "export") startPreview();
-    }, 180);
+    if (!photo) return;
+    // Cancel both pending PNG encoding and the old preview when a control changes.
+    jobRef.current = null;
+    setPhase("painting");
+    setProgress(0);
+    repaintTimer.current = window.setTimeout(startPreview, 180);
     return () => window.clearTimeout(repaintTimer.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [settings, photo]);
+  }, [settings, photo, startPreview]);
 
   /* The original side of the comparison, drawn once the photo is in. */
   useEffect(() => {
@@ -164,9 +174,25 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
     canvas.getContext("2d")?.putImageData(src, 0, 0);
   }, [photo, compare]);
 
-  const loadFile = useCallback(async (file: File) => {
+  const beginOpen = useCallback(() => {
+    window.clearTimeout(repaintTimer.current);
+    jobRef.current = null;
+    previewDrawnRef.current = false;
+    previewSrcRef.current = null;
+    const src = fullRef.current?.source;
+    if (typeof ImageBitmap !== "undefined" && src instanceof ImageBitmap) src.close();
+    fullRef.current = null;
+    setPhoto(null);
+    setDrawn(null);
+    setPhase("opening");
+    setProgress(0);
     setError(null);
     setErrorCode(undefined);
+    return ++requestRef.current;
+  }, []);
+
+  const loadFile = useCallback(async (file: File, ticket: number) => {
+    if (requestRef.current !== ticket) return;
     const name = file.name.toLowerCase();
     const type = file.type || (name.endsWith(".png") ? "image/png" : name.endsWith(".webp") ? "image/webp" : "image/jpeg");
     if (!ACCEPT.includes(type)) {
@@ -177,26 +203,27 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
       fail("too_large", stringsRef.current.wcLarge);
       return;
     }
-    previewDrawnRef.current = false;
-    setPhase("opening");
-    setProgress(0);
     try {
       let source: CanvasImageSource;
       let width = 0;
       let height = 0;
       if (typeof createImageBitmap === "function") {
         const bitmap = await createImageBitmap(file);
+        if (ticket !== requestRef.current) { bitmap.close(); return; }
         source = bitmap;
         width = bitmap.width;
         height = bitmap.height;
       } else {
         const url = URL.createObjectURL(file);
         const img = new Image();
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
-          img.onerror = reject;
-          img.src = url;
-        });
+        try {
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = url;
+          });
+        } finally { URL.revokeObjectURL(url); }
+        if (ticket !== requestRef.current) return;
         source = img;
         width = img.naturalWidth;
         height = img.naturalHeight;
@@ -227,34 +254,37 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
       setSplit(50);
       setPhoto({ name: file.name, width, height });
     } catch {
-      fail("decode_error", stringsRef.current.wcFail);
+      if (ticket === requestRef.current) fail("decode_error", stringsRef.current.wcFail);
     }
   }, [fail]);
 
   const takeFiles = useCallback((files: FileList | null) => {
     if (!files || !files.length) return;
+    const ticket = beginOpen();
     if (files.length > 1) {
       fail("multiple_files", stringsRef.current.wcOne);
       return;
     }
-    void loadFile(files[0]);
-  }, [fail, loadFile]);
+    void loadFile(files[0], ticket);
+  }, [beginOpen, fail, loadFile]);
 
   const loadSample = useCallback(async () => {
+    const ticket = beginOpen();
     try {
       const response = await fetch("/sample-lake.jpg");
       if (!response.ok) throw new Error("sample");
       const blob = await response.blob();
-      await loadFile(new File([blob], "lake-cottage.jpg", { type: "image/jpeg" }));
+      await loadFile(new File([blob], "lake-cottage.jpg", { type: "image/jpeg" }), ticket);
     } catch {
-      fail("provider_error", stringsRef.current.wcFail);
+      if (ticket === requestRef.current) fail("provider_error", stringsRef.current.wcFail);
     }
-  }, [fail, loadFile]);
+  }, [beginOpen, fail, loadFile]);
 
+  const canExport = phase === "ready" && !!drawn && same(drawn, settings);
   const startExport = useCallback(() => {
     const full = fullRef.current;
     const worker = workerRef.current;
-    if (!full || !worker || phase === "exporting" || phase === "opening") return;
+    if (!full || !worker || !canExport || jobRef.current) return;
     const canvas = document.createElement("canvas");
     canvas.width = full.width;
     canvas.height = full.height;
@@ -277,7 +307,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
     setPhase("exporting");
     setProgress(5);
     worker.postMessage({ data: data.data.buffer, width: full.width, height: full.height, settings: job.settings, id: job.id }, [data.data.buffer]);
-  }, [fail, phase]);
+  }, [fail, canExport]);
 
   const pushHistory = useCallback((snapshot: Settings) => {
     historyRef.current.push(snapshot);
@@ -343,7 +373,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
 
   const busy = phase === "opening" || phase === "painting" || phase === "exporting";
   const stageLabel = phase === "opening" ? strings.wcOpening : phase === "exporting" ? strings.wcExport : progress < 90 ? strings.wcPaint : strings.wcPaper;
-  const frameState = error && !photo ? "error" : !photo ? "idle" : phase === "ready" ? "success" : "working";
+  const frameState = error && !canExport ? "error" : busy ? "working" : canExport ? "success" : "idle";
   const inkLabel = settings.ink === "on" ? strings.inkOn : strings.inkOff;
 
   const progressBlock = busy ? (
@@ -406,6 +436,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
             </Dropzone>
           </div>
           {errorLine}
+          {progressBlock}
           <div className="ss-action wc-start">
             <button
               type="button"
@@ -481,7 +512,7 @@ export function WatercolorTool({ strings, chooseLabel, sampleLabel, templates, t
       {photo ? (
         <>
           <div className="wc-actions">
-            <PrimaryAction data-action="export" data-tool-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={phase === "exporting"} aria-busy={phase === "exporting"}>
+            <PrimaryAction data-action="export" data-tool-action="export" data-jtbd-action="export-png" data-shipsite-export onClick={startExport} disabled={!canExport} aria-busy={busy}>
               {strings.wcExport}
             </PrimaryAction>
             <div className="wc-quiet">

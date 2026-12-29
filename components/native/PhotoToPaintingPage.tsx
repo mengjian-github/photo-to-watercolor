@@ -99,6 +99,14 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                 ))}
               </div>
             ) : null}
+            {section.id === "painters-vocabulary" ? (
+              <figure className="ss-full wc-figure">
+                <div className="wc-graded-scale" aria-hidden="true" />
+                <figcaption>
+                  From dark to pale: a graded wash travels through one continuous range of tone, a glaze thins that tone into a transparent layer, and scumbling breaks it into dry, dragged strokes.
+                </figcaption>
+              </figure>
+            ) : null}
             {section.steps ? (
               <ol className="ss-points ss-full">
                 {section.steps.map((step) => (
@@ -126,6 +134,18 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                 </li>
               ))}
             </ol>
+            <table className="ss-full wc-print-sizes">
+              <caption>What a full-resolution export prints, at 300 DPI</caption>
+              <thead>
+                <tr><th scope="col">Print</th><th scope="col">Size</th><th scope="col">Pixels needed</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Postcard</td><td>4 × 6 in</td><td>1200 × 1800 px</td></tr>
+                <tr><td>A4 sheet</td><td>8.3 × 11.7 in</td><td>2480 × 3508 px</td></tr>
+                <tr><td>A3 sheet</td><td>11.7 × 16.5 in</td><td>3508 × 4961 px</td></tr>
+                <tr><td>Phone photo, long edge</td><td>—</td><td>about 4000 px</td></tr>
+              </tbody>
+            </table>
             {beforePrinting.sources?.length ? (
               <div className="ss-flow ss-full">
                 <h3>References (external sources)</h3>
@@ -178,26 +198,6 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
           </Section>
         ) : null}
 
-        {content.faq?.length ? (
-          <Section id="faq" title={content.faqTitle || ui.faqTitle}>
-            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
-          </Section>
-        ) : null}
-
-        {faqExtra.length ? (
-          <Section id="faq-extra" title={content.faqExtra?.title}>
-            <Faq items={content.faqExtra?.items.map((entry) => ({ question: entry.q, answer: entry.a })) ?? []} />
-          </Section>
-        ) : null}
-
-        {content.backToEditor ? (
-          <Section id={content.backToEditor.id ?? "back-to-the-editor"} title={content.backToEditor.title} lead={renderCopy(content.backToEditor.body)} band>
-            <p className="ss-full">
-              <a className="ss-text-link" href="#editor">{ui.backToEditor}</a>
-            </p>
-          </Section>
-        ) : null}
-
         {last && last.id !== content.backToEditor?.id ? (
           <Section id={last.id} title={last.title} lead={last.body} band>
             <p className="ss-full">
@@ -223,6 +223,26 @@ export function PhotoToPaintingPage({ content, config }: NativeRouteProps) {
                 pen and wash
               </a>{" "}
               page starts this same editor at the pen-and-wash preset.
+            </p>
+          </Section>
+        ) : null}
+
+        {content.faq?.length ? (
+          <Section id="faq" title={content.faqTitle || ui.faqTitle}>
+            <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+          </Section>
+        ) : null}
+
+        {faqExtra.length ? (
+          <Section id="faq-extra" title={content.faqExtra?.title}>
+            <Faq items={content.faqExtra?.items.map((entry) => ({ question: entry.q, answer: entry.a })) ?? []} />
+          </Section>
+        ) : null}
+
+        {content.backToEditor ? (
+          <Section id={content.backToEditor.id ?? "back-to-the-editor"} title={content.backToEditor.title} lead={renderCopy(content.backToEditor.body)} band>
+            <p className="ss-full">
+              <a className="ss-text-link" href="#editor">{ui.backToEditor}</a>
             </p>
           </Section>
         ) : null}
