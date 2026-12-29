@@ -129,7 +129,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 <div className="wc-example-head ss-full">
                   <h3>{ui.exampleTitle}</h3>
                 </div>
-                <ExampleSample label={ui.exampleChoose} result={ui.exampleResult} />
+                <ExampleSample label={ui.exampleChoose} result={ui.exampleResult} sourceAlt={ui.examplePaintedAlt} />
                 <div className="wc-example-pair ss-full">
                   <figure>
                     <img src="/example-before.jpg" alt={ui.exampleOriginalAlt} width="900" height="563" loading="lazy" />

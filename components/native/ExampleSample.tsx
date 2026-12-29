@@ -12,9 +12,12 @@ import { formatMessage } from "@/lib/ui-strings";
 export function ExampleSample({
   label,
   result,
+  sourceAlt,
 }: {
   label: string;
   result: string;
+  /** Text alternative for the sample painting this control reads. */
+  sourceAlt: string;
 }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,7 +47,7 @@ export function ExampleSample({
           {label}
         </button>
       </p>
-      <img ref={imgRef} src="/example-after.jpg" alt="" aria-hidden="true" className="wc-example-source" loading="lazy" />
+      <img ref={imgRef} src="/example-after.jpg" alt={sourceAlt} className="wc-example-source" loading="lazy" />
       <canvas
         ref={canvasRef}
         className="wc-example-canvas"
