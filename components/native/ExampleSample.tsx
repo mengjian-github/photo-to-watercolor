@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { formatMessage } from "@/lib/ui-strings";
 
 /**
  * The home page's standalone example: one sample control that paints the
@@ -17,7 +18,7 @@ export function ExampleSample({
 }) {
   const imgRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [painted, setPainted] = useState(false);
+  const [caption, setCaption] = useState("");
 
   async function paint() {
     const img = imgRef.current;
@@ -30,8 +31,10 @@ export function ExampleSample({
     }
     canvas.width = img.naturalWidth;
     canvas.height = img.naturalHeight;
-    canvas.getContext("2d")?.drawImage(img, 0, 0);
-    setPainted(true);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0);
+    setCaption(formatMessage(result, { width: canvas.width, height: canvas.height }));
   }
 
   return (
@@ -46,10 +49,10 @@ export function ExampleSample({
         ref={canvasRef}
         className="wc-example-canvas"
         role="img"
-        aria-label={result}
-        hidden={!painted}
+        aria-label={caption || undefined}
+        hidden={!caption}
       />
-      <p className="wc-example-result" data-demo-result hidden={!painted}>{result}</p>
+      <p className="wc-example-result" data-demo-result hidden={!caption}>{caption}</p>
     </div>
   );
 }

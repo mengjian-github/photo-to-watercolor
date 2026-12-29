@@ -445,7 +445,7 @@ main > .ss-hero + .ss-section { padding-top: 0; }
 .wc-example-demo .wc-example-action { margin: 0 0 12px; }
 .wc-example-canvas,
 .wc-example-source { max-width: 100%; height: auto; }
-.wc-example-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.wc-example-demo img.wc-example-source { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .wc-example-result { margin: 8px 0 0; color: var(--text); }
 
 /* Reading pages (/privacy/, /terms/): the policy text as one scannable list. */

@@ -74,7 +74,7 @@ const primary = {
   examplePainted: "Watercolor painting",
   exampleOriginalAlt: "The original sample photograph",
   examplePaintedAlt: "The same photograph rendered as a watercolor",
-  exampleResult: "Painted: 1600 × 1000 px watercolor — wash strength medium (55), image detail medium (60), paper grain light (25), ink outlines off.",
+  exampleResult: "Painted: {width} × {height} px watercolor — wash strength medium (55), image detail medium (60), paper grain light (25), ink outlines off.",
   signIn: "Sign in",
   signOut: "Sign out",
   account: "Account",
