@@ -58,7 +58,7 @@
         },
         {
           "title": "Study B, a small card",
-          "body": "Open the file you saved in Study A rather than the original, so you only move two sliders. Turn Wash toward the soft end of its range and Detail toward the sharp end, and leave Paper texture where Study A had it. Compare the roof and the edge of the shore. Try Ink outlines on and off. Look at the trees as well as the building. If the trees pull your eye away from the roof, leave ink off for this study. Save a second PNG."
+          "body": "Keep the lake sample open after saving Study A. Set Wash to 45 and Detail to 70. Leave Paper texture at 15 and Ink outlines off. Compare the roof and the edge of the shore. Try the outlines both ways, then export a second PNG with the setting you prefer. If you already opened the first PNG in the editor, load the lake sample again. Opening a file resets these controls to 55, 60, 25 and off. Reapply the Study B values to the original sample so you compare two treatments of the same photograph."
         },
         {
           "title": "Decide at the intended size",
