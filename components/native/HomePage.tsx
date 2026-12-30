@@ -11,14 +11,18 @@ function DerivedPicture({
   src,
   alt,
   className,
+  width,
+  height,
 }: {
   src: string;
   alt: string;
   className?: string;
+  width: number;
+  height: number;
 }) {
   const derived = imageDerivatives(src);
   if (!derived) {
-    return <img src={src} alt={alt} loading="lazy" />;
+    return <img src={src} alt={alt} className={className} width={width} height={height} loading="lazy" decoding="async" fetchPriority="low" />;
   }
   return (
     <picture>
@@ -28,9 +32,12 @@ function DerivedPicture({
       <img
         src={src}
         alt={alt}
+        className={className}
         width={derived.width}
         height={derived.height}
         loading="lazy"
+        decoding="async"
+        fetchPriority="low"
       />
     </picture>
   );
@@ -66,7 +73,7 @@ function SectionVisual({ id }: { id: string }) {
     return (
       <div className="wc-example">
         <figure>
-          <DerivedPicture src="/images/ridge.png" alt="A white house stands clear of two overlapping blue ridges in a framing study." />
+          <DerivedPicture src="/images/ridge.png" alt="A white house stands clear of two overlapping blue ridges in a framing study." width={900} height={600} />
           <figcaption>A framing study: the white house stands clear of the overlapping ridges.</figcaption>
         </figure>
       </div>
@@ -132,11 +139,11 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 <ExampleSample label={ui.exampleChoose} result={ui.exampleResult} sourceAlt={ui.examplePaintedAlt} />
                 <div className="wc-example-pair ss-full">
                   <figure>
-                    <img src="/example-before.jpg" alt={ui.exampleOriginalAlt} width="900" height="563" loading="lazy" />
+                    <img src="/example-before.jpg" alt={ui.exampleOriginalAlt} width="900" height="563" loading="lazy" decoding="async" fetchPriority="low" />
                     <figcaption>{ui.exampleOriginal}</figcaption>
                   </figure>
                   <figure>
-                    <img src="/example-after.jpg" alt={ui.examplePaintedAlt} width="900" height="563" loading="lazy" />
+                    <img src="/example-after.jpg" alt={ui.examplePaintedAlt} width="900" height="563" loading="lazy" decoding="async" fetchPriority="low" />
                     <figcaption>{ui.examplePainted}</figcaption>
                   </figure>
                 </div>

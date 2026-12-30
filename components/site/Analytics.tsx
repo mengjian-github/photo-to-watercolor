@@ -30,13 +30,14 @@ export function Analytics() {
     const tags = siteConfig.analyticsTags;
     if (!tags || (!tags.ga4 && !tags.gtm && !tags.clarity && !tags.cloudflare && !tags.plausible?.domain)) return;
     window.__shipsiteAnalytics = true;
+    const pendingScripts: HTMLScriptElement[] = [];
     const load = (src: string, attrs: Record<string, string> = {}, defer = false) => {
       const script = document.createElement("script");
       script.src = src;
       script.async = !defer;
       script.defer = defer;
       for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value);
-      document.head.appendChild(script);
+      pendingScripts.push(script);
     };
     if (tags.ga4) {
       window.dataLayer = window.dataLayer || [];
@@ -75,6 +76,37 @@ export function Analytics() {
         // An unparseable or non-https Plausible URL is skipped.
       }
     }
+    // Queue measurement immediately, but keep third-party requests out of the
+    // critical rendering path. The first interaction also flushes the queue.
+    let flushed = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof globalThis.setTimeout> | undefined;
+    const onInteraction = () => flush();
+    const removeInteractionListeners = () => {
+      window.removeEventListener("pointerdown", onInteraction);
+      window.removeEventListener("keydown", onInteraction);
+      window.removeEventListener("touchstart", onInteraction);
+    };
+    const flush = () => {
+      if (flushed) return;
+      flushed = true;
+      removeInteractionListeners();
+      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
+      for (const script of pendingScripts) document.head.appendChild(script);
+    };
+    if (pendingScripts.length) {
+      window.addEventListener("pointerdown", onInteraction, { once: true, passive: true });
+      window.addEventListener("keydown", onInteraction, { once: true });
+      window.addEventListener("touchstart", onInteraction, { once: true, passive: true });
+      if ("requestIdleCallback" in window) idleId = window.requestIdleCallback(flush, { timeout: 2500 });
+      else timeoutId = globalThis.setTimeout(flush, 1500);
+    }
+    return () => {
+      removeInteractionListeners();
+      if (idleId !== undefined && "cancelIdleCallback" in window) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
+    };
   }, []);
   return null;
 }

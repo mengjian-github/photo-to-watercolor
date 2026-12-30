@@ -10,6 +10,7 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+import { DeferredFontLinks } from "./site/DeferredFontLinks";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;
@@ -415,13 +416,16 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* W6-2: preload the font stylesheets so discovery does not wait for
-            HTML parse order — the single cheapest FOUT/CLS cut available
-            without self-hosting. display=swap already rides in each URL. */}
-        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
-        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        {isHome && fontLinks.length ? (
+          <DeferredFontLinks hrefs={fontLinks} />
+        ) : (
+          <>
+            {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
+            {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
+            {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
+            {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+          </>
+        )}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

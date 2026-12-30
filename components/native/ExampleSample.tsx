@@ -47,7 +47,7 @@ export function ExampleSample({
           {label}
         </button>
       </p>
-      <img ref={imgRef} src="/example-after.jpg" alt={sourceAlt} className="wc-example-source" loading="lazy" />
+      <img ref={imgRef} src="/example-after.jpg" alt={sourceAlt} className="wc-example-source" width="900" height="563" loading="lazy" decoding="async" fetchPriority="low" />
       <canvas
         ref={canvasRef}
         className="wc-example-canvas"
