@@ -2,7 +2,7 @@
   "title": "Photo to Watercolor — Free Online Editor",
   "description": "Photo to Watercolor is a free editor for turning a local photo into a watercolor and saving a watermark-free PNG at its original pixel size.",
   "h1": "Photo to Watercolor",
-  "heroText": "Photo to Watercolor turns one picture at a time into a watercolor on your device. The single-photo editor is free and needs no sign-in.",
+  "heroText": "Turn a photo into a watercolor in your browser. Try the lake cottage or choose your own JPEG, PNG or WebP. Compare the original with the painting and save a full-size PNG. One photo is free without an account.",
   "ctas": [
     {
       "label": "Choose a photo",
@@ -18,73 +18,73 @@
   "sections": [
     {
       "id": "workflow",
-      "title": "From photo to painting",
-      "body": "Use a JPEG, PNG or WebP from your device; [browser file documentation](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications) explains how a page can read a file you select (accessed December 17, 2026). If you're deciding between two shots, start with the one whose subject you can recognize at a glance.",
+      "title": "A first pass with the lake cottage",
+      "body": "Open the sample in Photo to Watercolor. Start with the roof, the water and the sky. Each tells you something different about the controls. Keep the roof readable while you soften the ripples, then decide how much paper you want showing in the sky. You can try all three decisions on this file before choosing a picture of your own. For details about choosing local images on a web page, see the [browser file documentation](https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications).",
       "steps": [
         {
-          "title": "Try the sample",
-          "body": "Compare the original scene with its painted version first. Notice where the broad areas of color replace small changes in the photo without blurring the outline of the main subject."
+          "title": "Compare a detail you know",
+          "body": "Press Before / After and find the same point on the roof in both views. Give the picture a second look at the size you expect someone to see it. From across a room the slope of the roof may matter more than the line of each tile. On a postcard a single dark window can be enough to suggest the house."
         },
         {
-          "title": "Set the wash",
-          "body": "A stronger wash groups nearby colors into larger shapes. Begin with the areas that should read as a single passage of paint, such as sky behind a ridge."
+          "title": "Change the water first",
+          "body": "The sample opens with Wash strength at 55, Detail at 60 and Paper texture at 25. Leave Ink outlines off. Move Wash up to about 70 and look at a patch of water. If the ripples start to compete less with the cottage, keep the change. If boat and reflection turn into one block, use Undo and try a smaller step."
         },
         {
-          "title": "Keep what matters",
-          "body": "Adjust image detail for the part people should look at first. Add ink outlines if you want a pen-and-wash look; leave them off if the color boundaries already carry the drawing. For a line-led result, open [pen and wash from photo](/photo-to-pen-and-wash/), which starts this same editor with ink outlines already applied."
+          "title": "Bring back a useful edge",
+          "body": "Nudge Detail upward without moving the other sliders. Look at the outline of the cottage against the trees. Stop when you can pick out the line you were missing. Extra detail can also bring back the small bright flecks you just worked to quiet down. For a version built around linework, try the [pen and wash editor](/photo-to-pen-and-wash/)."
         },
         {
-          "title": "Check before and after",
-          "body": "Compare the same part of the frame in both versions. If the last change took you further from the look you wanted, undo it; reset when you want to start the adjustments over."
+          "title": "Finish in the sky",
+          "body": "Move Paper texture down to zero and compare it with the starting value. This lets you distinguish grain added by Photo to Watercolor from noise already in the file. Restore just enough texture to break up a very even patch of blue. A real sheet of textured paper can add another layer of grain when you print."
         }
       ]
     },
     {
       "id": "scene-adjustments",
       "title": "Recipes by subject",
-      "body": "Judge the watercolor effect by what you want someone to notice first. A soft horizon and a crisp roofline call for different treatments.",
+      "body": "Pick a subject and complete this sentence before reaching for a slider. “If one thing survives the change from photo to watercolor, it should be…” That could be a white window frame, the silhouette of a couple or a line of orange light on the horizon. Use the answer to settle close calls.",
       "items": [
         {
-          "title": "Travel landscapes",
-          "body": "On a misty October walk in the Lake District, a pale hillside can sit almost against the sky. Keep the wash gentle enough that the ridge stays visible without adding a dark border."
+          "title": "A misty hillside",
+          "body": "Two ridges can be different shades of almost the same blue. Start with a Wash setting around 40 and moderate Detail. If you lose the pale gap between the ridges, go back to the photograph and check whether the gap exists there. A slightly later frame with a strip of side light can do more for the painting than a heavy outline."
         },
         {
-          "title": "Houses",
-          "body": "For a portrait of a brick row house, preserve window divisions and the silhouette of the front steps. Let the individual bricks merge so the façade reads as one surface."
+          "title": "A house portrait",
+          "body": "Keep a clear roofline, a readable front door and the spacing of the windows. Start near the Photo to Watercolor defaults, then switch Ink outlines on once. Check both the window frames and the hedge in front. If every leaf gets a dark edge, try a softer wash with the ink off. Crop away a busy road before you bring the picture in."
         },
         {
-          "title": "Bouquets",
-          "body": "In a spring bouquet, a cream peony can disappear where it overlaps white wrapping. Pick a frame with a shadow between the two, then keep enough detail to hold that separation."
+          "title": "A bouquet in white paper",
+          "body": "Choose a frame with a shadow between the wrapping and the flowers. Work from a low Wash setting until the petals overlap convincingly without merging into the wrapper. For pale blooms, a small area of green behind the brightest petal often makes a better boundary than a drawn line. Look again at the gaps between stems before saving."
         },
         {
-          "title": "Wedding stationery",
-          "body": "For a painted venue vignette on a weekend itinerary, check the smallest version you plan to use. Thin porch posts that look clear on a monitor may become hard to read on the card."
+          "title": "A wedding venue on a small card",
+          "body": "Draw a rectangle on paper the size of the space available beside the date. Reduce your view of the design until it fits that rectangle. If the church tower reads but the lacework on the gate does not, give the tower priority. Keep a quiet margin on the side where the type will sit. Add the lettering in the layout application after export."
         }
       ]
     },
     {
       "id": "export-limits",
       "title": "Size the finished print",
-      "body": "Download a watermark-free full-resolution PNG at the original pixel dimensions and aspect ratio. To estimate print size, divide each pixel dimension by the pixels per inch your printer recommends.",
+      "body": "Photo to Watercolor saves a PNG with the picture's original pixel dimensions and aspect ratio. The preview can be smaller than the download. Check the saved file before you commit to a print size, especially if the picture came through a messaging app.",
       "steps": [
         {
-          "title": "Read both dimensions",
-          "body": "The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) defines width and height in pixels (accessed December 17, 2026). At 300 pixels per inch, a 3,600 by 2,400 pixel image covers 12 by 8 inches. For a square print, leave margins or choose which edges to crop."
+          "title": "Start with pixels",
+          "body": "Open the saved PNG in an image viewer and look at its file information. The [PNG specification](https://www.libpng.org/pub/png/spec/1.2/PNG-Chunks.html) calls the two dimensions width and height. For the lake sample these are 1,600 and 1,000 pixels. At 200 pixels per inch the uncropped picture occupies 8 by 5 inches. At 250 pixels per inch the same file covers 6.4 by 4 inches."
         },
         {
-          "title": "Check the finished file",
-          "body": "Open the download itself before placing it in an invitation or sending it to a printer. Check its orientation and inspect the edges of the subject, not just the scaled-down view in the editor."
+          "title": "Match the shape of the frame",
+          "body": "A 6 by 4 inch print is a little narrower than that sample. To fill it at 250 pixels per inch you need 1,500 by 1,000 pixels. That leaves 100 pixels to trim from the long edge. A centered crop takes 50 from each side. Check what happens to the nearest branch or window first. To keep the whole picture, fit it inside the paper and leave a narrow border."
         },
         {
-          "title": "Recover from a large file",
-          "body": "If your browser runs out of memory, close other image-heavy tabs and retry. If it still cannot finish, make a smaller copy of the source rather than replacing the only original you have."
+          "title": "Proof the detail at final size",
+          "body": "Place the PNG at its intended size and print just a strip across a window, a shadow and a patch of sky. Disable any automatic enlargement in the print dialog. Look at the strip in the light where the finished print will hang. Check the paper white next to the lightest cloud and the ink around the window. Make the decision from that strip before printing the whole image."
         }
       ]
     },
     {
       "id": "choose-a-frame",
       "title": "Pick a cleaner frame",
-      "body": "Compare shots from the same outing before committing to one. A small change in viewpoint can make more difference than a stronger filter.",
+      "body": "When two photographs look equally promising, make a quick pair of studies. Use the same Photo to Watercolor settings for both. Keep the crop as similar as possible and judge the simplified shapes. This small comparison tells you whether to keep editing the picture or switch to a better frame.",
       "items": [
         {
           "title": "Separate overlapping shapes",
@@ -107,7 +107,7 @@
     {
       "id": "paper-and-color",
       "title": "Balance paper and color",
-      "body": "Paper grain is easiest to judge in a quiet area such as a pale wall. Look there first before deciding whether the painted surface needs more texture.",
+      "body": "Look in two places before you decide on grain. A pale wall shows how evenly the texture breaks up a flat color. A deep shadow shows whether that same texture makes a shape harder to read. The Photo to Watercolor paper control affects both at once. Judge the weaker of the two areas first.",
       "items": [
         {
           "title": "Treat shadows as shapes",
@@ -124,14 +124,24 @@
       ]
     },
     {
+      "id": "phone-scan",
+      "title": "Start with a scan or phone picture",
+      "body": "A photograph of a family print often records two surfaces. There is the face in the old picture and there is light reflecting off the gloss. Hold the print by a window with the light coming from one side. Turn off the flash and move the camera until the bright patch leaves the face. Keep the phone parallel to the print so that the far side stays as wide as the near side. Save the uncropped capture first.\n\nOn a working copy, straighten the frame and trim the scanner bed or table. A strong black border can become one of the most prominent marks in a watercolor. Zoom in on a single eyelid. If the source shows two edges where the eye moved during capture, retake it. Increasing Detail in Photo to Watercolor will tend to emphasize both edges. For a photograph with a textured surface, start with Paper texture low and make a second version with the setting higher. Decide which one reads more like the person you remember."
+    },
+    {
+      "id": "local-file-check",
+      "title": "When a picture will not open",
+      "body": "Check the actual file type in the photo app. A phone can show a picture normally even when it is saved as HEIC. Use the app's export or save-a-copy command to produce a JPEG or PNG, then choose that copy. Changing the letters after the dot in a filename leaves the picture data in the old format. A WebP file is another option if your browser can decode it.\n\nThe single-image Photo to Watercolor editor checks two limits independently, 48 MiB of file data and 64 million decoded pixels. Multiply width by height to check the second one. A 10,000 by 7,000 pixel scan exceeds it even if the JPEG takes only a few megabytes on disk. Make a smaller working copy for that scan. On a phone, start smaller still if the tab closes during export. The browser needs room for the original, its working pixels and the finished painting at the same time.\n\nIf the bundled lake scene opens and your own image fails, test a small copy of that image next. If both fail, reload the page and try the built-in sample before reopening anything private. Keep the original on your device. A description of the browser, file type and image dimensions is a useful first report if you need help."
+    },
+    {
       "id": "settings-guide",
       "title": "Adjusting the look",
-      "body": "Scene adjustments, framing, paper and export limits are explained step by step in the settings guide."
+      "body": "For a closer look at individual controls, open the settings guide. To compare a soft wash with an architectural study using the same source, see [photo to painting](/photo-to-painting/). Both approaches work with one original. Keep a short note of the three slider values and whether Ink outlines was on so you can rebuild a look in Photo to Watercolor later."
     },
     {
       "id": "studio",
       "title": "Keep a set consistent",
-      "body": "Once you've settled on a look, Studio applies those settings across a batch on your device. Studio costs $5 a month and covers 500 images per billing month, with up to 20 images per job. Studio can be bought from the pricing page; the free editor on this page stays free and needs no account.",
+      "body": "For a matching set of cards, finish one picture in the free Photo to Watercolor editor first. Studio is the separate batch option at $5 a month for up to 500 images per billing month and up to 20 images per job. Check the pricing page for availability. The single-photo workflow above works without signing in.",
       "items": [
         {
           "title": "Preview one representative photo",
@@ -146,7 +156,7 @@
     {
       "id": "back-to-editor",
       "title": "Turn your photo into watercolor",
-      "body": "[Back to the watercolor editor](/#editor)."
+      "body": "[Back to the watercolor editor](/#editor) to try the settings on your own picture."
     }
   ],
   "faq": [
