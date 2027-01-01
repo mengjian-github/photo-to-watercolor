@@ -14,7 +14,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
       {section.id === "plans" ? <div data-shipsite-paywall data-shipsite-offer="studio" data-shipsite-moment="page"><Plans>{section.items?.map(item => {
         const studio = item.title === "Studio";
         const sentences = item.body.split(/(?<=\.)\s+/);
-        return <PlanCard key={item.title} name={item.title} price={studio ? "$5" : "$0"} period={studio ? ui.perMonth : undefined} terms={sentences.slice(1).join(" ")} featured={!studio} action={!studio ? <a className="ss-secondary" href="/#top">{ui.openFreeEditor}</a> : <CheckoutLink className="ss-primary" href="/api/pay/checkout?plan=studio" product="studio" label={ui.getStudio} closedLabel={ui.comingSoon} />} />;
+        return <PlanCard key={item.title} name={item.title} price={studio ? "$5" : "$0"} period={studio ? ui.perMonth : undefined} terms={sentences.slice(1).join(" ")} featured={!studio} action={!studio ? <a className="ss-secondary" href="/#top">{ui.openFreeEditor}</a> : <span data-shipsite-cta="" data-shipsite-moment="page" data-shipsite-offer="studio" data-shipsite-variant="default"><CheckoutLink className="ss-primary" href="/api/pay/checkout?plan=studio" product="studio" label={ui.getStudio} closedLabel={ui.comingSoon} /></span>} />;
       })}</Plans><p className="ss-plan-note"><a href="/api/pay/portal" data-shipsite-billing-portal="true">{ui.manageStudio}</a></p></div> : null}
       {section.id === "sample" ? (
         <div className="wc-example">
