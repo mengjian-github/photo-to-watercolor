@@ -1,0 +1,80 @@
+{
+  "title": "AI 80s Retro Photo Generator — Retro Photo Filter Online",
+  "description": "Turn an 80s retro photo from any picture with a faded film look: this free retro photo generator runs in your browser, adds grain and warm highlights, and exports a full-resolution PNG.",
+  "h1": "AI 80s Retro Photo Generator",
+  "heroText": "Make an 80s retro photo from your own picture right in the browser. The retro photo generator below applies a faded film palette, film grain and warm neon-toned highlights in real time — no upload, no account, and a watermark-free full-resolution PNG export.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-editor",
+      "title": "How this retro photo generator works",
+      "body": "This page runs the same in-browser painting engine as the rest of the site, preloaded with an 80s retro film preset: a faded, slightly lifted-black color palette, visible film grain, warm highlights and a soft neon glow in the bright areas. Choose a JPEG, PNG or WebP from this device, or try the sample, and the retro look is applied instantly on your screen.\n\nTo be honest about the name: despite the \"AI\" in the page title, the processing here is a real-time filter, not a cloud generative model. Nothing is uploaded and no picture is re-imagined or redrawn by a server — the effect is computed locally from your own pixels. That means the result always keeps your original composition, which is exactly what most people want from a retro photo generator."
+    },
+    {
+      "id": "what-makes-the-look",
+      "title": "What makes an 80s retro photo look",
+      "body": "The 1980s film look is less one thing than a set of habits of older film stocks and prints, and the preset works through them one at a time.",
+      "items": [
+        {
+          "title": "Faded film tones",
+          "body": "Old prints rarely reach a true black or a pure white. The preset gently lifts the shadows and softens the brightest highlights so the picture sits in a narrower, warmer range. If a photo already looks flat, the fade can read as dull rather than nostalgic — a frame with real contrast takes the treatment best."
+        },
+        {
+          "title": "Film grain",
+          "body": "A light, irregular grain breaks up smooth digital areas such as skies and walls, the way analog film never quite resolved a flat tone. Grain that looks tactile on a large screen can speckle a small card, so check the result at the size you intend to use it."
+        },
+        {
+          "title": "Warm highlights and neon glow",
+          "body": "Warm highlights give skin and lit surfaces the slightly amber cast of indoor film, while the soft glow around bright points recalls neon signs and stage light. Busy night scenes with real light sources — a fairground, a bar sign, a window at dusk — show this off best; an evenly lit overcast street barely triggers it."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to your retro photo",
+      "body": "The workflow is deliberately short: choose, compare, export.",
+      "items": [
+        {
+          "title": "Choose a photo with clear shapes",
+          "body": "Pick a picture with one readable subject and either real light sources or a broad sky. Portraits near a window, evening street scenes and simple product-style shots convert well. Very dark or already heavily filtered pictures leave the filter little to work with."
+        },
+        {
+          "title": "Compare with the divider",
+          "body": "After the picture loads, drag the before-and-after divider over the area you care about most — a face, a sign, the sky. If the faded tones have swallowed a boundary you need, this is the moment to notice it, before exporting."
+        },
+        {
+          "title": "Export the full-resolution PNG",
+          "body": "Press Export to save a watermark-free PNG at your photo's original pixel dimensions and aspect ratio. The download is not a copy of the smaller screen preview, so grain and glow appear finer at 100% than they did in the preview window."
+        }
+      ]
+    },
+    {
+      "id": "other-styles",
+      "title": "From retro film to painting styles",
+      "body": "The same engine also paints. The [photo to watercolor editor](/) turns a picture into a watercolor with washes, paper grain and optional ink outlines, all in the browser like this page. For line-focused treatments, see [photo to painting](/photo-to-painting/) for a guide to wash strength, detail and the other controls, or the [pen and wash](/photo-to-pen-and-wash/) page, which starts the editor with ink outlines over a light wash. Trying your photo through a retro filter and a painting style side by side is often the fastest way to decide which mood a picture wants."
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Make your own 80s retro photo",
+      "body": "Scroll back to the editor, choose a photo or the sample, and your retro photo is on screen in seconds — then export it and move on to the painting styles when you are ready. [Convert photo](#the-editor)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this really an AI generator?",
+      "answer": "The effect is produced by a real-time image filter running in your browser, not by a cloud generative AI model. Your photo is read locally, processed locally and exported locally; nothing is uploaded to a server, and the result always keeps your original composition."
+    },
+    {
+      "question": "Which photos work best for the 80s retro look?",
+      "answer": "Pictures with one clear subject, genuine contrast and real light sources — evening streets, window-lit portraits, scenes with neon or lamp highlights — take the faded film, grain and warm-glow treatment best. Flat, already-filtered or very dark photos have little for the preset to work with."
+    },
+    {
+      "question": "What do I get when I export?",
+      "answer": "A full-resolution, watermark-free PNG of your retro photo, at the original pixel dimensions and aspect ratio of the picture you brought in."
+    },
+    {
+      "question": "Can I adjust the look by hand?",
+      "answer": "The editor's sliders — wash strength, image detail and paper grain, plus the ink outlines toggle — remain available, so you can push the faded tones, grain and edge treatment up or down from the 80s retro preset."
+    }
+  ]
+}
