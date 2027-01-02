@@ -4,6 +4,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import { Ai80sRetroPhotoGeneratorPage } from "./Ai80sRetroPhotoGeneratorPage";
 import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
@@ -28,6 +29,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/ai-80s-retro-photo-generator/": Ai80sRetroPhotoGeneratorPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/guide/": GuidePage,
