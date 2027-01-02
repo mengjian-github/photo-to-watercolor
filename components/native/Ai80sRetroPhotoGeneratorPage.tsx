@@ -423,7 +423,7 @@ export function Ai80sRetroPhotoGeneratorPage({ content, config }: NativeRoutePro
               </article>
             </div>
           </Section>
-        )}
+        ) : null}
 
         <Section id="more-looks" title="More ways to transform a photo" lead="This page shares the same browser engine as the site's painting styles — no upload, no account.">
           <p className="ss-full">
